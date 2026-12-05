@@ -3,7 +3,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
 import { findGermanDialogue, getGermanDialogues, type GermanDialogue } from "../data/germanDialogues";
 import { GERMAN_LEVELS } from "../data/germanSections";
-import { speak } from "../lib/speech";
+import { voiceForSpeaker } from "../lib/deAudio";
+import { speak, stopSpeaking } from "../lib/speech";
 
 const SPEAKER_STYLE: Record<string, string> = {
   A: "bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800",
@@ -24,7 +25,7 @@ function DialogueDetail({ d, level }: { d: GermanDialogue; level: string }) {
   const stop = () => {
     runId.current++;
     window.clearTimeout(timer.current);
-    window.speechSynthesis?.cancel();
+    stopSpeaking();
     setMode("idle");
     setCurrent(-1);
   };
@@ -33,7 +34,7 @@ function DialogueDetail({ d, level }: { d: GermanDialogue; level: string }) {
     () => () => {
       runId.current++;
       window.clearTimeout(timer.current);
-      window.speechSynthesis?.cancel();
+      stopSpeaking();
     },
     [],
   );
@@ -52,12 +53,13 @@ function DialogueDetail({ d, level }: { d: GermanDialogue; level: string }) {
       setCurrent(i);
       document.getElementById(`line-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
       const started = performance.now();
+      const speakers = [...new Set(d.lines.map((l) => l.speaker))];
       speak(d.lines[i].de, "de", m === "shadow" ? 0.85 : 0.9, () => {
         if (runId.current !== id) return;
         // Shadowing: leave a gap as long as the line (+ margin) for the learner to repeat it.
         const gap = m === "shadow" ? Math.max(1500, (performance.now() - started) * 1.3 + 500) : 400;
         timer.current = window.setTimeout(() => step(i + 1), gap);
-      });
+      }, voiceForSpeaker(d.lines[i].speaker, speakers));
     };
     step(0);
   };

@@ -1,9 +1,10 @@
+import CopyButton from "../components/CopyButton";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { findTeile } from "../data/goethe";
 import type { ExamTeil, ScriptLine } from "../data/goethe/types";
 import { saveScore } from "../lib/goetheProgress";
-import { speakScript } from "../lib/speech";
+import { speakScript, stopSpeaking } from "../lib/speech";
 import { recordAction } from "../lib/streak";
 
 const MODULE_NAME: Record<string, string> = { hoeren: "Hören 聽力", lesen: "Lesen 閱讀" };
@@ -38,7 +39,7 @@ function AudioButton({ script, limit, practice, id }: { script: ScriptLine[]; li
     // Some browsers never fire onend; unlock the button after the estimated duration.
     const chars = script.reduce((n, l) => n + l.text.length, 0);
     window.clearTimeout(fallback.current);
-    fallback.current = window.setTimeout(() => setPlaying(false), (chars * 85) / rate + 3000);
+    fallback.current = window.setTimeout(() => setPlaying(false), (chars * 100) / rate + script.length * 400 + 3000);
   };
 
   return (
@@ -64,9 +65,12 @@ function Transcript({ script }: { script: ScriptLine[] }) {
   return (
     <div className="mt-2 text-sm bg-gray-50 dark:bg-gray-900/40 rounded-xl px-3 py-2 space-y-0.5">
       {script.map((l, i) => (
-        <div key={i} className="text-gray-800 dark:text-gray-200">
-          <span className="text-xs font-bold text-gray-400 mr-1">{l.sp}</span>
-          {l.text}
+        <div key={i} className="flex items-start gap-1 text-gray-800 dark:text-gray-200">
+          <span className="flex-1 min-w-0">
+            <span className="text-xs font-bold text-gray-400 mr-1">{l.sp}</span>
+            {l.text}
+          </span>
+          <CopyButton text={l.text} className="!p-0.5" />
         </div>
       ))}
     </div>
@@ -170,7 +174,7 @@ function TeilView({ t, practice, onDone }: { t: ExamTeil; practice: boolean; onD
           disabled={!allAnswered}
           onClick={() => {
             setSubmitted(true);
-            window.speechSynthesis?.cancel();
+            stopSpeaking();
           }}
           className="mt-4 w-full py-3.5 rounded-xl font-bold bg-blue-500 text-white tap-active disabled:opacity-40"
         >

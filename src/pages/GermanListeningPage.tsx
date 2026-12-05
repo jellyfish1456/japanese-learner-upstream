@@ -1,9 +1,10 @@
+import CopyButton from "../components/CopyButton";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getDrillLevels } from "../data/drill";
 import { getGermanDialogues } from "../data/germanDialogues";
 import { GERMAN_LEVELS } from "../data/germanSections";
-import { speak } from "../lib/speech";
+import { speak, stopSpeaking } from "../lib/speech";
 import { recordAction } from "../lib/streak";
 
 const ROUND = 10;
@@ -68,7 +69,7 @@ export default function GermanListeningPage() {
     }
   }, [done]);
 
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+  useEffect(() => () => stopSpeaking(), []);
 
   const restart = (lv: string) => {
     setRound(makeRound(lv));
@@ -139,7 +140,12 @@ export default function GermanListeningPage() {
             </button>
           ))}
         </div>
-        {picked && <div className="mt-4 text-lg font-semibold text-gray-900 dark:text-gray-50">{q.de}</div>}
+        {picked && (
+          <div className="mt-4 flex items-center justify-center gap-1 text-lg font-semibold text-gray-900 dark:text-gray-50">
+            {q.de}
+            <CopyButton text={q.de} />
+          </div>
+        )}
       </div>
 
       <div className="mt-4 space-y-2">

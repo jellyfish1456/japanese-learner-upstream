@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { findTopic, getDrillLevels, TOPIC_GROUPS, topicGroup, type DrillSentence, type TopicGroup } from "../data/drill";
+import CopyButton from "../components/CopyButton";
 import type { Lang } from "../lib/language";
 import { addDailyCount, gradeCard, isDue, loadDrill, today, type DrillMode } from "../lib/drillProgress";
-import { canRecognize, chunkSentence, listenOnce, scoreSpeech, speak, type ListenHandle } from "../lib/speech";
+import { canRecognize, chunkSentence, listenOnce, scoreSpeech, speak, stopSpeaking, type ListenHandle } from "../lib/speech";
 import { recordAction } from "../lib/streak";
 
 const SESSION_SIZE = 10;
@@ -104,7 +105,7 @@ function DrillCard({
       handleRef.current?.stop();
       return;
     }
-    window.speechSynthesis?.cancel();
+    stopSpeaking();
     setMicError(null);
     setListening(true);
     const h = listenOnce(lang);
@@ -258,6 +259,7 @@ function DrillCard({
           <button onClick={() => play()} className="p-2 rounded-full text-blue-500 tap-active" aria-label="播放">
             <SpeakerIcon />
           </button>
+          <CopyButton text={s.text} className="p-2" />
           <button onClick={() => play(0.6)} className="p-2 rounded-full text-gray-400 tap-active text-sm" aria-label="慢速">
             🐢
           </button>
@@ -350,6 +352,7 @@ function Session({ lang, level, topicId, group, mode }: { lang: Lang; level: str
                     <p className="text-base font-medium text-gray-900 dark:text-gray-50">{s.text}</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">{s.zh}</p>
                   </div>
+                  <CopyButton text={s.text} />
                   <button onClick={() => speak(s.text, lang)} className="p-2 text-blue-500 tap-active" aria-label="播放">
                     <SpeakerIcon />
                   </button>

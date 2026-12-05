@@ -1,0 +1,67 @@
+"""Generate German neural-voice MP3s for scripts/de-audio/jobs.json into public/audio/de/.
+
+Requires: pip install edge-tts ; ffmpeg on PATH.
+Usage: python3 scripts/de-audio/generate.py   (skips files that already exist)
+"""
+import asyncio
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+import edge_tts
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "public", "audio", "de")
+JOBS = os.path.join(ROOT, "scripts", "de-audio", "jobs.json")
+CONCURRENCY = 8
+
+
+async def one(job, sem, stats):
+    dest = os.path.join(OUT, job["file"])
+    if os.path.exists(dest):
+        stats["skip"] += 1
+        return
+    async with sem:
+        for attempt in range(4):
+            try:
+                with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
+                    raw = tmp.name
+                await edge_tts.Communicate(job["text"], job["voice"]).save(raw)
+                # Re-encode to 32 kbps mono: half the size, still clear for speech.
+                proc = await asyncio.create_subprocess_exec(
+                    "ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-ac", "1", "-b:a", "32k", dest,
+                    stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                )
+                _, err = await proc.communicate()
+                os.unlink(raw)
+                if proc.returncode != 0:
+                    raise RuntimeError(err.decode())
+                stats["done"] += 1
+                if stats["done"] % 200 == 0:
+                    print(f"{stats['done']} generated…", flush=True)
+                return
+            except Exception as e:  # noqa: BLE001
+                if os.path.exists(dest):
+                    os.unlink(dest)
+                await asyncio.sleep(2 * (attempt + 1))
+                last = e
+        stats["fail"] += 1
+        print(f"FAILED {job['text'][:60]!r}: {last}", file=sys.stderr)
+
+
+async def main():
+    os.makedirs(OUT, exist_ok=True)
+    jobs = json.load(open(JOBS, encoding="utf-8"))
+    sem = asyncio.Semaphore(CONCURRENCY)
+    stats = {"done": 0, "skip": 0, "fail": 0}
+    await asyncio.gather(*(one(j, sem, stats) for j in jobs))
+    wanted = {j["file"] for j in jobs}
+    stale = [f for f in os.listdir(OUT) if f.endswith(".mp3") and f not in wanted]
+    for f in stale:
+        os.unlink(os.path.join(OUT, f))
+    print(f"generated {stats['done']}, kept {stats['skip']}, failed {stats['fail']}, removed {len(stale)} stale")
+
+
+asyncio.run(main())

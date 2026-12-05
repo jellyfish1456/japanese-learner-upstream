@@ -1,3 +1,4 @@
+import { DE_DEFAULT_VOICE, playDeAudio, stopDeAudio, voiceForSpeaker } from "./deAudio";
 import { pickBestVoice } from "./ttsVoice";
 
 export type SpeechLang = "ja" | "de";
@@ -24,12 +25,16 @@ export function pickVoice(lang: SpeechLang): SpeechSynthesisVoice | null {
   return voices[0] ?? null;
 }
 
-export function speak(text: string, lang: SpeechLang, rate = 0.9, onEnd?: () => void): void {
-  if (!window.speechSynthesis) return;
+function browserSpeak(text: string, lang: SpeechLang, rate: number, onEnd?: () => void, pitch = 1): void {
+  if (!window.speechSynthesis) {
+    onEnd?.();
+    return;
+  }
   window.speechSynthesis.cancel();
-  const utt = new SpeechSynthesisUtterance(text);
+  const utt = new SpeechSynthesisUtterance(text.replace(/\|/g, ""));
   utt.lang = LOCALE[lang];
   utt.rate = rate;
+  utt.pitch = pitch;
   const voice = pickVoice(lang);
   if (voice) utt.voice = voice;
   if (onEnd) {
@@ -37,6 +42,25 @@ export function speak(text: string, lang: SpeechLang, rate = 0.9, onEnd?: () => 
     utt.onerror = onEnd;
   }
   window.speechSynthesis.speak(utt);
+}
+
+/** Stop any speech or German recording that is playing. */
+export function stopSpeaking(): void {
+  stopDeAudio();
+  window.speechSynthesis?.cancel();
+}
+
+/**
+ * Speak a sentence. German uses the pre-generated neural recording when available
+ * (natural voice), falling back to the browser voice.
+ */
+export function speak(text: string, lang: SpeechLang, rate = 0.9, onEnd?: () => void, voice = DE_DEFAULT_VOICE): void {
+  stopSpeaking();
+  if (lang === "de") {
+    playDeAudio(text, voice, rate, () => onEnd?.(), () => browserSpeak(text, lang, rate, onEnd));
+    return;
+  }
+  browserSpeak(text, lang, rate, onEnd);
 }
 
 // ── Speech recognition ───────────────────────────────────────────────────────
@@ -157,39 +181,28 @@ export function chunkSentence(text: string, lang: SpeechLang): string[] {
 }
 
 /**
- * Read a multi-speaker script (German listening exams). Each speaker gets a different
- * voice when several German voices exist, otherwise a different pitch. Returns a cancel fn.
+ * Read a multi-speaker script (German listening exams, dialogues). Each speaker gets a
+ * different neural voice (women/men alternate). Returns a cancel fn.
  */
 export function speakScript(lines: { sp: string; text: string }[], rate = 0.9, onEnd?: () => void): () => void {
-  const synth = window.speechSynthesis;
-  if (!synth) {
-    onEnd?.();
-    return () => {};
-  }
-  synth.cancel();
-  const voices = synth
-    .getVoices()
-    .filter((v) => v.lang.startsWith("de"))
-    .sort((a, b) => scoreGerman(b) - scoreGerman(a));
+  stopSpeaking();
   const speakers = [...new Set(lines.map((l) => l.sp))];
-  const PITCH = [1, 0.8, 1.2, 0.9];
   let cancelled = false;
-  lines.forEach((l, i) => {
-    const idx = speakers.indexOf(l.sp);
-    const utt = new SpeechSynthesisUtterance(l.text);
-    utt.lang = "de-DE";
-    utt.rate = rate;
-    const v = voices.length > 1 ? voices[idx % voices.length] : voices[0];
-    if (v) utt.voice = v;
-    utt.pitch = voices.length > 1 && idx < voices.length ? 1 : PITCH[idx % PITCH.length];
-    if (i === lines.length - 1 && onEnd) {
-      utt.onend = () => !cancelled && onEnd();
-      utt.onerror = () => !cancelled && onEnd();
+  const step = (i: number) => {
+    if (cancelled) return;
+    if (i >= lines.length) {
+      onEnd?.();
+      return;
     }
-    synth.speak(utt);
-  });
+    const l = lines[i];
+    const next = () => window.setTimeout(() => step(i + 1), 350);
+    const voice = voiceForSpeaker(l.sp, speakers);
+    const pitch = [1, 0.85, 1.15][speakers.indexOf(l.sp) % 3];
+    playDeAudio(l.text, voice, rate, next, () => !cancelled && browserSpeak(l.text, "de", rate, next, pitch));
+  };
+  step(0);
   return () => {
     cancelled = true;
-    synth.cancel();
+    stopSpeaking();
   };
 }

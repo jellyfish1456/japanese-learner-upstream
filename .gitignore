@@ -34,3 +34,4 @@ data/test-*.json
 *.sw?
 
 .env
+scripts/de-audio/jobs.json

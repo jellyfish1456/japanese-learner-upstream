@@ -25,7 +25,7 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-13`
+- **Current version**: `CH20261205-14`
 - Do this automatically — user will never need to ask.
 
 ---
@@ -43,7 +43,7 @@ If lint or build fails → fix immediately before pushing.
   - `speaking` (random-draw cards, model, Redemittel, ChatGPT examiner prompt) → `/de/goethe/speak/:taskId`
   - All three levels are registered in `EXAMS`: A1 (Hören 3 / Lesen 3), A2 (Lesen 4 / Hören 4), B1 (Lesen 5 / Hören 4, incl. ad matching with "0 無" and "Wer sagt was?" discussion). Answer `a` must be a valid index in `opts`; options ≤8 chars with >3 choices render as a 4-column grid.
   - The German home page shows an `ExamBlock` (A1/A2/B1 tiles with passed-Teil counts) right under the study-order tip.
-  - Hören audio = `speakScript()` in `speech.ts` (different voice/pitch per speaker)
+  - Hören audio = `speakScript()` in `speech.ts` (different neural voice per speaker, see German audio below)
   - `src/data/germanGoethe.ts` is now only the source of drill topics `gt-{level}` and 旅遊 (`/de/travel`, `src/data/germanTravel.ts`, 16 states + AT + CH; phrases → A2 drill topic `trv-de`)
 - 文法表格 (`/de/tables?cat=`): `src/data/germanTables.ts` (`GRAMMAR_TABLES`, `LESSON_TABLES` maps lesson id → table ids shown inside the lesson); rendered by `GrammarTableView` (gender colours, `stem|ending` underlines the ending, 🙈 cover-and-recall mode). `GermanCasesPage` reuses these tables.
 - **All German sections are built**; `GermanComingSoonPage` is now only a fallback for unknown `/de/*` routes
@@ -164,6 +164,14 @@ data/
 - `react-refresh/only-export-components`: never export non-component symbols from `.tsx`
 - Type-only imports: use `import type { Foo }` not `import { Foo }` when `verbatimModuleSyntax` is on
 - No unused `eslint-disable` directives
+
+### German neural audio (pre-generated MP3s) — IMPORTANT
+- Browser German voices sound robotic, so every German sentence is pre-recorded with Microsoft neural voices (edge-tts) into `public/audio/de/<hash>.mp3` (32 kbps mono).
+- `src/lib/deAudio.ts`: filename = cyrb53(`voice|normalizeDe(text)`); `voiceForSpeaker(sp, speakers)` picks Tanja/Ingrid/Leni (female) or Christoph/Jonas/Jan (male; labels M, B, R, Brandt, Herr). One shared `<audio>` element (iOS autoplay). Missing file → falls back to browser TTS.
+- `speak(text, "de", rate, onEnd, voice?)` and `speakScript()` use it automatically; `stopSpeaking()` stops both audio and TTS — use it instead of `speechSynthesis.cancel()` on German pages.
+- **After adding or changing any German text, regenerate audio before pushing:** `npm run audio:collect && npm run audio:generate` (needs `pip install edge-tts` + ffmpeg; skips existing files, deletes stale ones). `scripts/de-audio/collect.ts` walks all German data modules + dynamic strings (gender "der Tisch", verb quiz "du gehst / ich bin gegangen", cloze full sentences, script lines per speaker). If you add a new German data module or a new dynamically built spoken string, add it to the collector.
+- Workbox caches `/audio/de/` CacheFirst at runtime (not precached).
+- German `SpeakButton` also renders a `CopyButton` (tap to copy, ✓ feedback). `CopyButton` is used in drill, listening, Goethe transcripts.
 
 ### TTS (Web Speech API)
 - `src/lib/tts.ts`: `getBestJapaneseVoice()` — priority: Kyoko > Google 日本語 > any `ja`
