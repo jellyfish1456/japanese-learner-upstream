@@ -1,0 +1,225 @@
+{
+ "level": "B1",
+ "items": [
+  {
+   "id": "dq-b1-01",
+   "s": "Das ist der Mann, ___ mir geholfen hat.",
+   "a": "der",
+   "opts": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "why": "關係代名詞在子句中做主詞 → 主格 der"
+  },
+  {
+   "id": "dq-b1-02",
+   "s": "Die Frau, ___ ich gestern getroffen habe, ist Ärztin.",
+   "a": "die",
+   "opts": [
+    "die",
+    "der",
+    "denen"
+   ],
+   "why": "treffen + 受格；die Frau → die"
+  },
+  {
+   "id": "dq-b1-03",
+   "s": "Das Kind, ___ ich das Buch gegeben habe, freut sich.",
+   "a": "dem",
+   "opts": [
+    "das",
+    "dem",
+    "den"
+   ],
+   "why": "geben 的間接受詞 → 與格 dem"
+  },
+  {
+   "id": "dq-b1-04",
+   "s": "Die Leute, mit ___ ich arbeite, sind nett.",
+   "a": "denen",
+   "opts": [
+    "den",
+    "denen",
+    "die"
+   ],
+   "why": "mit + 與格複數 → denen"
+  },
+  {
+   "id": "dq-b1-05",
+   "s": "Das Haus ___ 1900 gebaut.",
+   "a": "wurde",
+   "opts": [
+    "wurde",
+    "würde",
+    "war"
+   ],
+   "why": "被動過去式 wurde + 過去分詞"
+  },
+  {
+   "id": "dq-b1-06",
+   "s": "Hier ___ Deutsch gesprochen.",
+   "a": "wird",
+   "opts": [
+    "wird",
+    "ist",
+    "hat"
+   ],
+   "why": "被動現在式 werden + 過去分詞"
+  },
+  {
+   "id": "dq-b1-07",
+   "s": "Wenn ich reich ___, würde ich reisen.",
+   "a": "wäre",
+   "opts": [
+    "bin",
+    "wäre",
+    "war"
+   ],
+   "why": "與事實相反的假設用 Konjunktiv II"
+  },
+  {
+   "id": "dq-b1-08",
+   "s": "An deiner Stelle ___ ich das nicht machen.",
+   "a": "würde",
+   "opts": [
+    "werde",
+    "würde",
+    "wurde"
+   ],
+   "why": "給建議：Ich würde…"
+  },
+  {
+   "id": "dq-b1-09",
+   "s": "Als ich klein ___, wohnte ich in Hamburg.",
+   "a": "war",
+   "opts": [
+    "bin",
+    "war",
+    "wäre"
+   ],
+   "why": "過去一次性狀態用 als + 過去式"
+  },
+  {
+   "id": "dq-b1-10",
+   "s": "___ ich in Berlin war, habe ich Anna getroffen.",
+   "a": "Als",
+   "opts": [
+    "Wenn",
+    "Als",
+    "Ob"
+   ],
+   "why": "過去一次性事件用 als"
+  },
+  {
+   "id": "dq-b1-11",
+   "s": "Ich versuche, mehr Deutsch ___ sprechen.",
+   "a": "zu",
+   "opts": [
+    "zu",
+    "um",
+    "für"
+   ],
+   "why": "versuchen + zu 不定式"
+  },
+  {
+   "id": "dq-b1-12",
+   "s": "Vergiss nicht, mich ___!",
+   "a": "anzurufen",
+   "opts": [
+    "zu anrufen",
+    "anzurufen",
+    "anrufen"
+   ],
+   "why": "可分離動詞 zu 夾在中間"
+  },
+  {
+   "id": "dq-b1-13",
+   "s": "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",
+   "a": "um",
+   "opts": [
+    "um",
+    "damit",
+    "für"
+   ],
+   "why": "主詞相同表目的用 um … zu"
+  },
+  {
+   "id": "dq-b1-14",
+   "s": "Ich spreche langsam, ___ du mich verstehst.",
+   "a": "damit",
+   "opts": [
+    "um",
+    "damit",
+    "dass"
+   ],
+   "why": "主詞不同用 damit"
+  },
+  {
+   "id": "dq-b1-15",
+   "s": "___ es regnet, gehen wir spazieren.",
+   "a": "Obwohl",
+   "opts": [
+    "Obwohl",
+    "Trotzdem",
+    "Weil"
+   ],
+   "why": "obwohl 子句動詞在句尾"
+  },
+  {
+   "id": "dq-b1-16",
+   "s": "Wegen ___ Wetters bleiben wir zu Hause.",
+   "a": "des",
+   "opts": [
+    "dem",
+    "des",
+    "den"
+   ],
+   "why": "wegen + 屬格；das Wetter → des Wetters"
+  },
+  {
+   "id": "dq-b1-17",
+   "s": "Ich warte ___ den Bus.",
+   "a": "auf",
+   "opts": [
+    "auf",
+    "für",
+    "an"
+   ],
+   "why": "warten auf + 受格"
+  },
+  {
+   "id": "dq-b1-18",
+   "s": "Ich denke oft ___ meine Familie.",
+   "a": "an",
+   "opts": [
+    "an",
+    "über",
+    "auf"
+   ],
+   "why": "denken an + 受格"
+  },
+  {
+   "id": "dq-b1-19",
+   "s": "Nachdem ich gegessen ___, ging ich spazieren.",
+   "a": "hatte",
+   "opts": [
+    "habe",
+    "hatte",
+    "hätte"
+   ],
+   "why": "nachdem + 過去完成式"
+  },
+  {
+   "id": "dq-b1-20",
+   "s": "Kennst du den ___?",
+   "a": "Studenten",
+   "opts": [
+    "Student",
+    "Studenten",
+    "Studentes"
+   ],
+   "why": "n 變格名詞：den Studenten"
+  }
+ ]
+}

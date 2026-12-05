@@ -1,0 +1,225 @@
+{
+ "level": "A2",
+ "items": [
+  {
+   "id": "dq-a2-01",
+   "s": "Ich ___ gestern ins Kino gegangen.",
+   "a": "bin",
+   "opts": [
+    "habe",
+    "bin",
+    "war"
+   ],
+   "why": "gehen 表移動 → sein：ich bin gegangen"
+  },
+  {
+   "id": "dq-a2-02",
+   "s": "Wir ___ Pizza gegessen.",
+   "a": "haben",
+   "opts": [
+    "haben",
+    "sind",
+    "hatten"
+   ],
+   "why": "essen 用 haben"
+  },
+  {
+   "id": "dq-a2-03",
+   "s": "Er ist um sechs Uhr ___.",
+   "a": "aufgestanden",
+   "opts": [
+    "aufgestanden",
+    "geaufstanden",
+    "aufgesteht"
+   ],
+   "why": "可分離動詞：auf + ge + standen"
+  },
+  {
+   "id": "dq-a2-04",
+   "s": "Hast du das ___?",
+   "a": "verstanden",
+   "opts": [
+    "geverstanden",
+    "verstanden",
+    "verstehen"
+   ],
+   "why": "ver- 開頭不加 ge"
+  },
+  {
+   "id": "dq-a2-05",
+   "s": "Ich fahre mit ___ Zug.",
+   "a": "dem",
+   "opts": [
+    "den",
+    "dem",
+    "der"
+   ],
+   "why": "mit + 與格；der Zug → dem"
+  },
+  {
+   "id": "dq-a2-06",
+   "s": "Das Geschenk ist für ___.",
+   "a": "dich",
+   "opts": [
+    "dich",
+    "dir",
+    "du"
+   ],
+   "why": "für + 受格 → dich"
+  },
+  {
+   "id": "dq-a2-07",
+   "s": "Ich helfe ___ Freundin.",
+   "a": "meiner",
+   "opts": [
+    "meine",
+    "meiner",
+    "meinem"
+   ],
+   "why": "helfen + 與格；die Freundin → meiner"
+  },
+  {
+   "id": "dq-a2-08",
+   "s": "Ich lege das Handy auf ___ Tisch.",
+   "a": "den",
+   "opts": [
+    "den",
+    "dem",
+    "der"
+   ],
+   "why": "legen 表方向 → 受格"
+  },
+  {
+   "id": "dq-a2-09",
+   "s": "Das Handy liegt auf ___ Tisch.",
+   "a": "dem",
+   "opts": [
+    "den",
+    "dem",
+    "der"
+   ],
+   "why": "liegen 表位置 → 與格"
+  },
+  {
+   "id": "dq-a2-10",
+   "s": "Ich bleibe zu Hause, weil ich krank ___.",
+   "a": "bin",
+   "opts": [
+    "bin",
+    "ist",
+    "sein"
+   ],
+   "why": "weil 子句動詞放最後"
+  },
+  {
+   "id": "dq-a2-11",
+   "s": "Ich glaube, dass er heute nicht ___.",
+   "a": "kommt",
+   "opts": [
+    "kommt",
+    "kommen",
+    "komme"
+   ],
+   "why": "dass 子句動詞放最後"
+  },
+  {
+   "id": "dq-a2-12",
+   "s": "Es regnet, deshalb ___ ich zu Hause.",
+   "a": "bleibe",
+   "opts": [
+    "bleibe",
+    "ich bleibe",
+    "bleiben"
+   ],
+   "why": "deshalb 佔第一位，動詞第二位"
+  },
+  {
+   "id": "dq-a2-13",
+   "s": "Ich freue ___ auf das Wochenende.",
+   "a": "mich",
+   "opts": [
+    "mich",
+    "mir",
+    "sich"
+   ],
+   "why": "sich freuen：ich freue mich"
+  },
+  {
+   "id": "dq-a2-14",
+   "s": "Berlin ist größer ___ München.",
+   "a": "als",
+   "opts": [
+    "als",
+    "wie",
+    "wenn"
+   ],
+   "why": "比較級用 als"
+  },
+  {
+   "id": "dq-a2-15",
+   "s": "Ich trinke ___ Tee als Kaffee.",
+   "a": "lieber",
+   "opts": [
+    "gerner",
+    "lieber",
+    "mehr"
+   ],
+   "why": "gern 的比較級是 lieber"
+  },
+  {
+   "id": "dq-a2-16",
+   "s": "Der ___ Kollege ist nett.",
+   "a": "neue",
+   "opts": [
+    "neue",
+    "neuen",
+    "neuer"
+   ],
+   "why": "定冠詞後主格陽性 → -e"
+  },
+  {
+   "id": "dq-a2-17",
+   "s": "Ich nehme die rote ___.",
+   "a": "Jacke",
+   "opts": [
+    "Jacke",
+    "Jacken",
+    "Jackes"
+   ],
+   "why": "die Jacke 單數"
+  },
+  {
+   "id": "dq-a2-18",
+   "s": "Gestern ___ ich keine Zeit.",
+   "a": "hatte",
+   "opts": [
+    "habe",
+    "hatte",
+    "hätte"
+   ],
+   "why": "haben 的過去式 hatte"
+  },
+  {
+   "id": "dq-a2-19",
+   "s": "___ Sie mir bitte helfen?",
+   "a": "Könnten",
+   "opts": [
+    "Können",
+    "Könnten",
+    "Konnten"
+   ],
+   "why": "Konjunktiv II 更禮貌"
+  },
+  {
+   "id": "dq-a2-20",
+   "s": "Wenn ich Zeit habe, ___ ich dich an.",
+   "a": "rufe",
+   "opts": [
+    "rufe",
+    "ich rufe",
+    "rufen"
+   ],
+   "why": "wenn 子句在前，主句動詞緊接逗號後"
+  }
+ ]
+}

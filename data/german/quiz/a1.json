@@ -1,0 +1,225 @@
+{
+ "level": "A1",
+ "items": [
+  {
+   "id": "dq-a1-01",
+   "s": "Ich ___ aus Taiwan.",
+   "a": "komme",
+   "opts": [
+    "komme",
+    "kommst",
+    "kommt"
+   ],
+   "why": "ich 的動詞詞尾是 -e"
+  },
+  {
+   "id": "dq-a1-02",
+   "s": "Du ___ sehr gut Deutsch.",
+   "a": "sprichst",
+   "opts": [
+    "sprechst",
+    "sprichst",
+    "spricht"
+   ],
+   "why": "sprechen 是 e→i 變化動詞：du sprichst"
+  },
+  {
+   "id": "dq-a1-03",
+   "s": "Er ___ einen Bruder.",
+   "a": "hat",
+   "opts": [
+    "habt",
+    "hast",
+    "hat"
+   ],
+   "why": "haben 不規則：er hat"
+  },
+  {
+   "id": "dq-a1-04",
+   "s": "Wir ___ heute ins Kino.",
+   "a": "gehen",
+   "opts": [
+    "geht",
+    "gehen",
+    "gehst"
+   ],
+   "why": "wir 用原形 -en"
+  },
+  {
+   "id": "dq-a1-05",
+   "s": "___ wohnst du?",
+   "a": "Wo",
+   "opts": [
+    "Wo",
+    "Woher",
+    "Wohin"
+   ],
+   "why": "問「住在哪裡」用 wo"
+  },
+  {
+   "id": "dq-a1-06",
+   "s": "___ kommst du? – Aus Japan.",
+   "a": "Woher",
+   "opts": [
+    "Wo",
+    "Woher",
+    "Wohin"
+   ],
+   "why": "問「從哪裡來」用 woher"
+  },
+  {
+   "id": "dq-a1-07",
+   "s": "Heute ___ ich keine Zeit.",
+   "a": "habe",
+   "opts": [
+    "ich habe",
+    "habe",
+    "hat"
+   ],
+   "why": "時間副詞在句首，動詞第二位，主詞在後"
+  },
+  {
+   "id": "dq-a1-08",
+   "s": "Ich habe ___ Auto.",
+   "a": "kein",
+   "opts": [
+    "nicht",
+    "kein",
+    "keine"
+   ],
+   "why": "das Auto 中性受格，否定名詞用 kein"
+  },
+  {
+   "id": "dq-a1-09",
+   "s": "Ich komme heute ___.",
+   "a": "nicht",
+   "opts": [
+    "nicht",
+    "kein",
+    "keine"
+   ],
+   "why": "否定動詞用 nicht"
+  },
+  {
+   "id": "dq-a1-10",
+   "s": "Ich kaufe ___ Apfel.",
+   "a": "einen",
+   "opts": [
+    "ein",
+    "einen",
+    "eine"
+   ],
+   "why": "der Apfel 陽性受格 → einen"
+  },
+  {
+   "id": "dq-a1-11",
+   "s": "Das ist ___ Mutter.",
+   "a": "meine",
+   "opts": [
+    "mein",
+    "meine",
+    "meinen"
+   ],
+   "why": "die Mutter 陰性 → meine"
+  },
+  {
+   "id": "dq-a1-12",
+   "s": "___ du mir helfen?",
+   "a": "Kannst",
+   "opts": [
+    "Kann",
+    "Kannst",
+    "Könnt"
+   ],
+   "why": "情態動詞 können：du kannst"
+  },
+  {
+   "id": "dq-a1-13",
+   "s": "Ich muss morgen früh ___.",
+   "a": "aufstehen",
+   "opts": [
+    "aufstehen",
+    "stehe auf",
+    "aufstehe"
+   ],
+   "why": "情態動詞後面用原形放句尾"
+  },
+  {
+   "id": "dq-a1-14",
+   "s": "Ich ___ dich später an.",
+   "a": "rufe",
+   "opts": [
+    "rufe",
+    "anrufe",
+    "rufst"
+   ],
+   "why": "可分離動詞：rufe … an"
+  },
+  {
+   "id": "dq-a1-15",
+   "s": "Der Kurs beginnt ___ neun Uhr.",
+   "a": "um",
+   "opts": [
+    "um",
+    "am",
+    "im"
+   ],
+   "why": "時刻用 um"
+  },
+  {
+   "id": "dq-a1-16",
+   "s": "Wir fahren ___ Sommer nach Italien.",
+   "a": "im",
+   "opts": [
+    "um",
+    "am",
+    "im"
+   ],
+   "why": "月份、季節用 im"
+  },
+  {
+   "id": "dq-a1-17",
+   "s": "___ Montag habe ich frei.",
+   "a": "Am",
+   "opts": [
+    "Um",
+    "Am",
+    "Im"
+   ],
+   "why": "星期用 am"
+  },
+  {
+   "id": "dq-a1-18",
+   "s": "___ bitte langsam! (du)",
+   "a": "Sprich",
+   "opts": [
+    "Sprichst",
+    "Sprich",
+    "Sprechen"
+   ],
+   "why": "du 的命令式去掉 -st：Sprich!"
+  },
+  {
+   "id": "dq-a1-19",
+   "s": "Er ___ gern Bücher.",
+   "a": "liest",
+   "opts": [
+    "lest",
+    "liest",
+    "lesen"
+   ],
+   "why": "lesen 是 e→ie 變化：er liest"
+  },
+  {
+   "id": "dq-a1-20",
+   "s": "Fährst ___ mit dem Bus?",
+   "a": "du",
+   "opts": [
+    "du",
+    "er",
+    "ich"
+   ],
+   "why": "fährst 對應 du"
+  }
+ ]
+}

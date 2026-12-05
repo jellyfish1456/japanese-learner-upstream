@@ -38,6 +38,7 @@ import GermanVerbsPage from "./pages/GermanVerbsPage";
 import GermanCasesPage from "./pages/GermanCasesPage";
 import GermanDialoguePage from "./pages/GermanDialoguePage";
 import GermanListeningPage from "./pages/GermanListeningPage";
+import GermanGrammarQuizPage from "./pages/GermanGrammarQuizPage";
 import DrillHomePage from "./pages/DrillHomePage";
 import DrillSessionPage from "./pages/DrillSessionPage";
 
@@ -87,6 +88,7 @@ export default function App() {
           <Route path="/de/cases" element={<GermanCasesPage />} />
           <Route path="/de/dialogue/:level" element={<GermanDialoguePage />} />
           <Route path="/de/dialogue/:level/:dialogueId" element={<GermanDialoguePage />} />
+          <Route path="/de/grammar-quiz/:level" element={<GermanGrammarQuizPage />} />
           <Route path="/de/listening/:level" element={<GermanListeningPage />} />
           <Route path="/de/grammar-lessons/:level" element={<GermanGrammarPage />} />
           <Route path="/de/:section" element={<GermanComingSoonPage />} />
