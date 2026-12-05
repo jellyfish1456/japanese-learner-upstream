@@ -31,6 +31,8 @@ import QuickQuizPage from "./pages/QuickQuizPage";
 import JlptPracticePage from "./pages/JlptPracticePage";
 import SpeakingPracticePage from "./pages/SpeakingPracticePage";
 import GermanComingSoonPage from "./pages/GermanComingSoonPage";
+import GermanVocabPage from "./pages/GermanVocabPage";
+import GermanGenderPage from "./pages/GermanGenderPage";
 import DrillHomePage from "./pages/DrillHomePage";
 import DrillSessionPage from "./pages/DrillSessionPage";
 
@@ -74,6 +76,8 @@ export default function App() {
           <Route path="/japan-travel/:prefectureId/spot/:spotIndex" element={<SpotDetailPage />} />
           <Route path="/japan-travel/:prefectureId/sengoku" element={<SengokuHeroPage />} />
           <Route path="/sengoku-timeline" element={<SengokuTimelinePage />} />
+          <Route path="/de/vocab/:level" element={<GermanVocabPage />} />
+          <Route path="/de/gender" element={<GermanGenderPage />} />
           <Route path="/de/:section" element={<GermanComingSoonPage />} />
           <Route path="/de/:section/:level" element={<GermanComingSoonPage />} />
           <Route path="/settings" element={<SettingsPage />} />

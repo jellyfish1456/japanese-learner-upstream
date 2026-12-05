@@ -1,0 +1,1384 @@
+{
+ "level": "B1",
+ "words": [
+  {
+   "id": "dv-b1-umwelt",
+   "kind": "noun",
+   "word": "Umwelt",
+   "zh": "環境",
+   "ex": "Wir müssen die Umwelt schützen.",
+   "exZh": "我們必須保護環境。",
+   "article": "die"
+  },
+  {
+   "id": "dv-b1-klimawandel",
+   "kind": "noun",
+   "word": "Klimawandel",
+   "zh": "氣候變遷",
+   "ex": "Der Klimawandel ist ein großes Problem.",
+   "exZh": "氣候變遷是個大問題。",
+   "article": "der"
+  },
+  {
+   "id": "dv-b1-muell",
+   "kind": "noun",
+   "word": "Müll",
+   "zh": "垃圾",
+   "ex": "Wir trennen den Müll.",
+   "exZh": "我們做垃圾分類。",
+   "article": "der"
+  },
+  {
+   "id": "dv-b1-energie",
+   "kind": "noun",
+   "word": "Energie",
+   "zh": "能源",
+   "ex": "Wir sollten Energie sparen.",
+   "exZh": "我們應該節省能源。",
+   "article": "die",
+   "plural": "Energien"
+  },
+  {
+   "id": "dv-b1-gesellschaft",
+   "kind": "noun",
+   "word": "Gesellschaft",
+   "zh": "社會",
+   "ex": "Die Gesellschaft verändert sich schnell.",
+   "exZh": "社會變化得很快。",
+   "article": "die",
+   "plural": "Gesellschaften"
+  },
+  {
+   "id": "dv-b1-politik",
+   "kind": "noun",
+   "word": "Politik",
+   "zh": "政治",
+   "ex": "Ich interessiere mich nicht für Politik.",
+   "exZh": "我對政治沒興趣。",
+   "article": "die"
+  },
+  {
+   "id": "dv-b1-regierung",
+   "kind": "noun",
+   "word": "Regierung",
+   "zh": "政府",
+   "ex": "Die Regierung plant neue Gesetze.",
+   "exZh": "政府計畫新的法律。",
+   "article": "die",
+   "plural": "Regierungen"
+  },
+  {
+   "id": "dv-b1-gesetz",
+   "kind": "noun",
+   "word": "Gesetz",
+   "zh": "法律",
+   "ex": "Das Gesetz gilt ab Januar.",
+   "exZh": "這條法律從一月起生效。",
+   "article": "das",
+   "plural": "Gesetze"
+  },
+  {
+   "id": "dv-b1-wahl",
+   "kind": "noun",
+   "word": "Wahl",
+   "zh": "選舉；選擇",
+   "ex": "Die Wahl findet im September statt.",
+   "exZh": "選舉在九月舉行。",
+   "article": "die",
+   "plural": "Wahlen"
+  },
+  {
+   "id": "dv-b1-wirtschaft",
+   "kind": "noun",
+   "word": "Wirtschaft",
+   "zh": "經濟",
+   "ex": "Die Wirtschaft wächst langsam.",
+   "exZh": "經濟成長緩慢。",
+   "article": "die"
+  },
+  {
+   "id": "dv-b1-entwicklung",
+   "kind": "noun",
+   "word": "Entwicklung",
+   "zh": "發展",
+   "ex": "Das ist eine positive Entwicklung.",
+   "exZh": "這是正面的發展。",
+   "article": "die",
+   "plural": "Entwicklungen"
+  },
+  {
+   "id": "dv-b1-forschung",
+   "kind": "noun",
+   "word": "Forschung",
+   "zh": "研究",
+   "ex": "Sie arbeitet in der Forschung.",
+   "exZh": "她從事研究工作。",
+   "article": "die",
+   "plural": "Forschungen"
+  },
+  {
+   "id": "dv-b1-ursache",
+   "kind": "noun",
+   "word": "Ursache",
+   "zh": "原因",
+   "ex": "Was ist die Ursache des Problems?",
+   "exZh": "問題的原因是什麼？",
+   "article": "die",
+   "plural": "Ursachen"
+  },
+  {
+   "id": "dv-b1-folge",
+   "kind": "noun",
+   "word": "Folge",
+   "zh": "後果",
+   "ex": "Das hat schlimme Folgen.",
+   "exZh": "這會造成嚴重後果。",
+   "article": "die",
+   "plural": "Folgen"
+  },
+  {
+   "id": "dv-b1-vorteil",
+   "kind": "noun",
+   "word": "Vorteil",
+   "zh": "優點",
+   "ex": "Das hat viele Vorteile.",
+   "exZh": "這有很多優點。",
+   "article": "der",
+   "plural": "Vorteile"
+  },
+  {
+   "id": "dv-b1-nachteil",
+   "kind": "noun",
+   "word": "Nachteil",
+   "zh": "缺點",
+   "ex": "Ein Nachteil ist der hohe Preis.",
+   "exZh": "缺點之一是價格高。",
+   "article": "der",
+   "plural": "Nachteile"
+  },
+  {
+   "id": "dv-b1-voraussetzung",
+   "kind": "noun",
+   "word": "Voraussetzung",
+   "zh": "前提條件",
+   "ex": "Deutschkenntnisse sind eine Voraussetzung.",
+   "exZh": "德語能力是前提條件。",
+   "article": "die",
+   "plural": "Voraussetzungen"
+  },
+  {
+   "id": "dv-b1-bedingung",
+   "kind": "noun",
+   "word": "Bedingung",
+   "zh": "條件",
+   "ex": "Unter einer Bedingung: du hilfst mir.",
+   "exZh": "有個條件：你要幫我。",
+   "article": "die",
+   "plural": "Bedingungen"
+  },
+  {
+   "id": "dv-b1-beziehung",
+   "kind": "noun",
+   "word": "Beziehung",
+   "zh": "關係",
+   "ex": "Wir haben eine gute Beziehung.",
+   "exZh": "我們關係很好。",
+   "article": "die",
+   "plural": "Beziehungen"
+  },
+  {
+   "id": "dv-b1-verantwortung",
+   "kind": "noun",
+   "word": "Verantwortung",
+   "zh": "責任",
+   "ex": "Du trägst die Verantwortung.",
+   "exZh": "你要負責任。",
+   "article": "die",
+   "plural": "Verantwortungen"
+  },
+  {
+   "id": "dv-b1-verhalten",
+   "kind": "noun",
+   "word": "Verhalten",
+   "zh": "行為",
+   "ex": "Sein Verhalten war unhöflich.",
+   "exZh": "他的行為很無禮。",
+   "article": "das"
+  },
+  {
+   "id": "dv-b1-gewohnheit",
+   "kind": "noun",
+   "word": "Gewohnheit",
+   "zh": "習慣",
+   "ex": "Das ist eine schlechte Gewohnheit.",
+   "exZh": "這是個壞習慣。",
+   "article": "die",
+   "plural": "Gewohnheiten"
+  },
+  {
+   "id": "dv-b1-vorurteil",
+   "kind": "noun",
+   "word": "Vorurteil",
+   "zh": "偏見",
+   "ex": "Wir sollten keine Vorurteile haben.",
+   "exZh": "我們不該有偏見。",
+   "article": "das",
+   "plural": "Vorurteile"
+  },
+  {
+   "id": "dv-b1-erziehung",
+   "kind": "noun",
+   "word": "Erziehung",
+   "zh": "教育；教養",
+   "ex": "Die Erziehung der Kinder ist wichtig.",
+   "exZh": "孩子的教育很重要。",
+   "article": "die"
+  },
+  {
+   "id": "dv-b1-bildung",
+   "kind": "noun",
+   "word": "Bildung",
+   "zh": "教育；學識",
+   "ex": "Bildung ist der Schlüssel zum Erfolg.",
+   "exZh": "教育是成功的關鍵。",
+   "article": "die"
+  },
+  {
+   "id": "dv-b1-erfolg",
+   "kind": "noun",
+   "word": "Erfolg",
+   "zh": "成功",
+   "ex": "Viel Erfolg bei der Prüfung!",
+   "exZh": "祝考試順利！",
+   "article": "der",
+   "plural": "Erfolge"
+  },
+  {
+   "id": "dv-b1-ziel",
+   "kind": "noun",
+   "word": "Ziel",
+   "zh": "目標",
+   "ex": "Mein Ziel ist das B1-Zertifikat.",
+   "exZh": "我的目標是 B1 證書。",
+   "article": "das",
+   "plural": "Ziele"
+  },
+  {
+   "id": "dv-b1-herausforderung",
+   "kind": "noun",
+   "word": "Herausforderung",
+   "zh": "挑戰",
+   "ex": "Das ist eine große Herausforderung.",
+   "exZh": "這是一大挑戰。",
+   "article": "die",
+   "plural": "Herausforderungen"
+  },
+  {
+   "id": "dv-b1-faehigkeit",
+   "kind": "noun",
+   "word": "Fähigkeit",
+   "zh": "能力",
+   "ex": "Sie hat viele Fähigkeiten.",
+   "exZh": "她有很多才能。",
+   "article": "die",
+   "plural": "Fähigkeiten"
+  },
+  {
+   "id": "dv-b1-kenntnis",
+   "kind": "noun",
+   "word": "Kenntnis",
+   "zh": "知識",
+   "ex": "Gute Englischkenntnisse sind wichtig.",
+   "exZh": "良好的英文能力很重要。",
+   "article": "die",
+   "plural": "Kenntnisse"
+  },
+  {
+   "id": "dv-b1-lebenslauf",
+   "kind": "noun",
+   "word": "Lebenslauf",
+   "zh": "履歷",
+   "ex": "Schicken Sie uns Ihren Lebenslauf.",
+   "exZh": "請寄您的履歷給我們。",
+   "article": "der",
+   "plural": "Lebensläufe"
+  },
+  {
+   "id": "dv-b1-vorstellungsgespraech",
+   "kind": "noun",
+   "word": "Vorstellungsgespräch",
+   "zh": "面試",
+   "ex": "Morgen habe ich ein Vorstellungsgespräch.",
+   "exZh": "明天我有面試。",
+   "article": "das",
+   "plural": "Vorstellungsgespräche"
+  },
+  {
+   "id": "dv-b1-vertrag",
+   "kind": "noun",
+   "word": "Vertrag",
+   "zh": "合約",
+   "ex": "Lesen Sie den Vertrag genau.",
+   "exZh": "請仔細閱讀合約。",
+   "article": "der",
+   "plural": "Verträge"
+  },
+  {
+   "id": "dv-b1-kuendigung",
+   "kind": "noun",
+   "word": "Kündigung",
+   "zh": "解約；辭職",
+   "ex": "Ich habe meine Kündigung geschrieben.",
+   "exZh": "我寫了辭職信。",
+   "article": "die",
+   "plural": "Kündigungen"
+  },
+  {
+   "id": "dv-b1-arbeitgeber",
+   "kind": "noun",
+   "word": "Arbeitgeber",
+   "zh": "雇主",
+   "ex": "Mein Arbeitgeber ist sehr fair.",
+   "exZh": "我的雇主很公平。",
+   "article": "der",
+   "plural": "Arbeitgeber"
+  },
+  {
+   "id": "dv-b1-arbeitnehmer",
+   "kind": "noun",
+   "word": "Arbeitnehmer",
+   "zh": "受雇者",
+   "ex": "Arbeitnehmer haben Rechte.",
+   "exZh": "受雇者有權利。",
+   "article": "der",
+   "plural": "Arbeitnehmer"
+  },
+  {
+   "id": "dv-b1-ueberstunde",
+   "kind": "noun",
+   "word": "Überstunde",
+   "zh": "加班",
+   "ex": "Ich mache oft Überstunden.",
+   "exZh": "我常加班。",
+   "article": "die",
+   "plural": "Überstunden"
+  },
+  {
+   "id": "dv-b1-abteilung",
+   "kind": "noun",
+   "word": "Abteilung",
+   "zh": "部門",
+   "ex": "Er arbeitet in der Marketingabteilung.",
+   "exZh": "他在行銷部工作。",
+   "article": "die",
+   "plural": "Abteilungen"
+  },
+  {
+   "id": "dv-b1-aufgabe",
+   "kind": "noun",
+   "word": "Aufgabe",
+   "zh": "任務；工作內容",
+   "ex": "Das gehört zu meinen Aufgaben.",
+   "exZh": "這是我的工作職責。",
+   "article": "die",
+   "plural": "Aufgaben"
+  },
+  {
+   "id": "dv-b1-verbesserung",
+   "kind": "noun",
+   "word": "Verbesserung",
+   "zh": "改善",
+   "ex": "Wir brauchen eine Verbesserung.",
+   "exZh": "我們需要改善。",
+   "article": "die",
+   "plural": "Verbesserungen"
+  },
+  {
+   "id": "dv-b1-beschwerde",
+   "kind": "noun",
+   "word": "Beschwerde",
+   "zh": "投訴",
+   "ex": "Ich habe eine Beschwerde.",
+   "exZh": "我要投訴。",
+   "article": "die",
+   "plural": "Beschwerden"
+  },
+  {
+   "id": "dv-b1-entschuldigung",
+   "kind": "noun",
+   "word": "Entschuldigung",
+   "zh": "道歉；藉口",
+   "ex": "Das ist keine Entschuldigung.",
+   "exZh": "這不是藉口。",
+   "article": "die",
+   "plural": "Entschuldigungen"
+  },
+  {
+   "id": "dv-b1-vorschlag",
+   "kind": "noun",
+   "word": "Vorschlag",
+   "zh": "建議",
+   "ex": "Ich habe einen Vorschlag.",
+   "exZh": "我有個提議。",
+   "article": "der",
+   "plural": "Vorschläge"
+  },
+  {
+   "id": "dv-b1-entscheidung",
+   "kind": "noun",
+   "word": "Entscheidung",
+   "zh": "決定",
+   "ex": "Das war die richtige Entscheidung.",
+   "exZh": "這是正確的決定。",
+   "article": "die",
+   "plural": "Entscheidungen"
+  },
+  {
+   "id": "dv-b1-diskussion",
+   "kind": "noun",
+   "word": "Diskussion",
+   "zh": "討論",
+   "ex": "Die Diskussion war sehr lebhaft.",
+   "exZh": "討論非常熱烈。",
+   "article": "die",
+   "plural": "Diskussionen"
+  },
+  {
+   "id": "dv-b1-argument",
+   "kind": "noun",
+   "word": "Argument",
+   "zh": "論點",
+   "ex": "Das ist ein gutes Argument.",
+   "exZh": "這是個好論點。",
+   "article": "das",
+   "plural": "Argumente"
+  },
+  {
+   "id": "dv-b1-standpunkt",
+   "kind": "noun",
+   "word": "Standpunkt",
+   "zh": "立場",
+   "ex": "Ich verstehe deinen Standpunkt.",
+   "exZh": "我理解你的立場。",
+   "article": "der",
+   "plural": "Standpunkte"
+  },
+  {
+   "id": "dv-b1-ansicht",
+   "kind": "noun",
+   "word": "Ansicht",
+   "zh": "看法",
+   "ex": "Meiner Ansicht nach ist das falsch.",
+   "exZh": "依我看這是錯的。",
+   "article": "die",
+   "plural": "Ansichten"
+  },
+  {
+   "id": "dv-b1-zukunft",
+   "kind": "noun",
+   "word": "Zukunft",
+   "zh": "未來",
+   "ex": "Was planst du für die Zukunft?",
+   "exZh": "你未來有什麼計畫？",
+   "article": "die"
+  },
+  {
+   "id": "dv-b1-vergangenheit",
+   "kind": "noun",
+   "word": "Vergangenheit",
+   "zh": "過去",
+   "ex": "In der Vergangenheit war alles anders.",
+   "exZh": "過去一切都不一樣。",
+   "article": "die"
+  },
+  {
+   "id": "dv-b1-gegenwart",
+   "kind": "noun",
+   "word": "Gegenwart",
+   "zh": "現在",
+   "ex": "Wir leben in der Gegenwart.",
+   "exZh": "我們活在當下。",
+   "article": "die"
+  },
+  {
+   "id": "dv-b1-ereignis",
+   "kind": "noun",
+   "word": "Ereignis",
+   "zh": "事件",
+   "ex": "Das war ein wichtiges Ereignis.",
+   "exZh": "這是一個重要事件。",
+   "article": "das",
+   "plural": "Ereignisse"
+  },
+  {
+   "id": "dv-b1-veranstaltung",
+   "kind": "noun",
+   "word": "Veranstaltung",
+   "zh": "活動",
+   "ex": "Die Veranstaltung wurde abgesagt.",
+   "exZh": "活動取消了。",
+   "article": "die",
+   "plural": "Veranstaltungen"
+  },
+  {
+   "id": "dv-b1-anmeldung",
+   "kind": "noun",
+   "word": "Anmeldung",
+   "zh": "報名；登記",
+   "ex": "Die Anmeldung ist bis Freitag möglich.",
+   "exZh": "報名到星期五截止。",
+   "article": "die",
+   "plural": "Anmeldungen"
+  },
+  {
+   "id": "dv-b1-gebuehr",
+   "kind": "noun",
+   "word": "Gebühr",
+   "zh": "手續費",
+   "ex": "Die Gebühr beträgt 20 Euro.",
+   "exZh": "手續費是 20 歐元。",
+   "article": "die",
+   "plural": "Gebühren"
+  },
+  {
+   "id": "dv-b1-behoerde",
+   "kind": "noun",
+   "word": "Behörde",
+   "zh": "政府機關",
+   "ex": "Ich muss zur Behörde gehen.",
+   "exZh": "我得去政府機關。",
+   "article": "die",
+   "plural": "Behörden"
+  },
+  {
+   "id": "dv-b1-aufenthaltserlaubnis",
+   "kind": "noun",
+   "word": "Aufenthaltserlaubnis",
+   "zh": "居留許可",
+   "ex": "Ich brauche eine Aufenthaltserlaubnis.",
+   "exZh": "我需要居留許可。",
+   "article": "die",
+   "plural": "Aufenthaltserlaubnisse"
+  },
+  {
+   "id": "dv-b1-steuer",
+   "kind": "noun",
+   "word": "Steuer",
+   "zh": "稅",
+   "ex": "Wir zahlen viele Steuern.",
+   "exZh": "我們繳很多稅。",
+   "article": "die",
+   "plural": "Steuern"
+  },
+  {
+   "id": "dv-b1-verkehr",
+   "kind": "noun",
+   "word": "Verkehr",
+   "zh": "交通",
+   "ex": "Der Verkehr ist heute schlimm.",
+   "exZh": "今天交通很糟。",
+   "article": "der"
+  },
+  {
+   "id": "dv-b1-stau",
+   "kind": "noun",
+   "word": "Stau",
+   "zh": "塞車",
+   "ex": "Ich stand eine Stunde im Stau.",
+   "exZh": "我塞車塞了一小時。",
+   "article": "der",
+   "plural": "Staus"
+  },
+  {
+   "id": "dv-b1-gesundheitsversorgung",
+   "kind": "noun",
+   "word": "Gesundheitsversorgung",
+   "zh": "醫療照護",
+   "ex": "Die Gesundheitsversorgung ist gut.",
+   "exZh": "醫療照護很好。",
+   "article": "die"
+  },
+  {
+   "id": "dv-b1-ernaehrung",
+   "kind": "noun",
+   "word": "Ernährung",
+   "zh": "飲食；營養",
+   "ex": "Gesunde Ernährung ist wichtig.",
+   "exZh": "健康飲食很重要。",
+   "article": "die"
+  },
+  {
+   "id": "dv-b1-stress",
+   "kind": "noun",
+   "word": "Stress",
+   "zh": "壓力",
+   "ex": "Ich habe zurzeit viel Stress.",
+   "exZh": "我最近壓力很大。",
+   "article": "der"
+  },
+  {
+   "id": "dv-b1-werbung",
+   "kind": "noun",
+   "word": "Werbung",
+   "zh": "廣告",
+   "ex": "Im Fernsehen gibt es zu viel Werbung.",
+   "exZh": "電視廣告太多了。",
+   "article": "die",
+   "plural": "Werbungen"
+  },
+  {
+   "id": "dv-b1-sendung",
+   "kind": "noun",
+   "word": "Sendung",
+   "zh": "節目",
+   "ex": "Die Sendung beginnt um acht.",
+   "exZh": "節目八點開始。",
+   "article": "die",
+   "plural": "Sendungen"
+  },
+  {
+   "id": "dv-b1-artikel",
+   "kind": "noun",
+   "word": "Artikel",
+   "zh": "文章；冠詞",
+   "ex": "Ich habe einen interessanten Artikel gelesen.",
+   "exZh": "我讀了一篇有趣的文章。",
+   "article": "der",
+   "plural": "Artikel"
+  },
+  {
+   "id": "dv-b1-zeitschrift",
+   "kind": "noun",
+   "word": "Zeitschrift",
+   "zh": "雜誌",
+   "ex": "Sie liest gern Zeitschriften.",
+   "exZh": "她喜歡看雜誌。",
+   "article": "die",
+   "plural": "Zeitschriften"
+  },
+  {
+   "id": "dv-b1-ergebnis",
+   "kind": "noun",
+   "word": "Ergebnis",
+   "zh": "結果",
+   "ex": "Das Ergebnis ist überraschend.",
+   "exZh": "結果出乎意料。",
+   "article": "das",
+   "plural": "Ergebnisse"
+  },
+  {
+   "id": "dv-b1-umfrage",
+   "kind": "noun",
+   "word": "Umfrage",
+   "zh": "問卷調查",
+   "ex": "Laut einer Umfrage sind viele unzufrieden.",
+   "exZh": "根據調查，很多人不滿意。",
+   "article": "die",
+   "plural": "Umfragen"
+  },
+  {
+   "id": "dv-b1-haelfte",
+   "kind": "noun",
+   "word": "Hälfte",
+   "zh": "一半",
+   "ex": "Die Hälfte der Leute war dagegen.",
+   "exZh": "一半的人反對。",
+   "article": "die",
+   "plural": "Hälften"
+  },
+  {
+   "id": "dv-b1-durchschnitt",
+   "kind": "noun",
+   "word": "Durchschnitt",
+   "zh": "平均",
+   "ex": "Im Durchschnitt schlafen wir sieben Stunden.",
+   "exZh": "我們平均睡七小時。",
+   "article": "der",
+   "plural": "Durchschnitte"
+  },
+  {
+   "id": "dv-b1-sich-bewerben",
+   "kind": "verb",
+   "word": "sich bewerben",
+   "zh": "應徵",
+   "ex": "Ich bewerbe mich um die Stelle.",
+   "exZh": "我應徵這個職位。",
+   "forms": "bewirbt sich, hat sich beworben"
+  },
+  {
+   "id": "dv-b1-sich-beschweren",
+   "kind": "verb",
+   "word": "sich beschweren",
+   "zh": "抱怨；投訴",
+   "ex": "Er beschwert sich über den Lärm.",
+   "exZh": "他投訴噪音。",
+   "forms": "beschwert sich, hat sich beschwert"
+  },
+  {
+   "id": "dv-b1-sich-kuemmern",
+   "kind": "verb",
+   "word": "sich kümmern",
+   "zh": "照顧；處理",
+   "ex": "Ich kümmere mich um die Kinder.",
+   "exZh": "我照顧孩子。",
+   "forms": "kümmert sich, hat sich gekümmert"
+  },
+  {
+   "id": "dv-b1-sich-gewoehnen",
+   "kind": "verb",
+   "word": "sich gewöhnen",
+   "zh": "習慣",
+   "ex": "Ich habe mich an das Wetter gewöhnt.",
+   "exZh": "我已經習慣這裡的天氣。",
+   "forms": "gewöhnt sich, hat sich gewöhnt"
+  },
+  {
+   "id": "dv-b1-sich-entscheiden",
+   "kind": "verb",
+   "word": "sich entscheiden",
+   "zh": "決定",
+   "ex": "Ich habe mich für das Studium entschieden.",
+   "exZh": "我決定去讀大學。",
+   "forms": "entscheidet sich, hat sich entschieden"
+  },
+  {
+   "id": "dv-b1-sich-verabreden",
+   "kind": "verb",
+   "word": "sich verabreden",
+   "zh": "約好",
+   "ex": "Wir haben uns fürs Kino verabredet.",
+   "exZh": "我們約好去看電影。",
+   "forms": "verabredet sich, hat sich verabredet"
+  },
+  {
+   "id": "dv-b1-sich-vorstellen",
+   "kind": "verb",
+   "word": "sich vorstellen",
+   "zh": "自我介紹；想像",
+   "ex": "Darf ich mich vorstellen?",
+   "exZh": "我可以自我介紹嗎？",
+   "forms": "stellt sich vor, hat sich vorgestellt"
+  },
+  {
+   "id": "dv-b1-sich-verlassen",
+   "kind": "verb",
+   "word": "sich verlassen",
+   "zh": "依賴",
+   "ex": "Du kannst dich auf mich verlassen.",
+   "exZh": "你可以信賴我。",
+   "forms": "verlässt sich, hat sich verlassen"
+  },
+  {
+   "id": "dv-b1-sich-unterhalten",
+   "kind": "verb",
+   "word": "sich unterhalten",
+   "zh": "聊天",
+   "ex": "Wir haben uns lange unterhalten.",
+   "exZh": "我們聊了很久。",
+   "forms": "unterhält sich, hat sich unterhalten"
+  },
+  {
+   "id": "dv-b1-sich-bedanken",
+   "kind": "verb",
+   "word": "sich bedanken",
+   "zh": "道謝",
+   "ex": "Ich möchte mich herzlich bedanken.",
+   "exZh": "我想衷心道謝。",
+   "forms": "bedankt sich, hat sich bedankt"
+  },
+  {
+   "id": "dv-b1-beeinflussen",
+   "kind": "verb",
+   "word": "beeinflussen",
+   "zh": "影響",
+   "ex": "Das Wetter beeinflusst meine Laune.",
+   "exZh": "天氣影響我的心情。",
+   "forms": "beeinflusst, hat beeinflusst"
+  },
+  {
+   "id": "dv-b1-entwickeln",
+   "kind": "verb",
+   "word": "entwickeln",
+   "zh": "發展；開發",
+   "ex": "Die Firma entwickelt neue Produkte.",
+   "exZh": "公司在開發新產品。",
+   "forms": "entwickelt, hat entwickelt"
+  },
+  {
+   "id": "dv-b1-verbessern",
+   "kind": "verb",
+   "word": "verbessern",
+   "zh": "改善",
+   "ex": "Ich möchte mein Deutsch verbessern.",
+   "exZh": "我想加強我的德文。",
+   "forms": "verbessert, hat verbessert"
+  },
+  {
+   "id": "dv-b1-vermeiden",
+   "kind": "verb",
+   "word": "vermeiden",
+   "zh": "避免",
+   "ex": "Wir sollten Fehler vermeiden.",
+   "exZh": "我們應該避免錯誤。",
+   "forms": "vermeidet, hat vermieden"
+  },
+  {
+   "id": "dv-b1-verursachen",
+   "kind": "verb",
+   "word": "verursachen",
+   "zh": "造成",
+   "ex": "Der Sturm hat große Schäden verursacht.",
+   "exZh": "暴風雨造成重大損害。",
+   "forms": "verursacht, hat verursacht"
+  },
+  {
+   "id": "dv-b1-unterstuetzen",
+   "kind": "verb",
+   "word": "unterstützen",
+   "zh": "支持",
+   "ex": "Meine Eltern unterstützen mich.",
+   "exZh": "我父母支持我。",
+   "forms": "unterstützt, hat unterstützt"
+  },
+  {
+   "id": "dv-b1-vergleichen",
+   "kind": "verb",
+   "word": "vergleichen",
+   "zh": "比較",
+   "ex": "Vergleichen Sie die Preise.",
+   "exZh": "請比較價格。",
+   "forms": "vergleicht, hat verglichen"
+  },
+  {
+   "id": "dv-b1-behaupten",
+   "kind": "verb",
+   "word": "behaupten",
+   "zh": "聲稱",
+   "ex": "Er behauptet, dass er recht hat.",
+   "exZh": "他聲稱自己是對的。",
+   "forms": "behauptet, hat behauptet"
+  },
+  {
+   "id": "dv-b1-ueberzeugen",
+   "kind": "verb",
+   "word": "überzeugen",
+   "zh": "說服",
+   "ex": "Du hast mich überzeugt.",
+   "exZh": "你說服我了。",
+   "forms": "überzeugt, hat überzeugt"
+  },
+  {
+   "id": "dv-b1-vorschlagen",
+   "kind": "verb",
+   "word": "vorschlagen",
+   "zh": "提議",
+   "ex": "Ich schlage vor, dass wir früher anfangen.",
+   "exZh": "我提議早點開始。",
+   "forms": "schlägt vor, hat vorgeschlagen"
+  },
+  {
+   "id": "dv-b1-zustimmen",
+   "kind": "verb",
+   "word": "zustimmen",
+   "zh": "同意",
+   "ex": "Da stimme ich dir zu.",
+   "exZh": "這點我同意你。",
+   "forms": "stimmt zu, hat zugestimmt"
+  },
+  {
+   "id": "dv-b1-widersprechen",
+   "kind": "verb",
+   "word": "widersprechen",
+   "zh": "反駁",
+   "ex": "Ich muss dir widersprechen.",
+   "exZh": "我必須反駁你。",
+   "forms": "widerspricht, hat widersprochen"
+  },
+  {
+   "id": "dv-b1-kritisieren",
+   "kind": "verb",
+   "word": "kritisieren",
+   "zh": "批評",
+   "ex": "Er kritisiert immer alles.",
+   "exZh": "他總是批評一切。",
+   "forms": "kritisiert, hat kritisiert"
+  },
+  {
+   "id": "dv-b1-erwarten",
+   "kind": "verb",
+   "word": "erwarten",
+   "zh": "期待；預期",
+   "ex": "Ich erwarte eine Antwort.",
+   "exZh": "我等待答覆。",
+   "forms": "erwartet, hat erwartet"
+  },
+  {
+   "id": "dv-b1-erreichen",
+   "kind": "verb",
+   "word": "erreichen",
+   "zh": "達到；聯絡到",
+   "ex": "Ich habe mein Ziel erreicht.",
+   "exZh": "我達成目標了。",
+   "forms": "erreicht, hat erreicht"
+  },
+  {
+   "id": "dv-b1-verlaengern",
+   "kind": "verb",
+   "word": "verlängern",
+   "zh": "延長",
+   "ex": "Ich möchte meinen Vertrag verlängern.",
+   "exZh": "我想延長合約。",
+   "forms": "verlängert, hat verlängert"
+  },
+  {
+   "id": "dv-b1-kuendigen",
+   "kind": "verb",
+   "word": "kündigen",
+   "zh": "解約；辭職",
+   "ex": "Ich habe meine Wohnung gekündigt.",
+   "exZh": "我退租了。",
+   "forms": "kündigt, hat gekündigt"
+  },
+  {
+   "id": "dv-b1-beantragen",
+   "kind": "verb",
+   "word": "beantragen",
+   "zh": "申請",
+   "ex": "Ich beantrage ein Visum.",
+   "exZh": "我在申請簽證。",
+   "forms": "beantragt, hat beantragt"
+  },
+  {
+   "id": "dv-b1-genehmigen",
+   "kind": "verb",
+   "word": "genehmigen",
+   "zh": "批准",
+   "ex": "Der Urlaub wurde genehmigt.",
+   "exZh": "休假被批准了。",
+   "forms": "genehmigt, hat genehmigt"
+  },
+  {
+   "id": "dv-b1-absagen",
+   "kind": "verb",
+   "word": "absagen",
+   "zh": "取消",
+   "ex": "Ich muss den Termin absagen.",
+   "exZh": "我得取消預約。",
+   "forms": "sagt ab, hat abgesagt"
+  },
+  {
+   "id": "dv-b1-verschieben",
+   "kind": "verb",
+   "word": "verschieben",
+   "zh": "延期",
+   "ex": "Können wir das Treffen verschieben?",
+   "exZh": "我們可以把會面延期嗎？",
+   "forms": "verschiebt, hat verschoben"
+  },
+  {
+   "id": "dv-b1-teilnehmen",
+   "kind": "verb",
+   "word": "teilnehmen",
+   "zh": "參加",
+   "ex": "Ich nehme an dem Kurs teil.",
+   "exZh": "我參加這個課程。",
+   "forms": "nimmt teil, hat teilgenommen"
+  },
+  {
+   "id": "dv-b1-sich-weiterbilden",
+   "kind": "verb",
+   "word": "sich weiterbilden",
+   "zh": "進修",
+   "ex": "Ich möchte mich weiterbilden.",
+   "exZh": "我想進修。",
+   "forms": "bildet sich weiter, hat sich weitergebildet"
+  },
+  {
+   "id": "dv-b1-trennen",
+   "kind": "verb",
+   "word": "trennen",
+   "zh": "分開；分類",
+   "ex": "Wir trennen den Müll.",
+   "exZh": "我們做垃圾分類。",
+   "forms": "trennt, hat getrennt"
+  },
+  {
+   "id": "dv-b1-schuetzen",
+   "kind": "verb",
+   "word": "schützen",
+   "zh": "保護",
+   "ex": "Die Creme schützt vor der Sonne.",
+   "exZh": "這乳霜能防曬。",
+   "forms": "schützt, hat geschützt"
+  },
+  {
+   "id": "dv-b1-verbieten",
+   "kind": "verb",
+   "word": "verbieten",
+   "zh": "禁止",
+   "ex": "Rauchen ist hier verboten.",
+   "exZh": "這裡禁止吸菸。",
+   "forms": "verbietet, hat verboten"
+  },
+  {
+   "id": "dv-b1-erlauben",
+   "kind": "verb",
+   "word": "erlauben",
+   "zh": "允許",
+   "ex": "Das ist nicht erlaubt.",
+   "exZh": "這是不允許的。",
+   "forms": "erlaubt, hat erlaubt"
+  },
+  {
+   "id": "dv-b1-sich-lohnen",
+   "kind": "verb",
+   "word": "sich lohnen",
+   "zh": "值得",
+   "ex": "Der Besuch lohnt sich.",
+   "exZh": "很值得一去。",
+   "forms": "lohnt sich, hat sich gelohnt"
+  },
+  {
+   "id": "dv-b1-zunehmen",
+   "kind": "verb",
+   "word": "zunehmen",
+   "zh": "增加；變胖",
+   "ex": "Die Zahl nimmt ständig zu.",
+   "exZh": "數字不斷增加。",
+   "forms": "nimmt zu, hat zugenommen"
+  },
+  {
+   "id": "dv-b1-abnehmen",
+   "kind": "verb",
+   "word": "abnehmen",
+   "zh": "減少；變瘦",
+   "ex": "Ich möchte fünf Kilo abnehmen.",
+   "exZh": "我想減五公斤。",
+   "forms": "nimmt ab, hat abgenommen"
+  },
+  {
+   "id": "dv-b1-reagieren",
+   "kind": "verb",
+   "word": "reagieren",
+   "zh": "反應",
+   "ex": "Wie hat er reagiert?",
+   "exZh": "他有什麼反應？",
+   "forms": "reagiert, hat reagiert"
+  },
+  {
+   "id": "dv-b1-umweltfreundlich",
+   "kind": "adj",
+   "word": "umweltfreundlich",
+   "zh": "環保的",
+   "ex": "Das Fahrrad ist umweltfreundlich.",
+   "exZh": "腳踏車很環保。",
+   "forms": "umweltfreundlicher, am umweltfreundlichsten"
+  },
+  {
+   "id": "dv-b1-notwendig",
+   "kind": "adj",
+   "word": "notwendig",
+   "zh": "必要的",
+   "ex": "Ist das wirklich notwendig?",
+   "exZh": "這真的有必要嗎？"
+  },
+  {
+   "id": "dv-b1-unbedingt",
+   "kind": "adj",
+   "word": "unbedingt",
+   "zh": "一定；務必",
+   "ex": "Du musst das unbedingt sehen!",
+   "exZh": "你一定要看這個！"
+  },
+  {
+   "id": "dv-b1-selbstverstaendlich",
+   "kind": "adj",
+   "word": "selbstverständlich",
+   "zh": "理所當然的",
+   "ex": "Das ist doch selbstverständlich.",
+   "exZh": "這是理所當然的。"
+  },
+  {
+   "id": "dv-b1-zuverlaessig",
+   "kind": "adj",
+   "word": "zuverlässig",
+   "zh": "可靠的",
+   "ex": "Er ist sehr zuverlässig.",
+   "exZh": "他非常可靠。",
+   "forms": "zuverlässiger, am zuverlässigsten"
+  },
+  {
+   "id": "dv-b1-flexibel",
+   "kind": "adj",
+   "word": "flexibel",
+   "zh": "有彈性的",
+   "ex": "Die Arbeitszeiten sind flexibel.",
+   "exZh": "工作時間很有彈性。",
+   "forms": "flexibler, am flexibelsten"
+  },
+  {
+   "id": "dv-b1-anstrengend",
+   "kind": "adj",
+   "word": "anstrengend",
+   "zh": "累人的",
+   "ex": "Die Arbeit ist sehr anstrengend.",
+   "exZh": "這工作很累人。",
+   "forms": "anstrengender, am anstrengendsten"
+  },
+  {
+   "id": "dv-b1-enttaeuscht",
+   "kind": "adj",
+   "word": "enttäuscht",
+   "zh": "失望的",
+   "ex": "Ich bin sehr enttäuscht.",
+   "exZh": "我很失望。"
+  },
+  {
+   "id": "dv-b1-ueberrascht",
+   "kind": "adj",
+   "word": "überrascht",
+   "zh": "驚訝的",
+   "ex": "Ich war überrascht.",
+   "exZh": "我很驚訝。"
+  },
+  {
+   "id": "dv-b1-erfolgreich",
+   "kind": "adj",
+   "word": "erfolgreich",
+   "zh": "成功的",
+   "ex": "Das Projekt war erfolgreich.",
+   "exZh": "這個專案很成功。",
+   "forms": "erfolgreicher, am erfolgreichsten"
+  },
+  {
+   "id": "dv-b1-vorsichtig",
+   "kind": "adj",
+   "word": "vorsichtig",
+   "zh": "小心的",
+   "ex": "Sei vorsichtig!",
+   "exZh": "小心點！",
+   "forms": "vorsichtiger, am vorsichtigsten"
+  },
+  {
+   "id": "dv-b1-ehrlich",
+   "kind": "adj",
+   "word": "ehrlich",
+   "zh": "誠實的",
+   "ex": "Ehrlich gesagt, gefällt es mir nicht.",
+   "exZh": "老實說，我不喜歡。",
+   "forms": "ehrlicher, am ehrlichsten"
+  },
+  {
+   "id": "dv-b1-hoeflich",
+   "kind": "adj",
+   "word": "höflich",
+   "zh": "有禮貌的",
+   "ex": "Bitte sei höflich.",
+   "exZh": "請有禮貌。",
+   "forms": "höflicher, am höflichsten"
+  },
+  {
+   "id": "dv-b1-unhoeflich",
+   "kind": "adj",
+   "word": "unhöflich",
+   "zh": "無禮的",
+   "ex": "Das war sehr unhöflich.",
+   "exZh": "這非常無禮。",
+   "forms": "unhöflicher, am unhöflichsten"
+  },
+  {
+   "id": "dv-b1-neugierig",
+   "kind": "adj",
+   "word": "neugierig",
+   "zh": "好奇的",
+   "ex": "Ich bin neugierig.",
+   "exZh": "我很好奇。",
+   "forms": "neugieriger, am neugierigsten"
+  },
+  {
+   "id": "dv-b1-geduldig",
+   "kind": "adj",
+   "word": "geduldig",
+   "zh": "有耐心的",
+   "ex": "Die Lehrerin ist sehr geduldig.",
+   "exZh": "老師很有耐心。",
+   "forms": "geduldiger, am geduldigsten"
+  },
+  {
+   "id": "dv-b1-auslaendisch",
+   "kind": "adj",
+   "word": "ausländisch",
+   "zh": "外國的",
+   "ex": "Viele ausländische Studenten studieren hier.",
+   "exZh": "很多外國學生在這裡讀書。"
+  },
+  {
+   "id": "dv-b1-oeffentlich",
+   "kind": "adj",
+   "word": "öffentlich",
+   "zh": "公共的",
+   "ex": "Ich fahre mit öffentlichen Verkehrsmitteln.",
+   "exZh": "我搭大眾運輸。"
+  },
+  {
+   "id": "dv-b1-privat",
+   "kind": "adj",
+   "word": "privat",
+   "zh": "私人的",
+   "ex": "Das ist meine private Nummer.",
+   "exZh": "這是我的私人號碼。"
+  },
+  {
+   "id": "dv-b1-gleichzeitig",
+   "kind": "adj",
+   "word": "gleichzeitig",
+   "zh": "同時",
+   "ex": "Ich kann nicht zwei Dinge gleichzeitig machen.",
+   "exZh": "我沒辦法同時做兩件事。"
+  },
+  {
+   "id": "dv-b1-regelmaessig",
+   "kind": "adj",
+   "word": "regelmäßig",
+   "zh": "規律的",
+   "ex": "Ich mache regelmäßig Sport.",
+   "exZh": "我規律運動。"
+  },
+  {
+   "id": "dv-b1-durchschnittlich",
+   "kind": "adj",
+   "word": "durchschnittlich",
+   "zh": "平均的",
+   "ex": "Er verdient durchschnittlich.",
+   "exZh": "他賺得普通。"
+  },
+  {
+   "id": "dv-b1-obwohl",
+   "kind": "adv",
+   "word": "obwohl",
+   "zh": "雖然",
+   "ex": "Obwohl es regnet, gehen wir raus.",
+   "exZh": "雖然下雨，我們還是出門。"
+  },
+  {
+   "id": "dv-b1-waehrend",
+   "kind": "adv",
+   "word": "während",
+   "zh": "在⋯期間；而",
+   "ex": "Während des Essens telefoniert er.",
+   "exZh": "他吃飯時在講電話。"
+  },
+  {
+   "id": "dv-b1-nachdem",
+   "kind": "adv",
+   "word": "nachdem",
+   "zh": "在⋯之後",
+   "ex": "Nachdem ich gegessen hatte, ging ich spazieren.",
+   "exZh": "吃完飯後我去散步。"
+  },
+  {
+   "id": "dv-b1-bevor",
+   "kind": "adv",
+   "word": "bevor",
+   "zh": "在⋯之前",
+   "ex": "Bevor du gehst, ruf mich an.",
+   "exZh": "你走之前打給我。"
+  },
+  {
+   "id": "dv-b1-seitdem",
+   "kind": "adv",
+   "word": "seitdem",
+   "zh": "自從",
+   "ex": "Seitdem ich hier wohne, bin ich glücklich.",
+   "exZh": "自從住在這裡，我很開心。"
+  },
+  {
+   "id": "dv-b1-damit",
+   "kind": "adv",
+   "word": "damit",
+   "zh": "為了；以便",
+   "ex": "Ich spare, damit ich reisen kann.",
+   "exZh": "我存錢以便旅行。"
+  },
+  {
+   "id": "dv-b1-sondern",
+   "kind": "adv",
+   "word": "sondern",
+   "zh": "而是",
+   "ex": "Nicht heute, sondern morgen.",
+   "exZh": "不是今天，而是明天。"
+  },
+  {
+   "id": "dv-b1-ausserdem",
+   "kind": "adv",
+   "word": "außerdem",
+   "zh": "此外",
+   "ex": "Außerdem ist es zu teuer.",
+   "exZh": "此外，它太貴了。"
+  },
+  {
+   "id": "dv-b1-allerdings",
+   "kind": "adv",
+   "word": "allerdings",
+   "zh": "不過",
+   "ex": "Das ist gut, allerdings etwas teuer.",
+   "exZh": "這很好，不過有點貴。"
+  },
+  {
+   "id": "dv-b1-einerseits",
+   "kind": "adv",
+   "word": "einerseits",
+   "zh": "一方面",
+   "ex": "Einerseits ist es praktisch, andererseits teuer.",
+   "exZh": "一方面很實用，另一方面很貴。"
+  },
+  {
+   "id": "dv-b1-jedenfalls",
+   "kind": "adv",
+   "word": "jedenfalls",
+   "zh": "無論如何",
+   "ex": "Jedenfalls komme ich morgen.",
+   "exZh": "無論如何我明天會來。"
+  },
+  {
+   "id": "dv-b1-eigentlich",
+   "kind": "adv",
+   "word": "eigentlich",
+   "zh": "其實",
+   "ex": "Eigentlich wollte ich nicht kommen.",
+   "exZh": "其實我本來不想來。"
+  },
+  {
+   "id": "dv-b1-zumindest",
+   "kind": "adv",
+   "word": "zumindest",
+   "zh": "至少",
+   "ex": "Zumindest hast du es versucht.",
+   "exZh": "至少你試過了。"
+  },
+  {
+   "id": "dv-b1-inzwischen",
+   "kind": "adv",
+   "word": "inzwischen",
+   "zh": "同時；這段期間",
+   "ex": "Inzwischen spreche ich besser Deutsch.",
+   "exZh": "這段期間我德文變好了。"
+  },
+  {
+   "id": "dv-b1-hoffentlich",
+   "kind": "adv",
+   "word": "hoffentlich",
+   "zh": "但願",
+   "ex": "Hoffentlich klappt es!",
+   "exZh": "但願能成功！"
+  },
+  {
+   "id": "dv-b1-leider",
+   "kind": "adv",
+   "word": "leider",
+   "zh": "可惜",
+   "ex": "Leider habe ich keine Zeit.",
+   "exZh": "可惜我沒空。"
+  }
+ ]
+}

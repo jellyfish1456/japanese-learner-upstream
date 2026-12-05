@@ -20,7 +20,9 @@ function shuffle<T>(arr: T[]): T[] {
 function buildQueue(lang: Lang, level: string, topicId: string | null): DrillSentence[] {
   const cards = loadDrill();
   const day = today();
-  const pool = topicId
+  const pool = topicId?.endsWith("*")
+    ? getDrillLevels(lang).flatMap((l) => l.topics).filter((t) => t.id.startsWith(topicId.slice(0, -1))).flatMap((t) => t.sentences)
+    : topicId
     ? findTopic(lang, topicId)?.topic.sentences ?? []
     : getDrillLevels(lang).find((l) => l.level === level)?.topics.flatMap((t) => t.sentences) ?? [];
   const due = pool.filter((s) => isDue(cards[s.id], day));
@@ -318,7 +320,7 @@ function Session({ lang, level, topicId, mode }: { lang: Lang; level: string; to
     setIdx((i) => i + 1);
   };
 
-  const topicTitle = topicId ? findTopic(lang, topicId)?.topic.title : null;
+  const topicTitle = topicId?.startsWith("dvx-") && topicId.endsWith("*") ? `${level} 單字例句` : topicId ? findTopic(lang, topicId)?.topic.title : null;
 
   if (queue.length === 0) {
     return <p className="text-center py-16 text-gray-400">這裡還沒有句子</p>;

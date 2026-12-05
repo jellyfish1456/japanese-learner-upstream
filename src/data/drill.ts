@@ -1,6 +1,7 @@
 import type { Lang } from "../lib/language";
 import { SPEAKING_SCENARIOS } from "./speakingScenarios";
 import { SPEAKING_SCENARIOS_DE } from "./speakingScenariosDe";
+import { getGermanVocab, KIND_LABEL, type GermanWord } from "./germanVocab";
 
 export interface DrillSentence {
   id: string;
@@ -68,6 +69,28 @@ function buildJapanese(): DrillLevel[] {
   return levels.sort((a, b) => JA_ORDER.indexOf(a.level) - JA_ORDER.indexOf(b.level));
 }
 
+const VOCAB_CHUNK = 20;
+const KIND_EMOJI: Record<GermanWord["kind"], string> = { noun: "📦", verb: "🏃", adj: "🎨", adv: "🔗" };
+
+/** Vocab example sentences, grouped by word type in chunks of 20. IDs derive from the word id, so regrouping is safe. */
+function vocabTopics(level: string): DrillTopic[] {
+  const words = getGermanVocab(level);
+  const topics: DrillTopic[] = [];
+  for (const kind of ["noun", "verb", "adj", "adv"] as const) {
+    const ws = words.filter((w) => w.kind === kind);
+    const n = Math.ceil(ws.length / VOCAB_CHUNK);
+    for (let i = 0; i < n; i++) {
+      topics.push({
+        id: `dvx-${level.toLowerCase()}-${kind}-${i + 1}`,
+        emoji: KIND_EMOJI[kind],
+        title: `單字例句：${KIND_LABEL[kind]}${n > 1 ? ` ${i + 1}` : ""}`,
+        sentences: ws.slice(i * VOCAB_CHUNK, (i + 1) * VOCAB_CHUNK).map((w) => ({ id: `${w.id}-ex`, text: w.ex, zh: w.exZh })),
+      });
+    }
+  }
+  return topics;
+}
+
 function buildGerman(): DrillLevel[] {
   return Object.values(deModules)
     .map((f) => ({
@@ -80,6 +103,7 @@ function buildGerman(): DrillLevel[] {
           sentences: s.phrases.map((p, i) => ({ id: `sp-${s.id}-${i}`, text: p.text, zh: p.zh })),
         })),
         ...f.topics,
+        ...vocabTopics(f.level),
       ],
     }))
     .sort((a, b) => DE_ORDER.indexOf(a.level) - DE_ORDER.indexOf(b.level));

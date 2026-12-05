@@ -35,7 +35,7 @@ function SectionBlock({ s }: { s: GermanSection }) {
             >
               <div className="text-3xl mb-2">{l.emoji}</div>
               <div className="text-lg font-bold">{l.level}</div>
-              <div className="text-xs opacity-80 mt-0.5">準備中</div>
+              {!s.ready && <div className="text-xs opacity-80 mt-0.5">準備中</div>}
             </button>
           ))}
         </div>

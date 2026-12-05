@@ -25,22 +25,25 @@ function addDays(days: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-export function loadDrill(): Record<string, DrillCard> {
+/** Separate stores share the same Leitner logic (e.g. German vocab uses its own key). */
+export const DE_VOCAB_KEY = "jp-learner:de-vocab";
+
+export function loadDrill(key: string = KEY): Record<string, DrillCard> {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : {};
   } catch {
     return {};
   }
 }
 
-export function gradeCard(id: string, ok: boolean): void {
-  const all = loadDrill();
+export function gradeCard(id: string, ok: boolean, key: string = KEY): void {
+  const all = loadDrill(key);
   const prev = all[id];
   const box = ok ? Math.min((prev?.box ?? 0) + 1, INTERVALS.length - 1) : 0;
   all[id] = { box, due: addDays(INTERVALS[box]), reps: (prev?.reps ?? 0) + 1 };
   try {
-    localStorage.setItem(KEY, JSON.stringify(all));
+    localStorage.setItem(key, JSON.stringify(all));
   } catch { /* ignore */ }
 }
 

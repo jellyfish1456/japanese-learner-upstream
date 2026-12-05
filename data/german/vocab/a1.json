@@ -1,0 +1,2186 @@
+{
+ "level": "A1",
+ "words": [
+  {
+   "id": "dv-a1-mann",
+   "kind": "noun",
+   "word": "Mann",
+   "zh": "男人；丈夫",
+   "ex": "Der Mann trinkt Kaffee.",
+   "exZh": "那個男人在喝咖啡。",
+   "article": "der",
+   "plural": "Männer"
+  },
+  {
+   "id": "dv-a1-frau",
+   "kind": "noun",
+   "word": "Frau",
+   "zh": "女人；太太",
+   "ex": "Die Frau heißt Anna.",
+   "exZh": "那位女士叫安娜。",
+   "article": "die",
+   "plural": "Frauen"
+  },
+  {
+   "id": "dv-a1-kind",
+   "kind": "noun",
+   "word": "Kind",
+   "zh": "小孩",
+   "ex": "Das Kind spielt im Garten.",
+   "exZh": "小孩在花園裡玩。",
+   "article": "das",
+   "plural": "Kinder"
+  },
+  {
+   "id": "dv-a1-familie",
+   "kind": "noun",
+   "word": "Familie",
+   "zh": "家庭",
+   "ex": "Meine Familie wohnt in Taiwan.",
+   "exZh": "我的家人住在台灣。",
+   "article": "die",
+   "plural": "Familien"
+  },
+  {
+   "id": "dv-a1-eltern",
+   "kind": "noun",
+   "word": "Eltern",
+   "zh": "父母",
+   "ex": "Meine Eltern sind Lehrer.",
+   "exZh": "我的父母是老師。",
+   "article": null
+  },
+  {
+   "id": "dv-a1-mutter",
+   "kind": "noun",
+   "word": "Mutter",
+   "zh": "母親",
+   "ex": "Meine Mutter kocht gern.",
+   "exZh": "我媽媽喜歡做菜。",
+   "article": "die",
+   "plural": "Mütter"
+  },
+  {
+   "id": "dv-a1-vater",
+   "kind": "noun",
+   "word": "Vater",
+   "zh": "父親",
+   "ex": "Mein Vater arbeitet viel.",
+   "exZh": "我爸爸工作很忙。",
+   "article": "der",
+   "plural": "Väter"
+  },
+  {
+   "id": "dv-a1-bruder",
+   "kind": "noun",
+   "word": "Bruder",
+   "zh": "兄弟",
+   "ex": "Mein Bruder ist zehn Jahre alt.",
+   "exZh": "我弟弟十歲。",
+   "article": "der",
+   "plural": "Brüder"
+  },
+  {
+   "id": "dv-a1-schwester",
+   "kind": "noun",
+   "word": "Schwester",
+   "zh": "姊妹",
+   "ex": "Meine Schwester studiert in Berlin.",
+   "exZh": "我姊姊在柏林讀大學。",
+   "article": "die",
+   "plural": "Schwestern"
+  },
+  {
+   "id": "dv-a1-sohn",
+   "kind": "noun",
+   "word": "Sohn",
+   "zh": "兒子",
+   "ex": "Ihr Sohn heißt Max.",
+   "exZh": "她的兒子叫馬克斯。",
+   "article": "der",
+   "plural": "Söhne"
+  },
+  {
+   "id": "dv-a1-tochter",
+   "kind": "noun",
+   "word": "Tochter",
+   "zh": "女兒",
+   "ex": "Unsere Tochter geht zur Schule.",
+   "exZh": "我們的女兒在上學。",
+   "article": "die",
+   "plural": "Töchter"
+  },
+  {
+   "id": "dv-a1-freund",
+   "kind": "noun",
+   "word": "Freund",
+   "zh": "朋友；男朋友",
+   "ex": "Er ist mein bester Freund.",
+   "exZh": "他是我最好的朋友。",
+   "article": "der",
+   "plural": "Freunde"
+  },
+  {
+   "id": "dv-a1-freundin",
+   "kind": "noun",
+   "word": "Freundin",
+   "zh": "女性朋友；女朋友",
+   "ex": "Meine Freundin kommt aus Wien.",
+   "exZh": "我的女朋友來自維也納。",
+   "article": "die",
+   "plural": "Freundinnen"
+  },
+  {
+   "id": "dv-a1-name",
+   "kind": "noun",
+   "word": "Name",
+   "zh": "名字",
+   "ex": "Wie ist Ihr Name?",
+   "exZh": "您的名字是什麼？",
+   "article": "der",
+   "plural": "Namen"
+  },
+  {
+   "id": "dv-a1-land",
+   "kind": "noun",
+   "word": "Land",
+   "zh": "國家；鄉下",
+   "ex": "Deutschland ist ein schönes Land.",
+   "exZh": "德國是個美麗的國家。",
+   "article": "das",
+   "plural": "Länder"
+  },
+  {
+   "id": "dv-a1-stadt",
+   "kind": "noun",
+   "word": "Stadt",
+   "zh": "城市",
+   "ex": "Hamburg ist eine große Stadt.",
+   "exZh": "漢堡是一座大城市。",
+   "article": "die",
+   "plural": "Städte"
+  },
+  {
+   "id": "dv-a1-strasse",
+   "kind": "noun",
+   "word": "Straße",
+   "zh": "街道",
+   "ex": "Ich wohne in der Goethestraße.",
+   "exZh": "我住在歌德街。",
+   "article": "die",
+   "plural": "Straßen"
+  },
+  {
+   "id": "dv-a1-haus",
+   "kind": "noun",
+   "word": "Haus",
+   "zh": "房子",
+   "ex": "Das Haus ist sehr alt.",
+   "exZh": "這棟房子很老。",
+   "article": "das",
+   "plural": "Häuser"
+  },
+  {
+   "id": "dv-a1-wohnung",
+   "kind": "noun",
+   "word": "Wohnung",
+   "zh": "公寓",
+   "ex": "Die Wohnung hat drei Zimmer.",
+   "exZh": "這間公寓有三個房間。",
+   "article": "die",
+   "plural": "Wohnungen"
+  },
+  {
+   "id": "dv-a1-zimmer",
+   "kind": "noun",
+   "word": "Zimmer",
+   "zh": "房間",
+   "ex": "Mein Zimmer ist klein.",
+   "exZh": "我的房間很小。",
+   "article": "das",
+   "plural": "Zimmer"
+  },
+  {
+   "id": "dv-a1-kueche",
+   "kind": "noun",
+   "word": "Küche",
+   "zh": "廚房",
+   "ex": "Wir essen in der Küche.",
+   "exZh": "我們在廚房吃飯。",
+   "article": "die",
+   "plural": "Küchen"
+  },
+  {
+   "id": "dv-a1-bad",
+   "kind": "noun",
+   "word": "Bad",
+   "zh": "浴室",
+   "ex": "Das Bad ist neben der Küche.",
+   "exZh": "浴室在廚房旁邊。",
+   "article": "das",
+   "plural": "Bäder"
+  },
+  {
+   "id": "dv-a1-tisch",
+   "kind": "noun",
+   "word": "Tisch",
+   "zh": "桌子",
+   "ex": "Das Buch liegt auf dem Tisch.",
+   "exZh": "書在桌上。",
+   "article": "der",
+   "plural": "Tische"
+  },
+  {
+   "id": "dv-a1-stuhl",
+   "kind": "noun",
+   "word": "Stuhl",
+   "zh": "椅子",
+   "ex": "Der Stuhl ist bequem.",
+   "exZh": "這張椅子很舒服。",
+   "article": "der",
+   "plural": "Stühle"
+  },
+  {
+   "id": "dv-a1-bett",
+   "kind": "noun",
+   "word": "Bett",
+   "zh": "床",
+   "ex": "Ich gehe früh ins Bett.",
+   "exZh": "我很早上床睡覺。",
+   "article": "das",
+   "plural": "Betten"
+  },
+  {
+   "id": "dv-a1-tuer",
+   "kind": "noun",
+   "word": "Tür",
+   "zh": "門",
+   "ex": "Mach bitte die Tür zu.",
+   "exZh": "請把門關上。",
+   "article": "die",
+   "plural": "Türen"
+  },
+  {
+   "id": "dv-a1-fenster",
+   "kind": "noun",
+   "word": "Fenster",
+   "zh": "窗戶",
+   "ex": "Das Fenster ist offen.",
+   "exZh": "窗戶開著。",
+   "article": "das",
+   "plural": "Fenster"
+  },
+  {
+   "id": "dv-a1-schluessel",
+   "kind": "noun",
+   "word": "Schlüssel",
+   "zh": "鑰匙",
+   "ex": "Wo ist mein Schlüssel?",
+   "exZh": "我的鑰匙在哪裡？",
+   "article": "der",
+   "plural": "Schlüssel"
+  },
+  {
+   "id": "dv-a1-auto",
+   "kind": "noun",
+   "word": "Auto",
+   "zh": "汽車",
+   "ex": "Mein Auto ist rot.",
+   "exZh": "我的車是紅色的。",
+   "article": "das",
+   "plural": "Autos"
+  },
+  {
+   "id": "dv-a1-bus",
+   "kind": "noun",
+   "word": "Bus",
+   "zh": "公車",
+   "ex": "Der Bus kommt um acht.",
+   "exZh": "公車八點來。",
+   "article": "der",
+   "plural": "Busse"
+  },
+  {
+   "id": "dv-a1-zug",
+   "kind": "noun",
+   "word": "Zug",
+   "zh": "火車",
+   "ex": "Der Zug hat Verspätung.",
+   "exZh": "火車誤點了。",
+   "article": "der",
+   "plural": "Züge"
+  },
+  {
+   "id": "dv-a1-bahnhof",
+   "kind": "noun",
+   "word": "Bahnhof",
+   "zh": "火車站",
+   "ex": "Der Bahnhof ist dort drüben.",
+   "exZh": "火車站就在那邊。",
+   "article": "der",
+   "plural": "Bahnhöfe"
+  },
+  {
+   "id": "dv-a1-flughafen",
+   "kind": "noun",
+   "word": "Flughafen",
+   "zh": "機場",
+   "ex": "Ich fahre zum Flughafen.",
+   "exZh": "我要去機場。",
+   "article": "der",
+   "plural": "Flughäfen"
+  },
+  {
+   "id": "dv-a1-fahrrad",
+   "kind": "noun",
+   "word": "Fahrrad",
+   "zh": "腳踏車",
+   "ex": "Ich fahre mit dem Fahrrad.",
+   "exZh": "我騎腳踏車。",
+   "article": "das",
+   "plural": "Fahrräder"
+  },
+  {
+   "id": "dv-a1-fahrkarte",
+   "kind": "noun",
+   "word": "Fahrkarte",
+   "zh": "車票",
+   "ex": "Ich brauche eine Fahrkarte.",
+   "exZh": "我需要一張車票。",
+   "article": "die",
+   "plural": "Fahrkarten"
+  },
+  {
+   "id": "dv-a1-weg",
+   "kind": "noun",
+   "word": "Weg",
+   "zh": "路；方法",
+   "ex": "Ist das der richtige Weg?",
+   "exZh": "這是對的路嗎？",
+   "article": "der",
+   "plural": "Wege"
+  },
+  {
+   "id": "dv-a1-arbeit",
+   "kind": "noun",
+   "word": "Arbeit",
+   "zh": "工作",
+   "ex": "Die Arbeit macht Spaß.",
+   "exZh": "這份工作很有趣。",
+   "article": "die",
+   "plural": "Arbeiten"
+  },
+  {
+   "id": "dv-a1-beruf",
+   "kind": "noun",
+   "word": "Beruf",
+   "zh": "職業",
+   "ex": "Was ist Ihr Beruf?",
+   "exZh": "您的職業是什麼？",
+   "article": "der",
+   "plural": "Berufe"
+  },
+  {
+   "id": "dv-a1-firma",
+   "kind": "noun",
+   "word": "Firma",
+   "zh": "公司",
+   "ex": "Die Firma ist in München.",
+   "exZh": "公司在慕尼黑。",
+   "article": "die",
+   "plural": "Firmen"
+  },
+  {
+   "id": "dv-a1-buero",
+   "kind": "noun",
+   "word": "Büro",
+   "zh": "辦公室",
+   "ex": "Ich bin im Büro.",
+   "exZh": "我在辦公室。",
+   "article": "das",
+   "plural": "Büros"
+  },
+  {
+   "id": "dv-a1-lehrer",
+   "kind": "noun",
+   "word": "Lehrer",
+   "zh": "老師（男）",
+   "ex": "Der Lehrer ist sehr nett.",
+   "exZh": "老師人很好。",
+   "article": "der",
+   "plural": "Lehrer"
+  },
+  {
+   "id": "dv-a1-schule",
+   "kind": "noun",
+   "word": "Schule",
+   "zh": "學校",
+   "ex": "Die Schule beginnt um acht.",
+   "exZh": "學校八點開始上課。",
+   "article": "die",
+   "plural": "Schulen"
+  },
+  {
+   "id": "dv-a1-kurs",
+   "kind": "noun",
+   "word": "Kurs",
+   "zh": "課程",
+   "ex": "Der Deutschkurs ist am Montag.",
+   "exZh": "德文課在星期一。",
+   "article": "der",
+   "plural": "Kurse"
+  },
+  {
+   "id": "dv-a1-sprache",
+   "kind": "noun",
+   "word": "Sprache",
+   "zh": "語言",
+   "ex": "Deutsch ist eine schwere Sprache.",
+   "exZh": "德文是一種難學的語言。",
+   "article": "die",
+   "plural": "Sprachen"
+  },
+  {
+   "id": "dv-a1-wort",
+   "kind": "noun",
+   "word": "Wort",
+   "zh": "單字",
+   "ex": "Ich lerne jeden Tag zehn Wörter.",
+   "exZh": "我每天學十個單字。",
+   "article": "das",
+   "plural": "Wörter"
+  },
+  {
+   "id": "dv-a1-buch",
+   "kind": "noun",
+   "word": "Buch",
+   "zh": "書",
+   "ex": "Das Buch ist interessant.",
+   "exZh": "這本書很有趣。",
+   "article": "das",
+   "plural": "Bücher"
+  },
+  {
+   "id": "dv-a1-zeit",
+   "kind": "noun",
+   "word": "Zeit",
+   "zh": "時間",
+   "ex": "Ich habe keine Zeit.",
+   "exZh": "我沒有時間。",
+   "article": "die",
+   "plural": "Zeiten"
+  },
+  {
+   "id": "dv-a1-uhr",
+   "kind": "noun",
+   "word": "Uhr",
+   "zh": "時鐘；點鐘",
+   "ex": "Es ist drei Uhr.",
+   "exZh": "現在三點。",
+   "article": "die",
+   "plural": "Uhren"
+  },
+  {
+   "id": "dv-a1-stunde",
+   "kind": "noun",
+   "word": "Stunde",
+   "zh": "小時",
+   "ex": "Der Film dauert zwei Stunden.",
+   "exZh": "電影長兩個小時。",
+   "article": "die",
+   "plural": "Stunden"
+  },
+  {
+   "id": "dv-a1-minute",
+   "kind": "noun",
+   "word": "Minute",
+   "zh": "分鐘",
+   "ex": "Warte bitte fünf Minuten.",
+   "exZh": "請等五分鐘。",
+   "article": "die",
+   "plural": "Minuten"
+  },
+  {
+   "id": "dv-a1-tag",
+   "kind": "noun",
+   "word": "Tag",
+   "zh": "天；日",
+   "ex": "Heute ist ein schöner Tag.",
+   "exZh": "今天是美好的一天。",
+   "article": "der",
+   "plural": "Tage"
+  },
+  {
+   "id": "dv-a1-woche",
+   "kind": "noun",
+   "word": "Woche",
+   "zh": "週",
+   "ex": "Ich arbeite fünf Tage pro Woche.",
+   "exZh": "我一週工作五天。",
+   "article": "die",
+   "plural": "Wochen"
+  },
+  {
+   "id": "dv-a1-monat",
+   "kind": "noun",
+   "word": "Monat",
+   "zh": "月",
+   "ex": "Der Kurs dauert drei Monate.",
+   "exZh": "課程為期三個月。",
+   "article": "der",
+   "plural": "Monate"
+  },
+  {
+   "id": "dv-a1-jahr",
+   "kind": "noun",
+   "word": "Jahr",
+   "zh": "年",
+   "ex": "Ich lerne seit einem Jahr Deutsch.",
+   "exZh": "我學德文一年了。",
+   "article": "das",
+   "plural": "Jahre"
+  },
+  {
+   "id": "dv-a1-morgen",
+   "kind": "noun",
+   "word": "Morgen",
+   "zh": "早上",
+   "ex": "Am Morgen trinke ich Tee.",
+   "exZh": "早上我喝茶。",
+   "article": "der",
+   "plural": "Morgen"
+  },
+  {
+   "id": "dv-a1-abend",
+   "kind": "noun",
+   "word": "Abend",
+   "zh": "晚上",
+   "ex": "Am Abend bin ich zu Hause.",
+   "exZh": "晚上我在家。",
+   "article": "der",
+   "plural": "Abende"
+  },
+  {
+   "id": "dv-a1-nacht",
+   "kind": "noun",
+   "word": "Nacht",
+   "zh": "夜晚",
+   "ex": "Gute Nacht!",
+   "exZh": "晚安！",
+   "article": "die",
+   "plural": "Nächte"
+  },
+  {
+   "id": "dv-a1-wochenende",
+   "kind": "noun",
+   "word": "Wochenende",
+   "zh": "週末",
+   "ex": "Am Wochenende schlafe ich lange.",
+   "exZh": "週末我睡很晚。",
+   "article": "das",
+   "plural": "Wochenenden"
+  },
+  {
+   "id": "dv-a1-geburtstag",
+   "kind": "noun",
+   "word": "Geburtstag",
+   "zh": "生日",
+   "ex": "Wann hast du Geburtstag?",
+   "exZh": "你的生日是什麼時候？",
+   "article": "der",
+   "plural": "Geburtstage"
+  },
+  {
+   "id": "dv-a1-wetter",
+   "kind": "noun",
+   "word": "Wetter",
+   "zh": "天氣",
+   "ex": "Das Wetter ist heute schön.",
+   "exZh": "今天天氣很好。",
+   "article": "das"
+  },
+  {
+   "id": "dv-a1-sonne",
+   "kind": "noun",
+   "word": "Sonne",
+   "zh": "太陽",
+   "ex": "Die Sonne scheint.",
+   "exZh": "陽光普照。",
+   "article": "die",
+   "plural": "Sonnen"
+  },
+  {
+   "id": "dv-a1-regen",
+   "kind": "noun",
+   "word": "Regen",
+   "zh": "雨",
+   "ex": "Ich mag keinen Regen.",
+   "exZh": "我不喜歡下雨。",
+   "article": "der"
+  },
+  {
+   "id": "dv-a1-essen",
+   "kind": "noun",
+   "word": "Essen",
+   "zh": "食物；一餐",
+   "ex": "Das Essen ist fertig.",
+   "exZh": "飯好了。",
+   "article": "das",
+   "plural": "Essen"
+  },
+  {
+   "id": "dv-a1-brot",
+   "kind": "noun",
+   "word": "Brot",
+   "zh": "麵包",
+   "ex": "Ich kaufe ein Brot.",
+   "exZh": "我買一條麵包。",
+   "article": "das",
+   "plural": "Brote"
+  },
+  {
+   "id": "dv-a1-broetchen",
+   "kind": "noun",
+   "word": "Brötchen",
+   "zh": "小圓麵包",
+   "ex": "Zum Frühstück esse ich zwei Brötchen.",
+   "exZh": "早餐我吃兩個小麵包。",
+   "article": "das",
+   "plural": "Brötchen"
+  },
+  {
+   "id": "dv-a1-kaese",
+   "kind": "noun",
+   "word": "Käse",
+   "zh": "起司",
+   "ex": "Der Käse kommt aus der Schweiz.",
+   "exZh": "這起司來自瑞士。",
+   "article": "der",
+   "plural": "Käse"
+  },
+  {
+   "id": "dv-a1-fleisch",
+   "kind": "noun",
+   "word": "Fleisch",
+   "zh": "肉",
+   "ex": "Ich esse kein Fleisch.",
+   "exZh": "我不吃肉。",
+   "article": "das"
+  },
+  {
+   "id": "dv-a1-fisch",
+   "kind": "noun",
+   "word": "Fisch",
+   "zh": "魚",
+   "ex": "Heute gibt es Fisch.",
+   "exZh": "今天有魚。",
+   "article": "der",
+   "plural": "Fische"
+  },
+  {
+   "id": "dv-a1-gemuese",
+   "kind": "noun",
+   "word": "Gemüse",
+   "zh": "蔬菜",
+   "ex": "Gemüse ist gesund.",
+   "exZh": "蔬菜很健康。",
+   "article": "das",
+   "plural": "Gemüse"
+  },
+  {
+   "id": "dv-a1-obst",
+   "kind": "noun",
+   "word": "Obst",
+   "zh": "水果",
+   "ex": "Ich esse jeden Tag Obst.",
+   "exZh": "我每天吃水果。",
+   "article": "das"
+  },
+  {
+   "id": "dv-a1-apfel",
+   "kind": "noun",
+   "word": "Apfel",
+   "zh": "蘋果",
+   "ex": "Der Apfel ist süß.",
+   "exZh": "這顆蘋果很甜。",
+   "article": "der",
+   "plural": "Äpfel"
+  },
+  {
+   "id": "dv-a1-ei",
+   "kind": "noun",
+   "word": "Ei",
+   "zh": "蛋",
+   "ex": "Ich brauche sechs Eier.",
+   "exZh": "我需要六顆蛋。",
+   "article": "das",
+   "plural": "Eier"
+  },
+  {
+   "id": "dv-a1-kaffee",
+   "kind": "noun",
+   "word": "Kaffee",
+   "zh": "咖啡",
+   "ex": "Ein Kaffee, bitte.",
+   "exZh": "請給我一杯咖啡。",
+   "article": "der",
+   "plural": "Kaffees"
+  },
+  {
+   "id": "dv-a1-tee",
+   "kind": "noun",
+   "word": "Tee",
+   "zh": "茶",
+   "ex": "Möchtest du Tee?",
+   "exZh": "你想喝茶嗎？",
+   "article": "der",
+   "plural": "Tees"
+  },
+  {
+   "id": "dv-a1-wasser",
+   "kind": "noun",
+   "word": "Wasser",
+   "zh": "水",
+   "ex": "Ein Glas Wasser, bitte.",
+   "exZh": "請給我一杯水。",
+   "article": "das",
+   "plural": "Wasser"
+  },
+  {
+   "id": "dv-a1-milch",
+   "kind": "noun",
+   "word": "Milch",
+   "zh": "牛奶",
+   "ex": "Ich trinke Kaffee mit Milch.",
+   "exZh": "我喝加牛奶的咖啡。",
+   "article": "die"
+  },
+  {
+   "id": "dv-a1-bier",
+   "kind": "noun",
+   "word": "Bier",
+   "zh": "啤酒",
+   "ex": "Das Bier ist kalt.",
+   "exZh": "啤酒是冰的。",
+   "article": "das",
+   "plural": "Biere"
+  },
+  {
+   "id": "dv-a1-saft",
+   "kind": "noun",
+   "word": "Saft",
+   "zh": "果汁",
+   "ex": "Ein Orangensaft, bitte.",
+   "exZh": "請給我一杯柳橙汁。",
+   "article": "der",
+   "plural": "Säfte"
+  },
+  {
+   "id": "dv-a1-fruehstueck",
+   "kind": "noun",
+   "word": "Frühstück",
+   "zh": "早餐",
+   "ex": "Das Frühstück ist um sieben.",
+   "exZh": "早餐在七點。",
+   "article": "das",
+   "plural": "Frühstücke"
+  },
+  {
+   "id": "dv-a1-restaurant",
+   "kind": "noun",
+   "word": "Restaurant",
+   "zh": "餐廳",
+   "ex": "Das Restaurant ist sehr gut.",
+   "exZh": "這間餐廳很棒。",
+   "article": "das",
+   "plural": "Restaurants"
+  },
+  {
+   "id": "dv-a1-rechnung",
+   "kind": "noun",
+   "word": "Rechnung",
+   "zh": "帳單",
+   "ex": "Die Rechnung, bitte.",
+   "exZh": "請給我帳單。",
+   "article": "die",
+   "plural": "Rechnungen"
+  },
+  {
+   "id": "dv-a1-geld",
+   "kind": "noun",
+   "word": "Geld",
+   "zh": "錢",
+   "ex": "Ich habe kein Geld dabei.",
+   "exZh": "我身上沒帶錢。",
+   "article": "das"
+  },
+  {
+   "id": "dv-a1-euro",
+   "kind": "noun",
+   "word": "Euro",
+   "zh": "歐元",
+   "ex": "Das kostet zehn Euro.",
+   "exZh": "這個十歐元。",
+   "article": "der",
+   "plural": "Euro"
+  },
+  {
+   "id": "dv-a1-supermarkt",
+   "kind": "noun",
+   "word": "Supermarkt",
+   "zh": "超市",
+   "ex": "Ich gehe in den Supermarkt.",
+   "exZh": "我去超市。",
+   "article": "der",
+   "plural": "Supermärkte"
+  },
+  {
+   "id": "dv-a1-geschaeft",
+   "kind": "noun",
+   "word": "Geschäft",
+   "zh": "商店",
+   "ex": "Das Geschäft ist geschlossen.",
+   "exZh": "商店關門了。",
+   "article": "das",
+   "plural": "Geschäfte"
+  },
+  {
+   "id": "dv-a1-kleidung",
+   "kind": "noun",
+   "word": "Kleidung",
+   "zh": "衣服",
+   "ex": "Die Kleidung ist zu teuer.",
+   "exZh": "這些衣服太貴了。",
+   "article": "die"
+  },
+  {
+   "id": "dv-a1-jacke",
+   "kind": "noun",
+   "word": "Jacke",
+   "zh": "外套",
+   "ex": "Die Jacke ist warm.",
+   "exZh": "這件外套很暖。",
+   "article": "die",
+   "plural": "Jacken"
+  },
+  {
+   "id": "dv-a1-schuh",
+   "kind": "noun",
+   "word": "Schuh",
+   "zh": "鞋子",
+   "ex": "Die Schuhe sind neu.",
+   "exZh": "這雙鞋是新的。",
+   "article": "der",
+   "plural": "Schuhe"
+  },
+  {
+   "id": "dv-a1-hemd",
+   "kind": "noun",
+   "word": "Hemd",
+   "zh": "襯衫",
+   "ex": "Das Hemd ist weiß.",
+   "exZh": "這件襯衫是白色的。",
+   "article": "das",
+   "plural": "Hemden"
+  },
+  {
+   "id": "dv-a1-hose",
+   "kind": "noun",
+   "word": "Hose",
+   "zh": "褲子",
+   "ex": "Die Hose ist zu lang.",
+   "exZh": "這條褲子太長了。",
+   "article": "die",
+   "plural": "Hosen"
+  },
+  {
+   "id": "dv-a1-arzt",
+   "kind": "noun",
+   "word": "Arzt",
+   "zh": "醫生（男）",
+   "ex": "Ich muss zum Arzt.",
+   "exZh": "我得去看醫生。",
+   "article": "der",
+   "plural": "Ärzte"
+  },
+  {
+   "id": "dv-a1-apotheke",
+   "kind": "noun",
+   "word": "Apotheke",
+   "zh": "藥局",
+   "ex": "Die Apotheke ist um die Ecke.",
+   "exZh": "藥局在轉角。",
+   "article": "die",
+   "plural": "Apotheken"
+  },
+  {
+   "id": "dv-a1-kopf",
+   "kind": "noun",
+   "word": "Kopf",
+   "zh": "頭",
+   "ex": "Mein Kopf tut weh.",
+   "exZh": "我頭痛。",
+   "article": "der",
+   "plural": "Köpfe"
+  },
+  {
+   "id": "dv-a1-bauch",
+   "kind": "noun",
+   "word": "Bauch",
+   "zh": "肚子",
+   "ex": "Mein Bauch tut weh.",
+   "exZh": "我肚子痛。",
+   "article": "der",
+   "plural": "Bäuche"
+  },
+  {
+   "id": "dv-a1-hand",
+   "kind": "noun",
+   "word": "Hand",
+   "zh": "手",
+   "ex": "Wasch dir die Hände!",
+   "exZh": "去洗手！",
+   "article": "die",
+   "plural": "Hände"
+  },
+  {
+   "id": "dv-a1-auge",
+   "kind": "noun",
+   "word": "Auge",
+   "zh": "眼睛",
+   "ex": "Sie hat blaue Augen.",
+   "exZh": "她有藍色的眼睛。",
+   "article": "das",
+   "plural": "Augen"
+  },
+  {
+   "id": "dv-a1-telefon",
+   "kind": "noun",
+   "word": "Telefon",
+   "zh": "電話",
+   "ex": "Das Telefon klingelt.",
+   "exZh": "電話響了。",
+   "article": "das",
+   "plural": "Telefone"
+  },
+  {
+   "id": "dv-a1-handy",
+   "kind": "noun",
+   "word": "Handy",
+   "zh": "手機",
+   "ex": "Mein Handy ist kaputt.",
+   "exZh": "我的手機壞了。",
+   "article": "das",
+   "plural": "Handys"
+  },
+  {
+   "id": "dv-a1-nummer",
+   "kind": "noun",
+   "word": "Nummer",
+   "zh": "號碼",
+   "ex": "Wie ist deine Nummer?",
+   "exZh": "你的號碼是多少？",
+   "article": "die",
+   "plural": "Nummern"
+  },
+  {
+   "id": "dv-a1-adresse",
+   "kind": "noun",
+   "word": "Adresse",
+   "zh": "地址",
+   "ex": "Wie ist Ihre Adresse?",
+   "exZh": "您的地址是什麼？",
+   "article": "die",
+   "plural": "Adressen"
+  },
+  {
+   "id": "dv-a1-e-mail",
+   "kind": "noun",
+   "word": "E-Mail",
+   "zh": "電子郵件",
+   "ex": "Ich schreibe dir eine E-Mail.",
+   "exZh": "我寫封電子郵件給你。",
+   "article": "die",
+   "plural": "E-Mails"
+  },
+  {
+   "id": "dv-a1-brief",
+   "kind": "noun",
+   "word": "Brief",
+   "zh": "信",
+   "ex": "Ich habe einen Brief bekommen.",
+   "exZh": "我收到一封信。",
+   "article": "der",
+   "plural": "Briefe"
+  },
+  {
+   "id": "dv-a1-frage",
+   "kind": "noun",
+   "word": "Frage",
+   "zh": "問題",
+   "ex": "Ich habe eine Frage.",
+   "exZh": "我有一個問題。",
+   "article": "die",
+   "plural": "Fragen"
+  },
+  {
+   "id": "dv-a1-antwort",
+   "kind": "noun",
+   "word": "Antwort",
+   "zh": "回答",
+   "ex": "Die Antwort ist richtig.",
+   "exZh": "答案是對的。",
+   "article": "die",
+   "plural": "Antworten"
+  },
+  {
+   "id": "dv-a1-problem",
+   "kind": "noun",
+   "word": "Problem",
+   "zh": "問題；麻煩",
+   "ex": "Kein Problem!",
+   "exZh": "沒問題！",
+   "article": "das",
+   "plural": "Probleme"
+  },
+  {
+   "id": "dv-a1-hund",
+   "kind": "noun",
+   "word": "Hund",
+   "zh": "狗",
+   "ex": "Der Hund heißt Bello.",
+   "exZh": "這隻狗叫 Bello。",
+   "article": "der",
+   "plural": "Hunde"
+  },
+  {
+   "id": "dv-a1-katze",
+   "kind": "noun",
+   "word": "Katze",
+   "zh": "貓",
+   "ex": "Die Katze schläft.",
+   "exZh": "貓在睡覺。",
+   "article": "die",
+   "plural": "Katzen"
+  },
+  {
+   "id": "dv-a1-hobby",
+   "kind": "noun",
+   "word": "Hobby",
+   "zh": "嗜好",
+   "ex": "Mein Hobby ist Kochen.",
+   "exZh": "我的嗜好是做菜。",
+   "article": "das",
+   "plural": "Hobbys"
+  },
+  {
+   "id": "dv-a1-musik",
+   "kind": "noun",
+   "word": "Musik",
+   "zh": "音樂",
+   "ex": "Ich höre gern Musik.",
+   "exZh": "我喜歡聽音樂。",
+   "article": "die"
+  },
+  {
+   "id": "dv-a1-film",
+   "kind": "noun",
+   "word": "Film",
+   "zh": "電影",
+   "ex": "Der Film war gut.",
+   "exZh": "這部電影很好看。",
+   "article": "der",
+   "plural": "Filme"
+  },
+  {
+   "id": "dv-a1-kino",
+   "kind": "noun",
+   "word": "Kino",
+   "zh": "電影院",
+   "ex": "Gehen wir ins Kino?",
+   "exZh": "我們去看電影好嗎？",
+   "article": "das",
+   "plural": "Kinos"
+  },
+  {
+   "id": "dv-a1-urlaub",
+   "kind": "noun",
+   "word": "Urlaub",
+   "zh": "假期",
+   "ex": "Im Sommer mache ich Urlaub.",
+   "exZh": "夏天我去度假。",
+   "article": "der",
+   "plural": "Urlaube"
+  },
+  {
+   "id": "dv-a1-hotel",
+   "kind": "noun",
+   "word": "Hotel",
+   "zh": "飯店",
+   "ex": "Das Hotel ist am Bahnhof.",
+   "exZh": "飯店在火車站旁。",
+   "article": "das",
+   "plural": "Hotels"
+  },
+  {
+   "id": "dv-a1-termin",
+   "kind": "noun",
+   "word": "Termin",
+   "zh": "約定時間；預約",
+   "ex": "Ich habe einen Termin beim Arzt.",
+   "exZh": "我有預約看醫生。",
+   "article": "der",
+   "plural": "Termine"
+  },
+  {
+   "id": "dv-a1-party",
+   "kind": "noun",
+   "word": "Party",
+   "zh": "派對",
+   "ex": "Die Party war toll.",
+   "exZh": "派對很棒。",
+   "article": "die",
+   "plural": "Partys"
+  },
+  {
+   "id": "dv-a1-geschenk",
+   "kind": "noun",
+   "word": "Geschenk",
+   "zh": "禮物",
+   "ex": "Das Geschenk ist für dich.",
+   "exZh": "這份禮物是給你的。",
+   "article": "das",
+   "plural": "Geschenke"
+  },
+  {
+   "id": "dv-a1-sein",
+   "kind": "verb",
+   "word": "sein",
+   "zh": "是；在",
+   "ex": "Ich bin müde.",
+   "exZh": "我累了。",
+   "forms": "ist, ist gewesen"
+  },
+  {
+   "id": "dv-a1-haben",
+   "kind": "verb",
+   "word": "haben",
+   "zh": "有",
+   "ex": "Ich habe einen Bruder.",
+   "exZh": "我有一個兄弟。",
+   "forms": "hat, hat gehabt"
+  },
+  {
+   "id": "dv-a1-heissen",
+   "kind": "verb",
+   "word": "heißen",
+   "zh": "叫做",
+   "ex": "Ich heiße Chris.",
+   "exZh": "我叫 Chris。",
+   "forms": "heißt, hat geheißen"
+  },
+  {
+   "id": "dv-a1-kommen",
+   "kind": "verb",
+   "word": "kommen",
+   "zh": "來",
+   "ex": "Ich komme aus Taiwan.",
+   "exZh": "我來自台灣。",
+   "forms": "kommt, ist gekommen"
+  },
+  {
+   "id": "dv-a1-wohnen",
+   "kind": "verb",
+   "word": "wohnen",
+   "zh": "居住",
+   "ex": "Wir wohnen in Köln.",
+   "exZh": "我們住在科隆。",
+   "forms": "wohnt, hat gewohnt"
+  },
+  {
+   "id": "dv-a1-arbeiten",
+   "kind": "verb",
+   "word": "arbeiten",
+   "zh": "工作",
+   "ex": "Sie arbeitet im Krankenhaus.",
+   "exZh": "她在醫院工作。",
+   "forms": "arbeitet, hat gearbeitet"
+  },
+  {
+   "id": "dv-a1-lernen",
+   "kind": "verb",
+   "word": "lernen",
+   "zh": "學習",
+   "ex": "Ich lerne Deutsch.",
+   "exZh": "我在學德文。",
+   "forms": "lernt, hat gelernt"
+  },
+  {
+   "id": "dv-a1-sprechen",
+   "kind": "verb",
+   "word": "sprechen",
+   "zh": "說；講",
+   "ex": "Sprechen Sie Englisch?",
+   "exZh": "您會說英文嗎？",
+   "forms": "spricht, hat gesprochen"
+  },
+  {
+   "id": "dv-a1-verstehen",
+   "kind": "verb",
+   "word": "verstehen",
+   "zh": "理解",
+   "ex": "Ich verstehe das nicht.",
+   "exZh": "我不懂。",
+   "forms": "versteht, hat verstanden"
+  },
+  {
+   "id": "dv-a1-machen",
+   "kind": "verb",
+   "word": "machen",
+   "zh": "做",
+   "ex": "Was machst du?",
+   "exZh": "你在做什麼？",
+   "forms": "macht, hat gemacht"
+  },
+  {
+   "id": "dv-a1-gehen",
+   "kind": "verb",
+   "word": "gehen",
+   "zh": "去；走",
+   "ex": "Ich gehe nach Hause.",
+   "exZh": "我回家。",
+   "forms": "geht, ist gegangen"
+  },
+  {
+   "id": "dv-a1-fahren",
+   "kind": "verb",
+   "word": "fahren",
+   "zh": "搭乘；開車",
+   "ex": "Ich fahre mit dem Zug.",
+   "exZh": "我搭火車。",
+   "forms": "fährt, ist gefahren"
+  },
+  {
+   "id": "dv-a1-essen-verb",
+   "kind": "verb",
+   "word": "essen",
+   "zh": "吃",
+   "ex": "Wir essen um zwölf.",
+   "exZh": "我們十二點吃飯。",
+   "forms": "isst, hat gegessen"
+  },
+  {
+   "id": "dv-a1-trinken",
+   "kind": "verb",
+   "word": "trinken",
+   "zh": "喝",
+   "ex": "Was trinkst du?",
+   "exZh": "你喝什麼？",
+   "forms": "trinkt, hat getrunken"
+  },
+  {
+   "id": "dv-a1-kaufen",
+   "kind": "verb",
+   "word": "kaufen",
+   "zh": "買",
+   "ex": "Ich kaufe Brot.",
+   "exZh": "我買麵包。",
+   "forms": "kauft, hat gekauft"
+  },
+  {
+   "id": "dv-a1-kosten",
+   "kind": "verb",
+   "word": "kosten",
+   "zh": "價錢是",
+   "ex": "Was kostet das?",
+   "exZh": "這多少錢？",
+   "forms": "kostet, hat gekostet"
+  },
+  {
+   "id": "dv-a1-bezahlen",
+   "kind": "verb",
+   "word": "bezahlen",
+   "zh": "付錢",
+   "ex": "Ich bezahle mit Karte.",
+   "exZh": "我刷卡付錢。",
+   "forms": "bezahlt, hat bezahlt"
+  },
+  {
+   "id": "dv-a1-brauchen",
+   "kind": "verb",
+   "word": "brauchen",
+   "zh": "需要",
+   "ex": "Ich brauche Hilfe.",
+   "exZh": "我需要幫忙。",
+   "forms": "braucht, hat gebraucht"
+  },
+  {
+   "id": "dv-a1-moechten",
+   "kind": "verb",
+   "word": "möchten",
+   "zh": "想要",
+   "ex": "Ich möchte einen Kaffee.",
+   "exZh": "我想要一杯咖啡。",
+   "forms": "möchte"
+  },
+  {
+   "id": "dv-a1-koennen",
+   "kind": "verb",
+   "word": "können",
+   "zh": "能；會",
+   "ex": "Kannst du schwimmen?",
+   "exZh": "你會游泳嗎？",
+   "forms": "kann, hat gekonnt"
+  },
+  {
+   "id": "dv-a1-muessen",
+   "kind": "verb",
+   "word": "müssen",
+   "zh": "必須",
+   "ex": "Ich muss arbeiten.",
+   "exZh": "我得工作。",
+   "forms": "muss, hat gemusst"
+  },
+  {
+   "id": "dv-a1-wollen",
+   "kind": "verb",
+   "word": "wollen",
+   "zh": "想要",
+   "ex": "Wir wollen nach Berlin fahren.",
+   "exZh": "我們想去柏林。",
+   "forms": "will, hat gewollt"
+  },
+  {
+   "id": "dv-a1-duerfen",
+   "kind": "verb",
+   "word": "dürfen",
+   "zh": "可以；被允許",
+   "ex": "Darf ich hier rauchen?",
+   "exZh": "我可以在這裡抽菸嗎？",
+   "forms": "darf, hat gedurft"
+  },
+  {
+   "id": "dv-a1-sehen",
+   "kind": "verb",
+   "word": "sehen",
+   "zh": "看",
+   "ex": "Siehst du das Haus?",
+   "exZh": "你看到那棟房子嗎？",
+   "forms": "sieht, hat gesehen"
+  },
+  {
+   "id": "dv-a1-lesen",
+   "kind": "verb",
+   "word": "lesen",
+   "zh": "閱讀",
+   "ex": "Er liest die Zeitung.",
+   "exZh": "他在看報紙。",
+   "forms": "liest, hat gelesen"
+  },
+  {
+   "id": "dv-a1-schreiben",
+   "kind": "verb",
+   "word": "schreiben",
+   "zh": "寫",
+   "ex": "Ich schreibe eine Nachricht.",
+   "exZh": "我在寫訊息。",
+   "forms": "schreibt, hat geschrieben"
+  },
+  {
+   "id": "dv-a1-hoeren",
+   "kind": "verb",
+   "word": "hören",
+   "zh": "聽",
+   "ex": "Hörst du das?",
+   "exZh": "你聽到了嗎？",
+   "forms": "hört, hat gehört"
+  },
+  {
+   "id": "dv-a1-schlafen",
+   "kind": "verb",
+   "word": "schlafen",
+   "zh": "睡覺",
+   "ex": "Das Baby schläft.",
+   "exZh": "寶寶在睡覺。",
+   "forms": "schläft, hat geschlafen"
+  },
+  {
+   "id": "dv-a1-spielen",
+   "kind": "verb",
+   "word": "spielen",
+   "zh": "玩；演奏",
+   "ex": "Die Kinder spielen draußen.",
+   "exZh": "孩子們在外面玩。",
+   "forms": "spielt, hat gespielt"
+  },
+  {
+   "id": "dv-a1-kochen",
+   "kind": "verb",
+   "word": "kochen",
+   "zh": "煮",
+   "ex": "Heute koche ich.",
+   "exZh": "今天我煮飯。",
+   "forms": "kocht, hat gekocht"
+  },
+  {
+   "id": "dv-a1-finden",
+   "kind": "verb",
+   "word": "finden",
+   "zh": "找到；覺得",
+   "ex": "Ich finde das gut.",
+   "exZh": "我覺得這很好。",
+   "forms": "findet, hat gefunden"
+  },
+  {
+   "id": "dv-a1-suchen",
+   "kind": "verb",
+   "word": "suchen",
+   "zh": "尋找",
+   "ex": "Ich suche meine Brille.",
+   "exZh": "我在找我的眼鏡。",
+   "forms": "sucht, hat gesucht"
+  },
+  {
+   "id": "dv-a1-nehmen",
+   "kind": "verb",
+   "word": "nehmen",
+   "zh": "拿；選用",
+   "ex": "Ich nehme die Suppe.",
+   "exZh": "我要湯。",
+   "forms": "nimmt, hat genommen"
+  },
+  {
+   "id": "dv-a1-geben",
+   "kind": "verb",
+   "word": "geben",
+   "zh": "給",
+   "ex": "Gib mir bitte das Salz.",
+   "exZh": "請把鹽給我。",
+   "forms": "gibt, hat gegeben"
+  },
+  {
+   "id": "dv-a1-helfen",
+   "kind": "verb",
+   "word": "helfen",
+   "zh": "幫忙",
+   "ex": "Kannst du mir helfen?",
+   "exZh": "你可以幫我嗎？",
+   "forms": "hilft, hat geholfen"
+  },
+  {
+   "id": "dv-a1-fragen",
+   "kind": "verb",
+   "word": "fragen",
+   "zh": "問",
+   "ex": "Darf ich etwas fragen?",
+   "exZh": "我可以問個問題嗎？",
+   "forms": "fragt, hat gefragt"
+  },
+  {
+   "id": "dv-a1-antworten",
+   "kind": "verb",
+   "word": "antworten",
+   "zh": "回答",
+   "ex": "Bitte antworten Sie schnell.",
+   "exZh": "請盡快回覆。",
+   "forms": "antwortet, hat geantwortet"
+  },
+  {
+   "id": "dv-a1-warten",
+   "kind": "verb",
+   "word": "warten",
+   "zh": "等待",
+   "ex": "Ich warte auf den Bus.",
+   "exZh": "我在等公車。",
+   "forms": "wartet, hat gewartet"
+  },
+  {
+   "id": "dv-a1-oeffnen",
+   "kind": "verb",
+   "word": "öffnen",
+   "zh": "打開",
+   "ex": "Öffnen Sie bitte das Fenster.",
+   "exZh": "請打開窗戶。",
+   "forms": "öffnet, hat geöffnet"
+  },
+  {
+   "id": "dv-a1-beginnen",
+   "kind": "verb",
+   "word": "beginnen",
+   "zh": "開始",
+   "ex": "Der Film beginnt um acht.",
+   "exZh": "電影八點開始。",
+   "forms": "beginnt, hat begonnen"
+  },
+  {
+   "id": "dv-a1-aufstehen",
+   "kind": "verb",
+   "word": "aufstehen",
+   "zh": "起床",
+   "ex": "Ich stehe um sechs auf.",
+   "exZh": "我六點起床。",
+   "forms": "steht auf, ist aufgestanden"
+  },
+  {
+   "id": "dv-a1-einkaufen",
+   "kind": "verb",
+   "word": "einkaufen",
+   "zh": "購物",
+   "ex": "Am Samstag kaufe ich ein.",
+   "exZh": "星期六我去買東西。",
+   "forms": "kauft ein, hat eingekauft"
+  },
+  {
+   "id": "dv-a1-anrufen",
+   "kind": "verb",
+   "word": "anrufen",
+   "zh": "打電話",
+   "ex": "Ich rufe dich morgen an.",
+   "exZh": "我明天打給你。",
+   "forms": "ruft an, hat angerufen"
+  },
+  {
+   "id": "dv-a1-mitkommen",
+   "kind": "verb",
+   "word": "mitkommen",
+   "zh": "一起來",
+   "ex": "Kommst du mit?",
+   "exZh": "你要一起來嗎？",
+   "forms": "kommt mit, ist mitgekommen"
+  },
+  {
+   "id": "dv-a1-wissen",
+   "kind": "verb",
+   "word": "wissen",
+   "zh": "知道",
+   "ex": "Ich weiß es nicht.",
+   "exZh": "我不知道。",
+   "forms": "weiß, hat gewusst"
+  },
+  {
+   "id": "dv-a1-kennen",
+   "kind": "verb",
+   "word": "kennen",
+   "zh": "認識",
+   "ex": "Kennst du ihn?",
+   "exZh": "你認識他嗎？",
+   "forms": "kennt, hat gekannt"
+  },
+  {
+   "id": "dv-a1-moegen",
+   "kind": "verb",
+   "word": "mögen",
+   "zh": "喜歡",
+   "ex": "Ich mag Schokolade.",
+   "exZh": "我喜歡巧克力。",
+   "forms": "mag, hat gemocht"
+  },
+  {
+   "id": "dv-a1-lieben",
+   "kind": "verb",
+   "word": "lieben",
+   "zh": "愛",
+   "ex": "Ich liebe dich.",
+   "exZh": "我愛你。",
+   "forms": "liebt, hat geliebt"
+  },
+  {
+   "id": "dv-a1-bleiben",
+   "kind": "verb",
+   "word": "bleiben",
+   "zh": "停留",
+   "ex": "Ich bleibe heute zu Hause.",
+   "exZh": "我今天待在家。",
+   "forms": "bleibt, ist geblieben"
+  },
+  {
+   "id": "dv-a1-reisen",
+   "kind": "verb",
+   "word": "reisen",
+   "zh": "旅行",
+   "ex": "Ich reise gern.",
+   "exZh": "我喜歡旅行。",
+   "forms": "reist, ist gereist"
+  },
+  {
+   "id": "dv-a1-besuchen",
+   "kind": "verb",
+   "word": "besuchen",
+   "zh": "拜訪",
+   "ex": "Ich besuche meine Oma.",
+   "exZh": "我去探望奶奶。",
+   "forms": "besucht, hat besucht"
+  },
+  {
+   "id": "dv-a1-treffen",
+   "kind": "verb",
+   "word": "treffen",
+   "zh": "見面",
+   "ex": "Ich treffe heute meinen Freund.",
+   "exZh": "我今天和朋友見面。",
+   "forms": "trifft, hat getroffen"
+  },
+  {
+   "id": "dv-a1-tanzen",
+   "kind": "verb",
+   "word": "tanzen",
+   "zh": "跳舞",
+   "ex": "Tanzt du gern?",
+   "exZh": "你喜歡跳舞嗎？",
+   "forms": "tanzt, hat getanzt"
+  },
+  {
+   "id": "dv-a1-schwimmen",
+   "kind": "verb",
+   "word": "schwimmen",
+   "zh": "游泳",
+   "ex": "Im Sommer schwimme ich oft.",
+   "exZh": "夏天我常游泳。",
+   "forms": "schwimmt, ist geschwommen"
+  },
+  {
+   "id": "dv-a1-leben",
+   "kind": "verb",
+   "word": "leben",
+   "zh": "生活",
+   "ex": "Er lebt in Deutschland.",
+   "exZh": "他住在德國。",
+   "forms": "lebt, hat gelebt"
+  },
+  {
+   "id": "dv-a1-zeigen",
+   "kind": "verb",
+   "word": "zeigen",
+   "zh": "展示；指給看",
+   "ex": "Zeig mir das Foto!",
+   "exZh": "給我看那張照片！",
+   "forms": "zeigt, hat gezeigt"
+  },
+  {
+   "id": "dv-a1-sagen",
+   "kind": "verb",
+   "word": "sagen",
+   "zh": "說",
+   "ex": "Was sagst du?",
+   "exZh": "你說什麼？",
+   "forms": "sagt, hat gesagt"
+  },
+  {
+   "id": "dv-a1-bestellen",
+   "kind": "verb",
+   "word": "bestellen",
+   "zh": "點餐；訂購",
+   "ex": "Ich bestelle eine Pizza.",
+   "exZh": "我點一份披薩。",
+   "forms": "bestellt, hat bestellt"
+  },
+  {
+   "id": "dv-a1-duschen",
+   "kind": "verb",
+   "word": "duschen",
+   "zh": "淋浴",
+   "ex": "Ich dusche am Abend.",
+   "exZh": "我晚上洗澡。",
+   "forms": "duscht, hat geduscht"
+  },
+  {
+   "id": "dv-a1-gross",
+   "kind": "adj",
+   "word": "groß",
+   "zh": "大的；高的",
+   "ex": "Das Zimmer ist groß.",
+   "exZh": "房間很大。",
+   "forms": "größer, am größten"
+  },
+  {
+   "id": "dv-a1-klein",
+   "kind": "adj",
+   "word": "klein",
+   "zh": "小的",
+   "ex": "Die Wohnung ist klein.",
+   "exZh": "公寓很小。",
+   "forms": "kleiner, am kleinsten"
+  },
+  {
+   "id": "dv-a1-gut",
+   "kind": "adj",
+   "word": "gut",
+   "zh": "好的",
+   "ex": "Das Essen ist gut.",
+   "exZh": "食物很好吃。",
+   "forms": "besser, am besten"
+  },
+  {
+   "id": "dv-a1-schlecht",
+   "kind": "adj",
+   "word": "schlecht",
+   "zh": "壞的；差的",
+   "ex": "Das Wetter ist schlecht.",
+   "exZh": "天氣很差。",
+   "forms": "schlechter, am schlechtesten"
+  },
+  {
+   "id": "dv-a1-neu",
+   "kind": "adj",
+   "word": "neu",
+   "zh": "新的",
+   "ex": "Das Handy ist neu.",
+   "exZh": "手機是新的。",
+   "forms": "neuer, am neuesten"
+  },
+  {
+   "id": "dv-a1-alt",
+   "kind": "adj",
+   "word": "alt",
+   "zh": "老的；舊的",
+   "ex": "Mein Opa ist sehr alt.",
+   "exZh": "我爺爺年紀很大。",
+   "forms": "älter, am ältesten"
+  },
+  {
+   "id": "dv-a1-jung",
+   "kind": "adj",
+   "word": "jung",
+   "zh": "年輕的",
+   "ex": "Sie ist noch jung.",
+   "exZh": "她還很年輕。",
+   "forms": "jünger, am jüngsten"
+  },
+  {
+   "id": "dv-a1-teuer",
+   "kind": "adj",
+   "word": "teuer",
+   "zh": "貴的",
+   "ex": "Berlin ist nicht so teuer.",
+   "exZh": "柏林沒那麼貴。",
+   "forms": "teurer, am teuersten"
+  },
+  {
+   "id": "dv-a1-billig",
+   "kind": "adj",
+   "word": "billig",
+   "zh": "便宜的",
+   "ex": "Das T-Shirt ist billig.",
+   "exZh": "這件 T 恤很便宜。",
+   "forms": "billiger, am billigsten"
+  },
+  {
+   "id": "dv-a1-schoen",
+   "kind": "adj",
+   "word": "schön",
+   "zh": "美麗的；好的",
+   "ex": "Das Wetter ist schön.",
+   "exZh": "天氣很好。",
+   "forms": "schöner, am schönsten"
+  },
+  {
+   "id": "dv-a1-warm",
+   "kind": "adj",
+   "word": "warm",
+   "zh": "溫暖的",
+   "ex": "Heute ist es warm.",
+   "exZh": "今天很暖和。",
+   "forms": "wärmer, am wärmsten"
+  },
+  {
+   "id": "dv-a1-kalt",
+   "kind": "adj",
+   "word": "kalt",
+   "zh": "冷的",
+   "ex": "Das Wasser ist kalt.",
+   "exZh": "水很冷。",
+   "forms": "kälter, am kältesten"
+  },
+  {
+   "id": "dv-a1-heiss",
+   "kind": "adj",
+   "word": "heiß",
+   "zh": "熱的；燙的",
+   "ex": "Der Tee ist heiß.",
+   "exZh": "茶很燙。",
+   "forms": "heißer, am heißesten"
+  },
+  {
+   "id": "dv-a1-muede",
+   "kind": "adj",
+   "word": "müde",
+   "zh": "累的",
+   "ex": "Ich bin sehr müde.",
+   "exZh": "我很累。",
+   "forms": "müder, am müdesten"
+  },
+  {
+   "id": "dv-a1-krank",
+   "kind": "adj",
+   "word": "krank",
+   "zh": "生病的",
+   "ex": "Mein Kind ist krank.",
+   "exZh": "我的孩子生病了。",
+   "forms": "kränker, am kränksten"
+  },
+  {
+   "id": "dv-a1-lecker",
+   "kind": "adj",
+   "word": "lecker",
+   "zh": "好吃的",
+   "ex": "Der Kuchen ist lecker.",
+   "exZh": "蛋糕很好吃。",
+   "forms": "leckerer, am leckersten"
+  },
+  {
+   "id": "dv-a1-schnell",
+   "kind": "adj",
+   "word": "schnell",
+   "zh": "快的",
+   "ex": "Der Zug ist schnell.",
+   "exZh": "火車很快。",
+   "forms": "schneller, am schnellsten"
+  },
+  {
+   "id": "dv-a1-langsam",
+   "kind": "adj",
+   "word": "langsam",
+   "zh": "慢的",
+   "ex": "Bitte sprechen Sie langsam.",
+   "exZh": "請說慢一點。",
+   "forms": "langsamer, am langsamsten"
+  },
+  {
+   "id": "dv-a1-frueh",
+   "kind": "adj",
+   "word": "früh",
+   "zh": "早的",
+   "ex": "Es ist noch früh.",
+   "exZh": "時間還早。",
+   "forms": "früher, am frühesten"
+  },
+  {
+   "id": "dv-a1-spaet",
+   "kind": "adj",
+   "word": "spät",
+   "zh": "晚的",
+   "ex": "Es ist schon spät.",
+   "exZh": "已經很晚了。",
+   "forms": "später, am spätesten"
+  },
+  {
+   "id": "dv-a1-richtig",
+   "kind": "adj",
+   "word": "richtig",
+   "zh": "正確的",
+   "ex": "Das ist richtig.",
+   "exZh": "這是對的。"
+  },
+  {
+   "id": "dv-a1-falsch",
+   "kind": "adj",
+   "word": "falsch",
+   "zh": "錯誤的",
+   "ex": "Die Nummer ist falsch.",
+   "exZh": "號碼是錯的。"
+  },
+  {
+   "id": "dv-a1-leicht",
+   "kind": "adj",
+   "word": "leicht",
+   "zh": "容易的；輕的",
+   "ex": "Die Aufgabe ist leicht.",
+   "exZh": "這個作業很簡單。",
+   "forms": "leichter, am leichtesten"
+  },
+  {
+   "id": "dv-a1-schwer",
+   "kind": "adj",
+   "word": "schwer",
+   "zh": "難的；重的",
+   "ex": "Der Koffer ist schwer.",
+   "exZh": "行李箱很重。",
+   "forms": "schwerer, am schwersten"
+  },
+  {
+   "id": "dv-a1-frei",
+   "kind": "adj",
+   "word": "frei",
+   "zh": "空的；自由的",
+   "ex": "Ist der Platz frei?",
+   "exZh": "這位子有人坐嗎？"
+  },
+  {
+   "id": "dv-a1-geschlossen",
+   "kind": "adj",
+   "word": "geschlossen",
+   "zh": "關閉的",
+   "ex": "Die Bank ist geschlossen.",
+   "exZh": "銀行關門了。"
+  },
+  {
+   "id": "dv-a1-offen",
+   "kind": "adj",
+   "word": "offen",
+   "zh": "開著的",
+   "ex": "Ist der Laden noch offen?",
+   "exZh": "店還開著嗎？"
+  },
+  {
+   "id": "dv-a1-gluecklich",
+   "kind": "adj",
+   "word": "glücklich",
+   "zh": "幸福的；開心的",
+   "ex": "Ich bin sehr glücklich.",
+   "exZh": "我很幸福。",
+   "forms": "glücklicher, am glücklichsten"
+  },
+  {
+   "id": "dv-a1-nett",
+   "kind": "adj",
+   "word": "nett",
+   "zh": "親切的",
+   "ex": "Deine Freundin ist sehr nett.",
+   "exZh": "你女朋友人很好。",
+   "forms": "netter, am nettesten"
+  },
+  {
+   "id": "dv-a1-lang",
+   "kind": "adj",
+   "word": "lang",
+   "zh": "長的",
+   "ex": "Der Weg ist lang.",
+   "exZh": "路很長。",
+   "forms": "länger, am längsten"
+  },
+  {
+   "id": "dv-a1-kurz",
+   "kind": "adj",
+   "word": "kurz",
+   "zh": "短的",
+   "ex": "Die Pause ist kurz.",
+   "exZh": "休息時間很短。",
+   "forms": "kürzer, am kürzesten"
+  },
+  {
+   "id": "dv-a1-wichtig",
+   "kind": "adj",
+   "word": "wichtig",
+   "zh": "重要的",
+   "ex": "Das ist sehr wichtig.",
+   "exZh": "這非常重要。",
+   "forms": "wichtiger, am wichtigsten"
+  },
+  {
+   "id": "dv-a1-fertig",
+   "kind": "adj",
+   "word": "fertig",
+   "zh": "完成的；準備好的",
+   "ex": "Bist du fertig?",
+   "exZh": "你好了嗎？"
+  },
+  {
+   "id": "dv-a1-heute",
+   "kind": "adv",
+   "word": "heute",
+   "zh": "今天",
+   "ex": "Heute habe ich frei.",
+   "exZh": "今天我休假。"
+  },
+  {
+   "id": "dv-a1-morgen-adv",
+   "kind": "adv",
+   "word": "morgen",
+   "zh": "明天",
+   "ex": "Morgen fahre ich nach Bonn.",
+   "exZh": "明天我去波昂。"
+  },
+  {
+   "id": "dv-a1-gestern",
+   "kind": "adv",
+   "word": "gestern",
+   "zh": "昨天",
+   "ex": "Gestern war ich im Kino.",
+   "exZh": "昨天我去看了電影。"
+  },
+  {
+   "id": "dv-a1-jetzt",
+   "kind": "adv",
+   "word": "jetzt",
+   "zh": "現在",
+   "ex": "Ich habe jetzt keine Zeit.",
+   "exZh": "我現在沒空。"
+  },
+  {
+   "id": "dv-a1-immer",
+   "kind": "adv",
+   "word": "immer",
+   "zh": "總是",
+   "ex": "Er kommt immer zu spät.",
+   "exZh": "他總是遲到。"
+  },
+  {
+   "id": "dv-a1-oft",
+   "kind": "adv",
+   "word": "oft",
+   "zh": "經常",
+   "ex": "Ich gehe oft joggen.",
+   "exZh": "我常去慢跑。"
+  },
+  {
+   "id": "dv-a1-manchmal",
+   "kind": "adv",
+   "word": "manchmal",
+   "zh": "有時候",
+   "ex": "Manchmal koche ich selbst.",
+   "exZh": "有時候我自己煮。"
+  },
+  {
+   "id": "dv-a1-nie",
+   "kind": "adv",
+   "word": "nie",
+   "zh": "從不",
+   "ex": "Ich trinke nie Alkohol.",
+   "exZh": "我從不喝酒。"
+  },
+  {
+   "id": "dv-a1-hier",
+   "kind": "adv",
+   "word": "hier",
+   "zh": "這裡",
+   "ex": "Ich wohne hier.",
+   "exZh": "我住在這裡。"
+  },
+  {
+   "id": "dv-a1-dort",
+   "kind": "adv",
+   "word": "dort",
+   "zh": "那裡",
+   "ex": "Dort ist der Bahnhof.",
+   "exZh": "火車站在那裡。"
+  },
+  {
+   "id": "dv-a1-links",
+   "kind": "adv",
+   "word": "links",
+   "zh": "左邊",
+   "ex": "Gehen Sie nach links.",
+   "exZh": "請往左走。"
+  },
+  {
+   "id": "dv-a1-rechts",
+   "kind": "adv",
+   "word": "rechts",
+   "zh": "右邊",
+   "ex": "Die Bank ist rechts.",
+   "exZh": "銀行在右邊。"
+  },
+  {
+   "id": "dv-a1-geradeaus",
+   "kind": "adv",
+   "word": "geradeaus",
+   "zh": "直走",
+   "ex": "Gehen Sie geradeaus.",
+   "exZh": "請直走。"
+  },
+  {
+   "id": "dv-a1-sehr",
+   "kind": "adv",
+   "word": "sehr",
+   "zh": "非常",
+   "ex": "Das ist sehr schön.",
+   "exZh": "這非常漂亮。"
+  },
+  {
+   "id": "dv-a1-auch",
+   "kind": "adv",
+   "word": "auch",
+   "zh": "也",
+   "ex": "Ich komme auch.",
+   "exZh": "我也來。"
+  },
+  {
+   "id": "dv-a1-aber",
+   "kind": "adv",
+   "word": "aber",
+   "zh": "但是",
+   "ex": "Ich möchte, aber ich kann nicht.",
+   "exZh": "我想，但是我不行。"
+  },
+  {
+   "id": "dv-a1-oder",
+   "kind": "adv",
+   "word": "oder",
+   "zh": "或者",
+   "ex": "Kaffee oder Tee?",
+   "exZh": "咖啡還是茶？"
+  },
+  {
+   "id": "dv-a1-vielleicht",
+   "kind": "adv",
+   "word": "vielleicht",
+   "zh": "也許",
+   "ex": "Vielleicht komme ich später.",
+   "exZh": "我也許晚點來。"
+  },
+  {
+   "id": "dv-a1-zusammen",
+   "kind": "adv",
+   "word": "zusammen",
+   "zh": "一起",
+   "ex": "Wir essen zusammen.",
+   "exZh": "我們一起吃飯。"
+  },
+  {
+   "id": "dv-a1-bitte",
+   "kind": "adv",
+   "word": "bitte",
+   "zh": "請；不客氣",
+   "ex": "Ein Wasser, bitte.",
+   "exZh": "請給我一杯水。"
+  },
+  {
+   "id": "dv-a1-danke",
+   "kind": "adv",
+   "word": "danke",
+   "zh": "謝謝",
+   "ex": "Danke für die Hilfe!",
+   "exZh": "謝謝幫忙！"
+  },
+  {
+   "id": "dv-a1-wo",
+   "kind": "adv",
+   "word": "wo",
+   "zh": "哪裡",
+   "ex": "Wo wohnst du?",
+   "exZh": "你住在哪裡？"
+  },
+  {
+   "id": "dv-a1-wann",
+   "kind": "adv",
+   "word": "wann",
+   "zh": "何時",
+   "ex": "Wann kommst du?",
+   "exZh": "你什麼時候來？"
+  },
+  {
+   "id": "dv-a1-warum",
+   "kind": "adv",
+   "word": "warum",
+   "zh": "為什麼",
+   "ex": "Warum lernst du Deutsch?",
+   "exZh": "你為什麼學德文？"
+  },
+  {
+   "id": "dv-a1-viel",
+   "kind": "adv",
+   "word": "viel",
+   "zh": "很多",
+   "ex": "Ich habe viel Arbeit.",
+   "exZh": "我有很多工作。"
+  },
+  {
+   "id": "dv-a1-gern",
+   "kind": "adv",
+   "word": "gern",
+   "zh": "喜歡（做）",
+   "ex": "Ich lese gern.",
+   "exZh": "我喜歡閱讀。"
+  }
+ ]
+}

@@ -25,7 +25,7 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-4`
+- **Current version**: `CH20261205-5`
 - Do this automatically — user will never need to ask.
 
 ---
@@ -35,7 +35,15 @@ If lint or build fails → fix immediately before pushing.
 - `src/lib/language.ts`: `useLanguage()` (useSyncExternalStore) + `setLanguage()`, localStorage key `jp-learner:language` (`"ja"` | `"de"`)
 - `src/pages/HomePage.tsx` = switcher + `JapaneseHomePage` or `GermanHomePage`; header title follows `LANG_META[lang].title`
 - Japanese routes are unchanged (no prefix). German lives under `/de/...`
-- German content NOT built yet: `src/data/germanSections.ts` defines the framework (sections, planned items, A1/A2/B1); every tile goes to `GermanComingSoonPage`. When building a German feature, replace its `/de/<id>` route with the real page.
+- `src/data/germanSections.ts` defines the German home (sections, planned items, A1/A2/B1). Unbuilt tiles go to `GermanComingSoonPage`. When a feature is built: add its real route in `App.tsx` **before** `/de/:section`, set `route` (single tile) or `ready: true` (byLevel tiles) on the section.
+- Built so far: AI 口說陪練 (`/speaking`), 單字卡 (`/de/vocab/:level`), der/die/das (`/de/gender`)
+
+### German vocab (`data/german/vocab/{a1,a2,b1}.json`)
+- 552 words: `{id, kind: noun|verb|adj|adv, word, zh, ex, exZh, article?, plural?, forms?}`; `article: null` = plural-only noun
+- Source: `scratchpad/gen/de_vocab_{a1,a2,b1}.txt` (`type|word|forms|zh|example|exZh`) → `de_vocab.py`. IDs `dv-{level}-{slug}` are progress keys: append only.
+- `src/data/germanVocab.ts`: `getGermanVocab`, `genderNouns`, `genderHint` (suffix rules), `ARTICLE_STYLE` (der 藍 / die 紅 / das 綠)
+- Vocab SRS uses the drill Leitner logic with its own key `jp-learner:de-vocab` (`loadDrill(DE_VOCAB_KEY)`); gender-quiz misses in `jp-learner:de-gender-miss`
+- Every vocab example sentence is also a drill sentence (`{wordId}-ex`, topics `dvx-{level}-{kind}-{n}`); `/drill/session?topic=dvx-a1-*` drills a prefix
 
 ---
 

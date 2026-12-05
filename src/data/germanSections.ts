@@ -7,6 +7,8 @@ export interface GermanSection {
   desc: string;
   gradient: string;
   byLevel?: boolean;
+  /** byLevel sections whose /de/{id}/{level} pages are built */
+  ready?: boolean;
   route?: string;
   planned: string[];
 }
@@ -32,9 +34,10 @@ export const GERMAN_GROUPS: GermanGroup[] = [
         id: "vocab",
         emoji: "🃏",
         title: "單字卡",
-        desc: "間隔重複複習，附發音與例句",
+        desc: "552 字，間隔重複複習，附發音與例句",
         gradient: "",
         byLevel: true,
+        ready: true,
         planned: ["A1 約 650 字、A2 約 1300 字、B1 約 2400 字", "名詞附 der/die/das 與複數形", "SM2 間隔重複（和日文單字卡同一套）", "每個單字附例句與發音"],
       },
       {
@@ -43,6 +46,7 @@ export const GERMAN_GROUPS: GermanGroup[] = [
         title: "der / die / das 詞性練習",
         desc: "看名詞選冠詞，德文最大的難關",
         gradient: "from-sky-500 to-indigo-500",
+        route: "/de/gender",
         planned: ["快速三選一：der／die／das", "詞尾規則提示（-ung → die、-chen → das ⋯⋯）", "錯題自動加入複習清單", "顏色記憶法：陽性藍、陰性紅、中性綠"],
       },
     ],
