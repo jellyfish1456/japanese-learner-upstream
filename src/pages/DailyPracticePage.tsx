@@ -1,4 +1,4 @@
-import { pickBestVoice } from "../lib/ttsVoice";
+import { speak as speakText } from "../lib/speech";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { recordAction } from "../lib/streak";
 
@@ -123,13 +123,7 @@ function saveDailyRecord(rec: DailyRecord): void {
 // ── Speak helper ────────────────────────────────────────────────────────────
 
 function speak(text: string, rate = 0.85) {
-  window.speechSynthesis.cancel();
-  const utt = new SpeechSynthesisUtterance(text);
-  utt.lang = "ja-JP";
-  utt.rate = rate;
-  const ja = pickBestVoice();
-  if (ja) utt.voice = ja;
-  window.speechSynthesis.speak(utt);
+  speakText(text, "ja", rate);
 }
 
 // ── Main Component ──────────────────────────────────────────────────────────

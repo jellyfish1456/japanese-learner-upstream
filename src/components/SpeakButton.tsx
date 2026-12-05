@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { getBestJapaneseVoice } from "../lib/tts";
-import { LOCALE, speak, type SpeechLang } from "../lib/speech";
+import { speak, type SpeechLang } from "../lib/speech";
 import CopyButton from "./CopyButton";
 import { loadSettings } from "../lib/storage";
 
@@ -18,23 +17,8 @@ export default function SpeakButton({ text, className, rateOverride, lang = "ja"
     e.stopPropagation();
     const settings = loadSettings();
     const rate = rateOverride ?? settings.speechRate ?? 0.9;
-    if (lang === "de") {
-      setSpeaking(true);
-      speak(text, "de", rate, () => setSpeaking(false));
-      return;
-    }
-    if (!window.speechSynthesis) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = LOCALE[lang];
-    const v = getBestJapaneseVoice();
-    if (v) utterance.voice = v;
-    utterance.rate = rate;
-    utterance.pitch = 1.0;
-    utterance.onstart = () => setSpeaking(true);
-    utterance.onend = () => setSpeaking(false);
-    utterance.onerror = () => setSpeaking(false);
-    window.speechSynthesis.speak(utterance);
+    setSpeaking(true);
+    speak(text, lang, rate, () => setSpeaking(false));
   };
 
   const button = (

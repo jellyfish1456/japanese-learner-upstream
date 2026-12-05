@@ -53,7 +53,7 @@ export default defineConfig({
         navigateFallback: '/japanese-learner-upstream/index.html',
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024, // 4 MiB
-        // German neural-voice recordings: cache each one after first play (works offline later).
+        // German + Japanese neural-voice recordings: cache each one after first play (works offline later).
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.includes('/audio/de/'),
@@ -63,6 +63,16 @@ export default defineConfig({
               expiration: { maxEntries: 6000 },
               rangeRequests: true,
               cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/audio/ja/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'ja-audio',
+              expiration: { maxEntries: 4000 },
+              rangeRequests: true,
+              cacheableResponse: { statuses: [200] },
             },
           },
         ],

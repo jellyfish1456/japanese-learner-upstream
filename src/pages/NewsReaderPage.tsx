@@ -1,13 +1,8 @@
-import { pickBestVoice } from "../lib/ttsVoice";
+import { speak, stopSpeaking } from "../lib/speech";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { shadowingArticles } from "../data/shadowing";
 import RubyTextAuto from "../components/RubyTextAuto";
-
-// ── Voice helper ──────────────────────────────────────────────────────────────
-function getJapaneseVoice(): SpeechSynthesisVoice | null {
-  return pickBestVoice();
-}
 
 const SPEEDS = [0.5, 0.75, 1.0, 1.25] as const;
 type Speed = (typeof SPEEDS)[number];
@@ -27,7 +22,6 @@ export default function NewsReaderPage() {
   const [speed, setSpeed] = useState<Speed>(0.9 as Speed);
 
   const sentenceRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const utterRef = useRef<SpeechSynthesisUtterance | null>(null);
   const activeIdxRef = useRef(-1);
   const playingRef = useRef(false);
   const speedRef = useRef(speed);
@@ -51,7 +45,7 @@ export default function NewsReaderPage() {
   // Stop TTS on unmount
   useEffect(() => {
     return () => {
-      window.speechSynthesis.cancel();
+      stopSpeaking();
     };
   }, []);
 
@@ -67,35 +61,12 @@ export default function NewsReaderPage() {
     }
     setActiveIdx(idx);
 
-    window.speechSynthesis.cancel();
     const seg = art.segments[idx];
-    const utt = new SpeechSynthesisUtterance(seg.text);
-    utt.lang = "ja-JP";
-    utt.rate = speedRef.current;
-
-    const setVoice = () => {
-      const v = getJapaneseVoice();
-      if (v) utt.voice = v;
-    };
-    setVoice();
-    if (!utt.voice) {
-      window.speechSynthesis.onvoiceschanged = () => {
-        setVoice();
-        window.speechSynthesis.onvoiceschanged = null;
-      };
-    }
-
-    utt.onend = () => {
+    speak(seg.text, "ja", speedRef.current, () => {
       if (!playingRef.current) return;
       const next = activeIdxRef.current + 1;
       speakSegmentRef.current(next);
-    };
-    utt.onerror = () => {
-      setPlaying(false);
-    };
-
-    utterRef.current = utt;
-    window.speechSynthesis.speak(utt);
+    });
   }, []);
 
   // Keep ref in sync after declaration
@@ -105,7 +76,7 @@ export default function NewsReaderPage() {
 
   const handlePlay = useCallback(() => {
     if (playing) {
-      window.speechSynthesis.cancel();
+      stopSpeaking();
       setPlaying(false);
       setActiveIdx(-1);
       return;

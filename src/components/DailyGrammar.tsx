@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from "react";
 import Furigana from "./Furigana";
 import type { GrammarLesson } from "../hooks/useGrammarLessons";
-import { pickBestVoice } from "../lib/ttsVoice";
+import { speak as speakText } from "../lib/speech";
 
 interface GrammarLessonDataset {
   default?: GrammarLesson[];
@@ -45,17 +45,8 @@ function ExampleRow({ ja, en }: { ja: string; en: string }) {
   const [playing, setPlaying] = useState(false);
 
   const speak = useCallback(() => {
-    if (!window.speechSynthesis) return;
-    window.speechSynthesis.cancel();
-    const utt = new SpeechSynthesisUtterance(ja);
-    utt.lang = "ja-JP";
-    utt.rate = 0.9;
-    const voice = pickBestVoice();
-    if (voice) utt.voice = voice;
     setPlaying(true);
-    utt.onend = () => setPlaying(false);
-    utt.onerror = () => setPlaying(false);
-    window.speechSynthesis.speak(utt);
+    speakText(ja, "ja", 0.9, () => setPlaying(false));
   }, [ja]);
 
   const copy = useCallback(async () => {

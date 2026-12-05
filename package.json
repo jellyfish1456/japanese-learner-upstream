@@ -14,6 +14,8 @@
     "test:e2e:ui": "playwright test --ui",
     "audio:collect": "vite build --ssr scripts/de-audio/collect.ts --outDir node_modules/.de-audio --emptyOutDir --logLevel error && node node_modules/.de-audio/collect.js",
     "audio:generate": "python3 scripts/de-audio/generate.py",
+    "audio:ja:collect": "vite build --ssr scripts/ja-audio/collect.ts --outDir node_modules/.ja-audio --emptyOutDir --logLevel error && node node_modules/.ja-audio/collect.js",
+    "audio:ja:generate": "python3 scripts/de-audio/generate.py ja",
     "furigana": "vite build --ssr scripts/furigana/collect.ts --outDir node_modules/.furigana --emptyOutDir --logLevel error && node node_modules/.furigana/collect.js && python3 scripts/furigana/generate.py"
   },
   "dependencies": {

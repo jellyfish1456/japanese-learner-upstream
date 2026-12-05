@@ -1,4 +1,4 @@
-import { DE_DEFAULT_VOICE, playDeAudio, stopDeAudio, voiceForSpeaker } from "./deAudio";
+import { DE_DEFAULT_VOICE, playDeAudio, playJaAudio, stopDeAudio, voiceForSpeaker } from "./deAudio";
 import { pickBestVoice } from "./ttsVoice";
 
 export type SpeechLang = "ja" | "de";
@@ -52,8 +52,8 @@ export function stopSpeaking(): void {
 }
 
 /**
- * Speak a sentence. German uses the pre-generated neural recording when available
- * (natural voice), falling back to the browser voice.
+ * Speak a sentence. German and Japanese use the pre-generated neural recording when
+ * available (natural voice), falling back to the browser voice.
  */
 export function speak(text: string, lang: SpeechLang, rate = 0.9, onEnd?: () => void, voice = DE_DEFAULT_VOICE): void {
   stopSpeaking();
@@ -61,7 +61,7 @@ export function speak(text: string, lang: SpeechLang, rate = 0.9, onEnd?: () => 
     playDeAudio(text, voice, rate, () => onEnd?.(), () => browserSpeak(text, lang, rate, onEnd));
     return;
   }
-  browserSpeak(text, lang, rate, onEnd);
+  playJaAudio(text, rate, () => onEnd?.(), () => browserSpeak(text, lang, rate, onEnd));
 }
 
 // ── Speech recognition ───────────────────────────────────────────────────────

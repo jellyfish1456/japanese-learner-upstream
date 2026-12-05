@@ -173,6 +173,12 @@ data/
 - Workbox caches `/audio/de/` CacheFirst at runtime (not precached).
 - German `SpeakButton` also renders a `CopyButton` (tap to copy, ✓ feedback). `CopyButton` is used in drill, listening, Goethe transcripts.
 
+### Japanese neural audio (pre-generated MP3s) — IMPORTANT
+- Browser Japanese voices sound robotic, so every Japanese sentence/word in the app data is pre-recorded with `ja-JP-NanamiNeural` (edge-tts) into `public/audio/ja/<hash>.mp3` (24 kbps mono, ~13k files, ~100 MB).
+- Runtime: `speak(text, "ja", rate, onEnd)` → `playJaAudio` (`src/lib/deAudio.ts`, filename = cyrb53(`voice|normalizeJa(text)`), normalizeJa strips 【】 and |) → falls back to browser TTS if the file is missing. **All Japanese playback must go through `speak()`** (SpeakButton, drill, kana, DailyGrammar, DailyPractice, listening session, shadowing, news reader already do) — never `new SpeechSynthesisUtterance` directly. Stop with `stopSpeaking()`.
+- **After adding or changing Japanese text, regenerate before pushing:** `npm run audio:ja:collect && npm run audio:ja:generate` (skips existing files, deletes stale ones). `scripts/ja-audio/collect.ts` gathers drill, grammar lessons, notes, kana, vocab (word, reading, 例： example), grammar cards, dialogues, shadowing/news, speaking scenarios, verb forms. If a new screen speaks a new data field, add it to the collector. The voice reads `ttsText()` (drops ～, V/N placeholders, ＋→ etc.) while the filename hashes the displayed text.
+- Workbox caches `/audio/ja/` CacheFirst at runtime (cache `ja-audio`). Pushing needs `git config http.postBuffer 524288000`.
+
 ### 筆記整理專區 (user's own notes) — `/notes?lang=ja|de`
 - The user sends photos/videos of handwritten notes; Claude turns them into items and **appends** a new batch file. Never rewrite or renumber old batches.
 - Video → frames: `ffmpeg -i note.mov -vf "fps=1/2,scale=1280:-1" frames/%03d.jpg`, read frames, dedupe items that appear in several frames.

@@ -1,7 +1,7 @@
-"""Generate German neural-voice MP3s for scripts/de-audio/jobs.json into public/audio/de/.
+"""Generate neural-voice MP3s for scripts/{lang}-audio/jobs.json into public/audio/{lang}/.
 
 Requires: pip install edge-tts ; ffmpeg on PATH.
-Usage: python3 scripts/de-audio/generate.py   (skips files that already exist)
+Usage: python3 scripts/de-audio/generate.py [de|ja]   (default de; skips files that already exist)
 """
 import asyncio
 import json
@@ -13,9 +13,12 @@ import tempfile
 import edge_tts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "public", "audio", "de")
-JOBS = os.path.join(ROOT, "scripts", "de-audio", "jobs.json")
+LANG = sys.argv[1] if len(sys.argv) > 1 else "de"
+OUT = os.path.join(ROOT, "public", "audio", LANG)
+JOBS = os.path.join(ROOT, "scripts", f"{LANG}-audio", "jobs.json")
 CONCURRENCY = 8
+# Japanese clips are short and numerous: 24 kbps mono keeps the repo small and still sounds clean.
+BITRATE = "24k" if LANG == "ja" else "32k"
 
 
 async def one(job, sem, stats):
@@ -31,7 +34,7 @@ async def one(job, sem, stats):
                 await edge_tts.Communicate(job["text"], job["voice"]).save(raw)
                 # Re-encode to 32 kbps mono: half the size, still clear for speech.
                 proc = await asyncio.create_subprocess_exec(
-                    "ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-ac", "1", "-b:a", "32k", dest,
+                    "ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-ac", "1", "-b:a", BITRATE, dest,
                     stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                 )
                 _, err = await proc.communicate()

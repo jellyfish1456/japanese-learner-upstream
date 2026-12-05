@@ -1,4 +1,4 @@
-import { pickBestVoice } from "../lib/ttsVoice";
+import { speak, stopSpeaking } from "../lib/speech";
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { shadowingArticles } from "../data/shadowing";
@@ -56,11 +56,6 @@ declare global {
 
 const SPEEDS = [0.5, 0.75, 1.0, 1.25] as const;
 type Speed = (typeof SPEEDS)[number];
-
-// ── Voice helpers ────────────────────────────────────────────────────────────
-function getJapaneseVoice(): SpeechSynthesisVoice | null {
-  return pickBestVoice();
-}
 
 // ── Extract YouTube video ID from URL or plain ID ───────────────────────────
 function parseYouTubeId(input: string): string | null {
@@ -141,10 +136,6 @@ export default function ShadowingPage() {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>(0.75);
 
-  // voicesReady — use lazy initializer so we don't call setState synchronously in an effect
-  const [voicesReady, setVoicesReady] = useState(
-    () => !!(typeof window !== "undefined" && window.speechSynthesis?.getVoices()?.length)
-  );
 
   // Display
   const [showZH, setShowZH] = useState(false);
@@ -195,15 +186,8 @@ export default function ShadowingPage() {
   // Cleanup STT on unmount
   useEffect(() => () => { sttRef.current?.stop(); }, []);
 
-  // ── Listen for voices (no synchronous setState) ───────────────────────────
-  useEffect(() => {
-    const onVoicesChanged = () => setVoicesReady(true);
-    window.speechSynthesis?.addEventListener("voiceschanged", onVoicesChanged);
-    return () => {
-      window.speechSynthesis?.removeEventListener("voiceschanged", onVoicesChanged);
-      window.speechSynthesis?.cancel();
-    };
-  }, []);
+  // Stop audio when leaving the page
+  useEffect(() => () => stopSpeaking(), []);
 
   // ── Fetch YouTube captions via proxy when ytId changes ───────────────────
   // Strategy: proxy tries youtube-transcript first. If that fails (transcript
@@ -320,18 +304,11 @@ export default function ShadowingPage() {
 
   // ── TTS playback ──────────────────────────────────────────────────────────
   const speakSegment = useCallback((idx: number) => {
-    window.speechSynthesis.cancel();
     const segs = displaySegments;
     if (!segs[idx]) return;
-    const utt = new SpeechSynthesisUtterance(segs[idx].text);
-    utt.lang = "ja-JP";
-    utt.rate = speed;
-    if (voicesReady) {
-      const v = getJapaneseVoice();
-      if (v) utt.voice = v;
-    }
-    utt.onstart = () => { setTtsIdx(idx); setPlaying(true); };
-    utt.onend = () => {
+    setTtsIdx(idx);
+    setPlaying(true);
+    speak(segs[idx].text, "ja", speed, () => {
       if (repeatMode) {
         speakSegmentRef.current?.(idx);
       } else if (autoNext && idx + 1 < segs.length) {
@@ -341,10 +318,8 @@ export default function ShadowingPage() {
         setPlaying(false);
         setTtsIdx(-1);
       }
-    };
-    utt.onerror = () => { setPlaying(false); setTtsIdx(-1); };
-    window.speechSynthesis.speak(utt);
-  }, [displaySegments, speed, voicesReady, repeatMode, autoNext]);
+    });
+  }, [displaySegments, speed, repeatMode, autoNext]);
 
   // Keep ref in sync (useLayoutEffect = after render, before paint — safe for refs)
   useLayoutEffect(() => {
@@ -353,7 +328,7 @@ export default function ShadowingPage() {
 
   const handleTtsPlay = () => {
     if (playing) {
-      window.speechSynthesis.cancel();
+      stopSpeaking();
       setPlaying(false);
       setTtsIdx(-1);
     } else {
@@ -363,14 +338,14 @@ export default function ShadowingPage() {
   };
 
   const handleSegmentClick = (idx: number) => {
-    window.speechSynthesis.cancel();
+    stopSpeaking();
     setTtsIdx(idx);
     setPlaying(false);
     speakSegment(idx);
   };
 
   const handleSpeedChange = (s: Speed) => {
-    window.speechSynthesis.cancel();
+    stopSpeaking();
     setPlaying(false);
     setTtsIdx(-1);
     setSpeed(s);

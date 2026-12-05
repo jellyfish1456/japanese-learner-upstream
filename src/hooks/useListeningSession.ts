@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useDialoguesByLevel } from "./useDialogues";
 import type { DialogueLine } from "../types/dialogue";
-import { pickBestVoice } from "../lib/ttsVoice";
+import { speak as speakText } from "../lib/speech";
 
 export interface ListeningQuestion {
   japanese: string;
@@ -58,20 +58,11 @@ export function useListeningSession(level: string, questionCount = 10, speed = 1
   const [done, setDone] = useState(false);
 
   const question = questions[index] ?? null;
-  const synthRef = useRef<SpeechSynthesisUtterance | null>(null);
   const speedRef = useRef<number>(speed);
   useEffect(() => { speedRef.current = speed; }, [speed]);
 
   const speak = useCallback((text: string) => {
-    if (!window.speechSynthesis) return;
-    window.speechSynthesis.cancel();
-    const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = "ja-JP";
-    utt.rate = speedRef.current;
-    const voice = pickBestVoice();
-    if (voice) utt.voice = voice;
-    synthRef.current = utt;
-    window.speechSynthesis.speak(utt);
+    speakText(text, "ja", speedRef.current);
   }, []);
 
   // Auto-play when question changes
