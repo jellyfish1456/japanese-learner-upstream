@@ -30,6 +30,7 @@ import PhraseSearchPage from "./pages/PhraseSearchPage";
 import QuickQuizPage from "./pages/QuickQuizPage";
 import JlptPracticePage from "./pages/JlptPracticePage";
 import SpeakingPracticePage from "./pages/SpeakingPracticePage";
+import GermanComingSoonPage from "./pages/GermanComingSoonPage";
 
 export default function App() {
   return (
@@ -69,6 +70,8 @@ export default function App() {
           <Route path="/japan-travel/:prefectureId/spot/:spotIndex" element={<SpotDetailPage />} />
           <Route path="/japan-travel/:prefectureId/sengoku" element={<SengokuHeroPage />} />
           <Route path="/sengoku-timeline" element={<SengokuTimelinePage />} />
+          <Route path="/de/:section" element={<GermanComingSoonPage />} />
+          <Route path="/de/:section/:level" element={<GermanComingSoonPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/about" element={<AboutPage />} />
         </Routes>

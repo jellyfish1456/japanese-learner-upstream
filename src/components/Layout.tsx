@@ -1,5 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useDarkMode } from "../hooks/useDarkMode";
+import { LANG_META, useLanguage } from "../lib/language";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -10,6 +11,7 @@ export default function Layout({ children }: LayoutProps) {
   const location = useLocation();
   const isHome = location.pathname === "/";
   const { isDark, toggle } = useDarkMode();
+  const lang = useLanguage();
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -37,7 +39,7 @@ export default function Layout({ children }: LayoutProps) {
             className="flex-1 text-lg font-bold text-gray-900 dark:text-gray-50 cursor-pointer"
             onClick={() => navigate("/")}
           >
-            Chris 每日日文學習
+            {LANG_META[lang].title}
           </h1>
 
           {/* Home button */}

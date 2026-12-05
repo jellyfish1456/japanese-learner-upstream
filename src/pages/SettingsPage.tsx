@@ -4,7 +4,7 @@ import SyncSection from "../components/SyncSection";
 
 declare const __BUILD_TIME__: string;
 
-const APP_VERSION = "CH20261205-1";
+const APP_VERSION = "CH20261205-2";
 const HAS_GOOGLE_ID   = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
 const HAS_CAPTION_PROXY = Boolean(import.meta.env.VITE_CAPTION_PROXY_URL);
 
@@ -237,7 +237,7 @@ export default function SettingsPage() {
         </div>
         <div className="flex justify-between items-center">
           <span className="text-sm text-gray-600 dark:text-gray-300">名稱</span>
-          <span className="text-sm text-gray-700 dark:text-gray-300">Chris 每日日文學習</span>
+          <span className="text-sm text-gray-700 dark:text-gray-300">Chris 每日日文・德文學習</span>
         </div>
         <p className="text-xs text-gray-400 dark:text-gray-500 pt-1 border-t border-gray-100 dark:border-gray-700">
           版本格式：CH[日期]-[更新次數]

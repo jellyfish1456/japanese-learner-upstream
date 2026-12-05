@@ -1,6 +1,6 @@
 # Japanese Learner App - Project Context
 
-**Project**: 日本語學習網站（Chris 每日日文學習）  
+**Project**: 日文＋德文學習網站（Chris 每日日文學習 / 每日德文學習）  
 **Tech Stack**: React + TypeScript + Vite + Tailwind CSS v4 + React Router v6  
 **Hosted**: GitHub Pages `/japanese-learner-upstream/`  
 **Repo**: https://github.com/jellyfish1456/japanese-learner-upstream
@@ -25,8 +25,17 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-1`
+- **Current version**: `CH20261205-2`
 - Do this automatically — user will never need to ask.
+
+---
+
+## 🌐 Language Switch (日文 / 德文)
+
+- `src/lib/language.ts`: `useLanguage()` (useSyncExternalStore) + `setLanguage()`, localStorage key `jp-learner:language` (`"ja"` | `"de"`)
+- `src/pages/HomePage.tsx` = switcher + `JapaneseHomePage` or `GermanHomePage`; header title follows `LANG_META[lang].title`
+- Japanese routes are unchanged (no prefix). German lives under `/de/...`
+- German content NOT built yet: `src/data/germanSections.ts` defines the framework (sections, planned items, A1/A2/B1); every tile goes to `GermanComingSoonPage`. When building a German feature, replace its `/de/<id>` route with the real page.
 
 ---
 
@@ -141,6 +150,7 @@ data/
 /verb-conjugation           → VerbConjugationPage
 /quick-quiz                 → QuickQuizPage
 /speaking[/:scenarioId]     → SpeakingPracticePage
+/de/:section[/:level]       → GermanComingSoonPage (placeholder)
 /jlpt                       → JlptPracticePage
 /jlpt/:level                → JlptPracticePage
 /jlpt/:level/:section       → JlptPracticePage
@@ -157,6 +167,7 @@ data/
 
 ### NHK News Article Auto-Refresh
 - **Workflow**: `.github/workflows/refresh-articles.yml`
+- **⏸️ PAUSED (2026-12-05)**: disabled via `gh workflow disable refresh-articles.yml` at user request. Re-enable ONLY when the user says so: `gh workflow enable refresh-articles.yml`
 - **Schedule**: Weekly, Mon-Fri at 06:00 UTC (14:00 台灣時間), cron: `0 6 * * 1-5`
   - Monday is the primary run; Tue-Fri are fallback retries if NHK had no new articles (holidays)
   - Once articles are added for the week (`addedOn` field), subsequent runs skip automatically
