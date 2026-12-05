@@ -8,6 +8,13 @@ import { recordAction } from "../lib/streak";
 
 const MODULE_NAME: Record<string, string> = { hoeren: "Hören 聽力", lesen: "Lesen 閱讀" };
 
+function optCols(opts: string[]): string {
+  const short = opts.every((o) => o.length <= 8);
+  if (opts.length > 3 && short) return "grid-cols-4";
+  if (opts.length === 2 && opts[0].length < 12) return "grid-cols-2";
+  return "grid-cols-1";
+}
+
 function AudioButton({ script, limit, practice, id }: { script: ScriptLine[]; limit: number; practice: boolean; id: string }) {
   const [plays, setPlays] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -124,7 +131,7 @@ function TeilView({ t, practice, onDone }: { t: ExamTeil; practice: boolean; onD
                   <div className="text-base font-semibold text-gray-900 dark:text-gray-50">{it.q}</div>
                 </div>
               </div>
-              <div className={`mt-2 grid gap-2 ${it.opts.length === 2 && it.opts[0].length < 12 ? "grid-cols-2" : "grid-cols-1"}`}>
+              <div className={`mt-2 grid gap-2 ${optCols(it.opts)}`}>
                 {it.opts.map((o, oi) => {
                   const letter = it.opts.length === 3 ? `${"abc"[oi]}) ` : "";
                   let style = "bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200";
@@ -139,7 +146,7 @@ function TeilView({ t, practice, onDone }: { t: ExamTeil; practice: boolean; onD
                       key={oi}
                       disabled={submitted}
                       onClick={() => setAnswers((a) => ({ ...a, [i]: oi }))}
-                      className={`px-3 py-2.5 rounded-xl text-left text-sm font-medium tap-active ${style}`}
+                      className={`px-3 py-2.5 rounded-xl text-sm font-medium tap-active ${it.opts.length > 3 ? "text-center" : "text-left"} ${style}`}
                     >
                       {letter}
                       {o}

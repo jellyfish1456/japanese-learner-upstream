@@ -1,7 +1,9 @@
 import { EXAM_A1 } from "./a1";
+import { EXAM_A2 } from "./a2";
+import { EXAM_B1 } from "./b1";
 import type { ExamLevel, ExamTeil, SpeakingTask, WritingTask } from "./types";
 
-export const EXAMS: ExamLevel[] = [EXAM_A1];
+export const EXAMS: ExamLevel[] = [EXAM_A1, EXAM_A2, EXAM_B1];
 
 export function getExam(level: string): ExamLevel | undefined {
   return EXAMS.find((e) => e.level === level.toUpperCase());

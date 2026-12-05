@@ -25,7 +25,7 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-12`
+- **Current version**: `CH20261205-13`
 - Do this automatically — user will never need to ask.
 
 ---
@@ -41,6 +41,8 @@ If lint or build fails → fix immediately before pushing.
   - `teile` (Hören/Lesen Teil N, items with `audio` script / `text` / `opts` / `a` / `zh`, `plays` = times audio is played in the real exam, optional `shared` texts or `sharedAudio`) → `/de/goethe/run?level&module[&teil]` (`GoetheRunPage`; best % per Teil in `jp-learner:goethe-scores`; 60% = pass)
   - `writing` (form-filling or text with content points, model, Redemittel, ChatGPT marking prompt; drafts in `jp-learner:goethe-writing`) → `/de/goethe/write/:taskId`
   - `speaking` (random-draw cards, model, Redemittel, ChatGPT examiner prompt) → `/de/goethe/speak/:taskId`
+  - All three levels are registered in `EXAMS`: A1 (Hören 3 / Lesen 3), A2 (Lesen 4 / Hören 4), B1 (Lesen 5 / Hören 4, incl. ad matching with "0 無" and "Wer sagt was?" discussion). Answer `a` must be a valid index in `opts`; options ≤8 chars with >3 choices render as a 4-column grid.
+  - The German home page shows an `ExamBlock` (A1/A2/B1 tiles with passed-Teil counts) right under the study-order tip.
   - Hören audio = `speakScript()` in `speech.ts` (different voice/pitch per speaker)
   - `src/data/germanGoethe.ts` is now only the source of drill topics `gt-{level}` and 旅遊 (`/de/travel`, `src/data/germanTravel.ts`, 16 states + AT + CH; phrases → A2 drill topic `trv-de`)
 - 文法表格 (`/de/tables?cat=`): `src/data/germanTables.ts` (`GRAMMAR_TABLES`, `LESSON_TABLES` maps lesson id → table ids shown inside the lesson); rendered by `GrammarTableView` (gender colours, `stem|ending` underlines the ending, 🙈 cover-and-recall mode). `GermanCasesPage` reuses these tables.

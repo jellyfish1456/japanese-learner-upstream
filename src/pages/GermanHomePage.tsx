@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import StreakBar from "../components/StreakBar";
+import { EXAMS } from "../data/goethe";
+import { loadScores } from "../lib/goetheProgress";
 import { GERMAN_GROUPS, GERMAN_LEVELS, type GermanSection } from "../data/germanSections";
 
 function SoonBadge() {
@@ -60,6 +63,34 @@ function SectionBlock({ s }: { s: GermanSection }) {
   );
 }
 
+function ExamBlock() {
+  const navigate = useNavigate();
+  const [scores] = useState(() => loadScores());
+  return (
+    <div className="mt-6 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
+      <div className="text-lg font-bold text-gray-900 dark:text-gray-50">📝 歌德檢定訓練</div>
+      <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">🎧 聽・📖 讀・✍️ 寫・🗣️ 說，依 Goethe-Zertifikat 真實題型</div>
+      <div className="mt-3 grid grid-cols-3 gap-3">
+        {EXAMS.map((e) => {
+          const passed = e.teile.filter((t) => (scores[t.id] ?? 0) >= 60).length;
+          return (
+            <button
+              key={e.level}
+              onClick={() => navigate(`/de/goethe?level=${e.level}`)}
+              className="bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-2xl py-3 text-center tap-active shadow-sm"
+            >
+              <div className="text-xl font-bold">{e.level}</div>
+              <div className="text-[11px] opacity-90 mt-0.5 tabular-nums">
+                及格 {passed}/{e.teile.length} Teil
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function GermanHomePage() {
   return (
     <div className="pb-8">
@@ -74,6 +105,8 @@ export default function GermanHomePage() {
           每天先做上面的「短句特訓」10 句，再背單字、看一課文法。所有例句、對話和口說句都會自動進入短句特訓。
         </p>
       </div>
+
+      <ExamBlock />
 
       {GERMAN_GROUPS.map((g) => (
         <div key={g.title} className="mt-8">
