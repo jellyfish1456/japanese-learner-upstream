@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import GrammarTableView from "../components/GrammarTableView";
 import SpeakButton from "../components/SpeakButton";
+import { findTable, LESSON_TABLES } from "../data/germanTables";
 import { getGermanLessons } from "../data/germanGrammar";
 import { GERMAN_LEVELS } from "../data/germanSections";
 
@@ -17,7 +19,13 @@ export default function GermanGrammarPage() {
   return (
     <div className="pb-12">
       <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-50">📖 德文文法 {level.toUpperCase()}</h2>
-      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{lessons.length} 課，每課例句都可以進短句特訓開口練</p>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{lessons.length} 課，每課附變化表，例句都可以進短句特訓開口練</p>
+      <button
+        onClick={() => navigate("/de/tables")}
+        className="mt-3 w-full py-3 rounded-xl font-bold bg-gradient-to-r from-indigo-500 to-blue-500 text-white tap-active"
+      >
+        📊 所有文法表格總覽（der/die/das、四格、動詞、形容詞⋯⋯）
+      </button>
 
       <div className="mt-4 grid grid-cols-3 gap-1 p-1 bg-gray-200/70 dark:bg-gray-800 rounded-2xl">
         {GERMAN_LEVELS.map((l) => (
@@ -54,6 +62,10 @@ export default function GermanGrammarPage() {
               {isOpen && (
                 <div className="px-4 pb-4 space-y-3">
                   <p className="text-base leading-relaxed text-gray-700 dark:text-gray-300">{l.explanation}</p>
+                  {(LESSON_TABLES[l.id] ?? []).map((tid) => {
+                    const t = findTable(tid);
+                    return t ? <GrammarTableView key={tid} t={t} compact /> : null;
+                  })}
                   <div className="space-y-2">
                     {l.examples.map((e) => (
                       <div key={e.de} className="bg-gray-50 dark:bg-gray-900/40 rounded-xl p-3 flex items-start gap-2">

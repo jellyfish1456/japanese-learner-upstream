@@ -56,6 +56,15 @@ export const GERMAN_GROUPS: GermanGroup[] = [
     subtitle: "變格、動詞變化、語序，一個一個攻破",
     sections: [
       {
+        id: "tables",
+        emoji: "📊",
+        title: "文法表格總覽",
+        desc: "38 張變化表：冠詞四格、代名詞、動詞、形容詞詞尾，可遮住背",
+        gradient: "from-indigo-500 to-blue-500",
+        route: "/de/tables",
+        planned: [],
+      },
+      {
         id: "verbs",
         emoji: "🔄",
         title: "動詞變化表",
