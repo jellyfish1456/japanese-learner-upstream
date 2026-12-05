@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getDrillLevels } from "../data/drill";
+import { getDrillLevels, TOPIC_GROUPS, topicGroup, type TopicGroup } from "../data/drill";
 import { LANG_META, useLanguage } from "../lib/language";
 import { MASTERED_BOX, isDue, loadDailyCount, loadDrill, loadDrillMode, saveDrillMode, today, type DrillMode } from "../lib/drillProgress";
 import { canRecognize } from "../lib/speech";
@@ -28,6 +28,7 @@ export default function DrillHomePage() {
   const [levelPick, setLevelPick] = useState(() => loadLevel(lang, levels[0]?.level ?? ""));
   const [mode, setMode] = useState<DrillMode>(() => loadDrillMode());
   const [showAll, setShowAll] = useState(false);
+  const [group, setGroup] = useState<TopicGroup | null>(null);
   const [cards] = useState(() => loadDrill());
   const [day] = useState(() => today());
   const [dailyCount] = useState(() => loadDailyCount());
@@ -43,11 +44,15 @@ export default function DrillHomePage() {
   const learned = all.filter((s) => cards[s.id]).length;
   const mastered = all.filter((s) => (cards[s.id]?.box ?? 0) >= MASTERED_BOX).length;
   const due = all.filter((s) => isDue(cards[s.id], day)).length;
-  const visibleTopics = showAll ? level.topics : level.topics.slice(0, 15);
+  const groups = TOPIC_GROUPS.map((g) => ({ ...g, count: level.topics.filter((t) => topicGroup(t.id) === g.id).length })).filter((g) => g.count > 0);
+  const activeGroup = groups.some((g) => g.id === group) ? group : null;
+  const groupTopics = activeGroup ? level.topics.filter((t) => topicGroup(t.id) === activeGroup) : level.topics;
+  const visibleTopics = showAll ? groupTopics : groupTopics.slice(0, 15);
 
   const pickLevel = (l: string) => {
     setLevelPick(l);
     setShowAll(false);
+    setGroup(null);
     try {
       localStorage.setItem(LEVEL_KEY + lang, l);
     } catch { /* ignore */ }
@@ -58,9 +63,10 @@ export default function DrillHomePage() {
     saveDrillMode(m);
   };
 
-  const start = (topic?: string) => {
+  const start = (topic?: string, g?: TopicGroup) => {
     const q = new URLSearchParams({ lang, level: level.level, mode });
     if (topic) q.set("topic", topic);
+    if (g) q.set("group", g);
     navigate(`/drill/session?${q.toString()}`);
   };
 
@@ -148,6 +154,30 @@ export default function DrillHomePage() {
 
       {/* Topics */}
       <h3 className="mt-7 mb-2 text-sm font-semibold text-gray-500 dark:text-gray-400">依主題練習</h3>
+      <div className="-mx-1 px-1 mb-3 flex gap-2 overflow-x-auto pb-1">
+        {[{ id: null, label: "全部", count: level.topics.length }, ...groups].map((g) => (
+          <button
+            key={g.id ?? "all"}
+            onClick={() => {
+              setGroup(g.id);
+              setShowAll(false);
+            }}
+            className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap tap-active ${
+              activeGroup === g.id ? "bg-blue-500 text-white" : "bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
+            }`}
+          >
+            {g.label} <span className="opacity-70 tabular-nums">{g.count}</span>
+          </button>
+        ))}
+      </div>
+      {activeGroup && (
+        <button
+          onClick={() => start(undefined, activeGroup)}
+          className="mb-3 w-full py-3 rounded-xl font-bold bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 tap-active"
+        >
+          ▶️ 只練「{groups.find((g) => g.id === activeGroup)?.label}」10 句
+        </button>
+      )}
       <div className="space-y-2">
         {visibleTopics.map((t) => {
           const n = t.sentences.length;
@@ -172,12 +202,12 @@ export default function DrillHomePage() {
           );
         })}
       </div>
-      {!showAll && level.topics.length > visibleTopics.length && (
+      {!showAll && groupTopics.length > visibleTopics.length && (
         <button
           onClick={() => setShowAll(true)}
           className="mt-3 w-full py-2.5 text-sm text-blue-600 dark:text-blue-400 tap-active"
         >
-          顯示全部 {level.topics.length} 個主題 ▾
+          顯示全部 {groupTopics.length} 個主題 ▾
         </button>
       )}
     </div>

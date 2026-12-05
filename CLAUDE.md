@@ -25,7 +25,7 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-5`
+- **Current version**: `CH20261205-6`
 - Do this automatically — user will never need to ask.
 
 ---
@@ -55,6 +55,9 @@ If lint or build fails → fix immediately before pushing.
 - `src/lib/drillProgress.ts`: Leitner boxes (intervals 0/1/2/4/7/15/30 days), key `jp-learner:drill`
 - **Sentence IDs are progress keys — never renumber/reorder existing German sentences; append new ones.**
 - `DrillHero` sits right under the language switcher on both homes.
+- Japanese sources per level: 口說情境 (N4, `sp-*`) → 文法句型 (`gx-{grammarId}-{i}` from `data/grammar-n*.json` examples, 【】 stripped, 15/topic) → dialogues → 單字例句 (`vx-{vocabId}`, text after last `例：` in `full_explanation`, 25/topic). Only sentences 4–30 chars.
+- German sources: 口說情境 → `data/german/sentences/*.json` (生活短句) → vocab examples (`dvx-*`)
+- `topicGroup(id)` derives the category from the id prefix; drill hub has category chips and `/drill/session?group=grammar` drills one category
 
 ---
 

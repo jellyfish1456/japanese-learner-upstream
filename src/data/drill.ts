@@ -31,6 +31,58 @@ interface GermanFile {
   topics: DrillTopic[];
 }
 
+interface JaGrammarFile {
+  level: string;
+  data: { id: string; japanese: string; examples?: { sentence: string; chinese: string }[] }[];
+}
+
+interface JaVocabFile {
+  level: string;
+  data: { id: string; full_explanation: string; example_chinese?: string }[];
+}
+
+const jaGrammar = import.meta.glob<JaGrammarFile>("../../data/grammar-n*.json", { eager: true, import: "default" });
+const jaVocab = import.meta.glob<JaVocabFile>("../../data/n*_vocab.json", { eager: true, import: "default" });
+
+function chunk<T>(arr: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+}
+
+const fits = (t: string) => t.length >= 4 && t.length <= 30;
+
+/** Grammar example sentences (【】 markers stripped), ~15 per topic. IDs: gx-{grammarId}-{i}. */
+function jaGrammarTopics(level: string): DrillTopic[] {
+  const file = Object.values(jaGrammar).find((f) => f.level === level);
+  if (!file) return [];
+  const items = file.data.flatMap((g) =>
+    (g.examples ?? [])
+      .map((e, i) => ({ id: `gx-${g.id}-${i}`, text: e.sentence.replace(/[【】]/g, ""), zh: e.chinese, point: g.japanese }))
+      .filter((x) => fits(x.text)),
+  );
+  return chunk(items, 15).map((c, i) => {
+    const points = [...new Set(c.map((x) => x.point))];
+    return {
+      id: `gx-${level.toLowerCase()}-${i + 1}`,
+      emoji: "📐",
+      title: `文法句型 ${i + 1}：${points.slice(0, 3).join("、")}${points.length > 3 ? "⋯" : ""}`,
+      sentences: c.map(({ id, text, zh }) => ({ id, text, zh })),
+    };
+  });
+}
+
+/** Vocab example sentences (text after the last 例：), 25 per topic. IDs: vx-{vocabId}. */
+function jaVocabTopics(level: string): DrillTopic[] {
+  const file = Object.values(jaVocab).find((f) => f.level === level);
+  if (!file) return [];
+  const items = file.data
+    .filter((v) => v.full_explanation.includes("例：") && v.example_chinese)
+    .map((v) => ({ id: `vx-${v.id}`, text: v.full_explanation.split("例：").pop()!.trim(), zh: v.example_chinese! }))
+    .filter((x) => fits(x.text));
+  return chunk(items, 25).map((c, i) => ({ id: `vx-${level.toLowerCase()}-${i + 1}`, emoji: "🔤", title: `單字例句 ${i + 1}`, sentences: c }));
+}
+
 const jaModules = import.meta.glob<DialogueFile>("../../data/dialogues/*.json", { eager: true, import: "default" });
 const deModules = import.meta.glob<GermanFile>("../../data/german/sentences/*.json", { eager: true, import: "default" });
 
@@ -54,6 +106,8 @@ function buildJapanese(): DrillLevel[] {
           return true;
         }),
     }));
+    topics.unshift(...jaGrammarTopics(file.level));
+    topics.push(...jaVocabTopics(file.level));
     if (file.level === "N4") {
       topics.unshift(
         ...SPEAKING_SCENARIOS.map((s) => ({
@@ -107,6 +161,24 @@ function buildGerman(): DrillLevel[] {
       ],
     }))
     .sort((a, b) => DE_ORDER.indexOf(a.level) - DE_ORDER.indexOf(b.level));
+}
+
+export type TopicGroup = "speak" | "life" | "grammar" | "dialogue" | "vocab";
+
+export const TOPIC_GROUPS: { id: TopicGroup; label: string }[] = [
+  { id: "speak", label: "🎙️ 口說情境" },
+  { id: "life", label: "🌱 生活短句" },
+  { id: "grammar", label: "📐 文法句型" },
+  { id: "dialogue", label: "💬 對話" },
+  { id: "vocab", label: "🔤 單字例句" },
+];
+
+export function topicGroup(topicId: string): TopicGroup {
+  if (topicId.startsWith("sp-")) return "speak";
+  if (topicId.startsWith("gx-")) return "grammar";
+  if (topicId.startsWith("vx-") || topicId.startsWith("dvx-")) return "vocab";
+  if (topicId.startsWith("de-")) return "life";
+  return "dialogue";
 }
 
 const CACHE: Partial<Record<Lang, DrillLevel[]>> = {};

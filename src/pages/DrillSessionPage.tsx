@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { findTopic, getDrillLevels, type DrillSentence } from "../data/drill";
+import { findTopic, getDrillLevels, TOPIC_GROUPS, topicGroup, type DrillSentence, type TopicGroup } from "../data/drill";
 import type { Lang } from "../lib/language";
 import { addDailyCount, gradeCard, isDue, loadDrill, today, type DrillMode } from "../lib/drillProgress";
 import { canRecognize, chunkSentence, listenOnce, scoreSpeech, speak, type ListenHandle } from "../lib/speech";
@@ -17,14 +17,14 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-function buildQueue(lang: Lang, level: string, topicId: string | null): DrillSentence[] {
+function buildQueue(lang: Lang, level: string, topicId: string | null, group: TopicGroup | null): DrillSentence[] {
   const cards = loadDrill();
   const day = today();
   const pool = topicId?.endsWith("*")
     ? getDrillLevels(lang).flatMap((l) => l.topics).filter((t) => t.id.startsWith(topicId.slice(0, -1))).flatMap((t) => t.sentences)
     : topicId
     ? findTopic(lang, topicId)?.topic.sentences ?? []
-    : getDrillLevels(lang).find((l) => l.level === level)?.topics.flatMap((t) => t.sentences) ?? [];
+    : getDrillLevels(lang).find((l) => l.level === level)?.topics.filter((t) => !group || topicGroup(t.id) === group).flatMap((t) => t.sentences) ?? [];
   const due = pool.filter((s) => isDue(cards[s.id], day));
   const fresh = pool.filter((s) => !cards[s.id]);
   const q = due.slice(0, SESSION_SIZE);
@@ -287,9 +287,9 @@ function DrillCard({
 
 // ── Session ─────────────────────────────────────────────────────────────────
 
-function Session({ lang, level, topicId, mode }: { lang: Lang; level: string; topicId: string | null; mode: DrillMode }) {
+function Session({ lang, level, topicId, group, mode }: { lang: Lang; level: string; topicId: string | null; group: TopicGroup | null; mode: DrillMode }) {
   const navigate = useNavigate();
-  const [queue, setQueue] = useState(() => buildQueue(lang, level, topicId));
+  const [queue, setQueue] = useState(() => buildQueue(lang, level, topicId, group));
   const [idx, setIdx] = useState(0);
   const [again, setAgain] = useState<DrillSentence[]>([]);
   const [okCount, setOkCount] = useState(0);
@@ -320,7 +320,13 @@ function Session({ lang, level, topicId, mode }: { lang: Lang; level: string; to
     setIdx((i) => i + 1);
   };
 
-  const topicTitle = topicId?.startsWith("dvx-") && topicId.endsWith("*") ? `${level} 單字例句` : topicId ? findTopic(lang, topicId)?.topic.title : null;
+  const topicTitle = topicId?.startsWith("dvx-") && topicId.endsWith("*")
+    ? `${level} 單字例句`
+    : topicId
+    ? findTopic(lang, topicId)?.topic.title
+    : group
+    ? TOPIC_GROUPS.find((g) => g.id === group)?.label
+    : null;
 
   if (queue.length === 0) {
     return <p className="text-center py-16 text-gray-400">這裡還沒有句子</p>;
@@ -393,6 +399,8 @@ export default function DrillSessionPage() {
   const lang: Lang = params.get("lang") === "de" ? "de" : "ja";
   const level = params.get("level") ?? (lang === "de" ? "A1" : "N5");
   const topicId = params.get("topic");
+  const g = params.get("group");
+  const group = TOPIC_GROUPS.some((x) => x.id === g) ? (g as TopicGroup) : null;
   const m = params.get("mode");
   const mode: DrillMode = m === "listen" || m === "order" ? m : "speak";
 
@@ -400,5 +408,5 @@ export default function DrillSessionPage() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.key]);
 
-  return <Session key={location.key} lang={lang} level={level} topicId={topicId} mode={mode} />;
+  return <Session key={location.key} lang={lang} level={level} topicId={topicId} group={group} mode={mode} />;
 }
