@@ -155,3 +155,41 @@ export function chunkSentence(text: string, lang: SpeechLang): string[] {
   }
   return chunks;
 }
+
+/**
+ * Read a multi-speaker script (German listening exams). Each speaker gets a different
+ * voice when several German voices exist, otherwise a different pitch. Returns a cancel fn.
+ */
+export function speakScript(lines: { sp: string; text: string }[], rate = 0.9, onEnd?: () => void): () => void {
+  const synth = window.speechSynthesis;
+  if (!synth) {
+    onEnd?.();
+    return () => {};
+  }
+  synth.cancel();
+  const voices = synth
+    .getVoices()
+    .filter((v) => v.lang.startsWith("de"))
+    .sort((a, b) => scoreGerman(b) - scoreGerman(a));
+  const speakers = [...new Set(lines.map((l) => l.sp))];
+  const PITCH = [1, 0.8, 1.2, 0.9];
+  let cancelled = false;
+  lines.forEach((l, i) => {
+    const idx = speakers.indexOf(l.sp);
+    const utt = new SpeechSynthesisUtterance(l.text);
+    utt.lang = "de-DE";
+    utt.rate = rate;
+    const v = voices.length > 1 ? voices[idx % voices.length] : voices[0];
+    if (v) utt.voice = v;
+    utt.pitch = voices.length > 1 && idx < voices.length ? 1 : PITCH[idx % PITCH.length];
+    if (i === lines.length - 1 && onEnd) {
+      utt.onend = () => !cancelled && onEnd();
+      utt.onerror = () => !cancelled && onEnd();
+    }
+    synth.speak(utt);
+  });
+  return () => {
+    cancelled = true;
+    synth.cancel();
+  };
+}

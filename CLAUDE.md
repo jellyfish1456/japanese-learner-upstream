@@ -25,7 +25,7 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-11`
+- **Current version**: `CH20261205-12`
 - Do this automatically — user will never need to ask.
 
 ---
@@ -37,7 +37,12 @@ If lint or build fails → fix immediately before pushing.
 - Japanese routes are unchanged (no prefix). German lives under `/de/...`
 - `src/data/germanSections.ts` defines the German home (sections, planned items, A1/A2/B1). Unbuilt tiles go to `GermanComingSoonPage`. When a feature is built: add its real route in `App.tsx` **before** `/de/:section`, set `route` (single tile) or `ready: true` (byLevel tiles) on the section.
 - Built so far: AI 口說陪練 (`/speaking`), 單字卡 (`/de/vocab/:level`), der/die/das (`/de/gender`), 文法辭典 (`/de/grammar-lessons/:level`), 動詞變化 (`/de/verbs`), 格變化 (`/de/cases`), 對話 (`/de/dialogue/:level[/:id]`, incl. 跟讀模式 — the shadowing tile routes here), 聽力 (`/de/listening/:level`), 克漏字 (`/de/grammar-quiz/:level`, data `data/german/quiz/*.json` from `de_quiz.txt`)
-- 歌德檢定 (`/de/goethe?level=A1`, `src/data/germanGoethe.ts`: parts, speaking phrases → drill topic `gt-{level}` group speak, writing model, reading T/F) and 旅遊 (`/de/travel`, `src/data/germanTravel.ts`, 16 states + AT + CH; phrases → A2 drill topic `trv-de`)
+- 歌德檢定訓練 = real Goethe exam formats, data in `src/data/goethe/{types,a1,a2,b1,index}.ts`:
+  - `teile` (Hören/Lesen Teil N, items with `audio` script / `text` / `opts` / `a` / `zh`, `plays` = times audio is played in the real exam, optional `shared` texts or `sharedAudio`) → `/de/goethe/run?level&module[&teil]` (`GoetheRunPage`; best % per Teil in `jp-learner:goethe-scores`; 60% = pass)
+  - `writing` (form-filling or text with content points, model, Redemittel, ChatGPT marking prompt; drafts in `jp-learner:goethe-writing`) → `/de/goethe/write/:taskId`
+  - `speaking` (random-draw cards, model, Redemittel, ChatGPT examiner prompt) → `/de/goethe/speak/:taskId`
+  - Hören audio = `speakScript()` in `speech.ts` (different voice/pitch per speaker)
+  - `src/data/germanGoethe.ts` is now only the source of drill topics `gt-{level}` and 旅遊 (`/de/travel`, `src/data/germanTravel.ts`, 16 states + AT + CH; phrases → A2 drill topic `trv-de`)
 - 文法表格 (`/de/tables?cat=`): `src/data/germanTables.ts` (`GRAMMAR_TABLES`, `LESSON_TABLES` maps lesson id → table ids shown inside the lesson); rendered by `GrammarTableView` (gender colours, `stem|ending` underlines the ending, 🙈 cover-and-recall mode). `GermanCasesPage` reuses these tables.
 - **All German sections are built**; `GermanComingSoonPage` is now only a fallback for unknown `/de/*` routes
 - `src/components/ClozeQuiz.tsx` = shared fill-in-the-blank quiz (`{s with ___, a, opts, why}`), used by cases + grammar-quiz

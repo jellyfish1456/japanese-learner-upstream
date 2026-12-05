@@ -42,6 +42,9 @@ import GermanGrammarQuizPage from "./pages/GermanGrammarQuizPage";
 import GermanGoethePage from "./pages/GermanGoethePage";
 import GermanTravelPage from "./pages/GermanTravelPage";
 import GermanTablesPage from "./pages/GermanTablesPage";
+import GoetheRunPage from "./pages/GoetheRunPage";
+import GoetheWritingPage from "./pages/GoetheWritingPage";
+import GoetheSpeakingPage from "./pages/GoetheSpeakingPage";
 import DrillHomePage from "./pages/DrillHomePage";
 import DrillSessionPage from "./pages/DrillSessionPage";
 
@@ -92,6 +95,9 @@ export default function App() {
           <Route path="/de/dialogue/:level" element={<GermanDialoguePage />} />
           <Route path="/de/dialogue/:level/:dialogueId" element={<GermanDialoguePage />} />
           <Route path="/de/goethe" element={<GermanGoethePage />} />
+          <Route path="/de/goethe/run" element={<GoetheRunPage />} />
+          <Route path="/de/goethe/write/:taskId" element={<GoetheWritingPage />} />
+          <Route path="/de/goethe/speak/:taskId" element={<GoetheSpeakingPage />} />
           <Route path="/de/tables" element={<GermanTablesPage />} />
           <Route path="/de/travel" element={<GermanTravelPage />} />
           <Route path="/de/grammar-quiz/:level" element={<GermanGrammarQuizPage />} />
