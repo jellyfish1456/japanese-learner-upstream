@@ -181,6 +181,8 @@ data/
 - `/notes` is paginated: 20 items per page across batches (`PER_PAGE` in NotesPage.tsx), batch header repeats with the item range when a batch spans pages; page resets on search / language switch and scrolls to top.
 - ⭐ stars: ☆/★ per item, stored as item ids in localStorage `jp-learner:note-stars` (`loadNoteStars`/`toggleNoteStar` in notes.ts). 「★ 只看星號」 filter; 「⭐ 複習星號」 → drill `topic=note-star-{lang}` (buildQueue in DrillSessionPage filters the note topic to starred items + their examples).
 - Notes automatically become drill topic `note-{lang}` (📒 我的筆記, first level, group "speak").
+- **YouTube → notes** (e.g. a lecture playlist with a blackboard): `yt-dlp` needs a recent Python — make a venv with `/opt/homebrew/bin/python3.14 -m venv ytenv && ytenv/bin/pip install yt-dlp numpy pillow scipy`, download with `--js-runtimes node -f "best[height<=720]"`. Extract a frame every 5 s; per minute take a per-pixel nanmedian with the teacher masked out (dark or skin-coloured pixels, dilated) so the board is clean; drop minutes whose ink is mostly contained in the next minute; stack 2 boards per image and read them. Red/pink chalk answers are often lost — fill blanks with the standard answer.
+- One batch per video: `data/notes/{date}-yt{NN}.json`, title `YouTube｜<playlist> N`, `source` = video URL, and `order: N` so episode 1 is listed first (sort = date desc → `order` asc → id desc).
 - After adding: German → `npm run audio:collect && npm run audio:generate`. Japanese → `npm run furigana`.
 
 ### Japanese learner experience

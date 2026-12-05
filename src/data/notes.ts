@@ -29,13 +29,18 @@ export interface NoteBatch {
   title: string;
   /** e.g. "筆記影片 2026-12-05" */
   source?: string;
+  /** optional position among batches of the same date (lower = higher on the page),
+   *  e.g. episodes of a YouTube playlist so 第1集 comes first */
+  order?: number;
   items: NoteItem[];
 }
 
 const files = import.meta.glob<NoteBatch>("../../data/notes/*.json", { eager: true, import: "default" });
 
-/** Newest batch first. */
-export const NOTE_BATCHES: NoteBatch[] = Object.values(files).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+/** Newest batch first; same date → `order` ascending (batches with order first), then id descending. */
+export const NOTE_BATCHES: NoteBatch[] = Object.values(files).sort(
+  (a, b) => b.date.localeCompare(a.date) || (a.order ?? 1e9) - (b.order ?? 1e9) || b.id.localeCompare(a.id),
+);
 
 export function notesFor(lang: NoteLang): NoteBatch[] {
   return NOTE_BATCHES.filter((b) => b.lang === lang);
