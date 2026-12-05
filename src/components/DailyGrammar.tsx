@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
+import Furigana from "./Furigana";
 import type { GrammarLesson } from "../hooks/useGrammarLessons";
 import { pickBestVoice } from "../lib/ttsVoice";
 
@@ -68,7 +69,7 @@ function ExampleRow({ ja, en }: { ja: string; en: string }) {
   return (
     <div className="flex items-start gap-2">
       <div className="flex-1 min-w-0">
-        <p className="text-base text-gray-900 dark:text-gray-50 font-medium leading-relaxed">{ja}</p>
+        <p className="text-base text-gray-900 dark:text-gray-50 font-medium leading-loose"><Furigana text={ja} /></p>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{en}</p>
       </div>
       <div className="flex items-center gap-1 flex-shrink-0 pt-0.5">
@@ -148,13 +149,13 @@ export default function DailyGrammar() {
           <span className="text-lg font-bold text-gray-900 dark:text-gray-50">{grammar.grammar}</span>
           <span className="text-xs text-gray-400 dark:text-gray-500 ml-2">{grammar.romaji}</span>
         </div>
-        <p className="text-sm text-gray-600 dark:text-gray-300 mt-0.5">{grammar.meaning}</p>
+        <p className="text-sm text-gray-600 dark:text-gray-300 mt-0.5">{grammar.meaningZh ?? grammar.meaning}</p>
       </button>
 
       {open && grammar.examples.length > 0 && (
         <div className="mt-3 pt-3 border-t border-amber-200 dark:border-amber-800 space-y-3">
           {grammar.examples.map((ex, i) => (
-            <ExampleRow key={i} ja={ex.ja} en={ex.en} />
+            <ExampleRow key={i} ja={ex.ja} en={ex.zh ?? ex.en} />
           ))}
         </div>
       )}

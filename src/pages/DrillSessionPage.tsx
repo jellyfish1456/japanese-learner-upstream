@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { findTopic, getDrillLevels, TOPIC_GROUPS, topicGroup, type DrillSentence, type TopicGroup } from "../data/drill";
 import CopyButton from "../components/CopyButton";
+import Furigana from "../components/Furigana";
 import type { Lang } from "../lib/language";
 import { addDailyCount, gradeCard, isDue, loadDrill, today, type DrillMode } from "../lib/drillProgress";
 import { canRecognize, chunkSentence, listenOnce, scoreSpeech, speak, stopSpeaking, type ListenHandle } from "../lib/speech";
@@ -253,7 +254,7 @@ function DrillCard({
                 {orderCorrect ? "✓ 排對了！" : "✗ 正確順序："}
               </p>
             )}
-            <p className="text-lg font-bold text-gray-900 dark:text-gray-50 leading-relaxed">{s.text}</p>
+            <p className="text-lg font-bold text-gray-900 dark:text-gray-50 leading-loose">{lang === "ja" ? <Furigana text={s.text} /> : s.text}</p>
             {mode === "listen" && <p className="text-sm text-gray-500 dark:text-gray-400">{s.zh}</p>}
           </div>
           <button onClick={() => play()} className="p-2 rounded-full text-blue-500 tap-active" aria-label="播放">
@@ -349,7 +350,7 @@ function Session({ lang, level, topicId, group, mode }: { lang: Lang; level: str
               {again.map((s) => (
                 <div key={s.id} className="flex items-center gap-2 px-4 py-3">
                   <div className="flex-1">
-                    <p className="text-base font-medium text-gray-900 dark:text-gray-50">{s.text}</p>
+                    <p className="text-base font-medium text-gray-900 dark:text-gray-50 leading-loose">{lang === "ja" ? <Furigana text={s.text} /> : s.text}</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">{s.zh}</p>
                   </div>
                   <CopyButton text={s.text} />

@@ -35,3 +35,4 @@ data/test-*.json
 
 .env
 scripts/de-audio/jobs.json
+scripts/furigana/texts.json

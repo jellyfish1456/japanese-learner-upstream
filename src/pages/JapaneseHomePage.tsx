@@ -39,6 +39,30 @@ export default function JapaneseHomePage() {
     <div>
       {/* Streak + Daily Grammar + Quick Quiz */}
       <StreakBar />
+
+      {/* Beginner path */}
+      <div className="bg-gradient-to-r from-amber-50 to-red-50 dark:from-amber-900/20 dark:to-red-900/20 rounded-2xl border border-amber-200 dark:border-amber-800 p-4 mb-4">
+        <div className="flex items-center gap-2">
+          <span className="text-xl">💡</span>
+          <span className="text-sm font-bold text-amber-700 dark:text-amber-300">建議學習順序</span>
+        </div>
+        <ol className="mt-2 space-y-1.5 text-sm text-gray-700 dark:text-gray-200">
+          {[
+            { n: "1", t: "零基礎先學五十音", to: "/kana", b: "あ 五十音" },
+            { n: "2", t: "每天短句特訓 10 句（上方）", to: "/drill", b: "🗣️ 開始" },
+            { n: "3", t: "背 N5 單字、看 N5 文法辭典", to: "/grammar-lessons/n5", b: "📖 文法" },
+          ].map((s) => (
+            <li key={s.n} className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">{s.n}</span>
+              <span className="flex-1">{s.t}</span>
+              <button onClick={() => navigate(s.to)} className="text-xs font-bold px-2.5 py-1 rounded-full bg-white dark:bg-gray-800 border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300 tap-active">
+                {s.b}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+
       <DailyGrammar />
 
       {/* Quick Quiz */}

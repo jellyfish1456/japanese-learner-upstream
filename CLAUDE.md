@@ -25,7 +25,7 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-14`
+- **Current version**: `CH20261205-15`
 - Do this automatically — user will never need to ask.
 
 ---
@@ -172,6 +172,13 @@ data/
 - **After adding or changing any German text, regenerate audio before pushing:** `npm run audio:collect && npm run audio:generate` (needs `pip install edge-tts` + ffmpeg; skips existing files, deletes stale ones). `scripts/de-audio/collect.ts` walks all German data modules + dynamic strings (gender "der Tisch", verb quiz "du gehst / ich bin gegangen", cloze full sentences, script lines per speaker). If you add a new German data module or a new dynamically built spoken string, add it to the collector.
 - Workbox caches `/audio/de/` CacheFirst at runtime (not precached).
 - German `SpeakButton` also renders a `CopyButton` (tap to copy, ✓ feedback). `CopyButton` is used in drill, listening, Goethe transcripts.
+
+### Japanese learner experience
+- `/kana` (`KanaPage`, data `src/data/kana.ts`): 五十音 chart (清音/濁音/拗音, hiragana/katakana), tap to hear, 10-question quiz; progress per character in `jp-learner:kana` (≥2 correct in a row = learned, green).
+- Japanese home starts with a 建議學習順序 box (五十音 → 短句特訓 → N5 單字/文法).
+- Grammar dictionary (`data/grammar-lessons/*.json`): every lesson has `meaningZh` and each example a `zh` (Traditional Chinese). UI shows Chinese first, English meaning small. Always fill `meaningZh`/`zh` when adding lessons.
+- Furigana: `src/components/Furigana.tsx` (exact map entry → word-by-word fallback). Used in drill (ja), grammar dictionary, 今日一文法. `npm run furigana` regenerates readings with fugashi + unidic-lite for all drill + grammar-lesson sentences (overwrites those keys in `src/lib/furigana-map.json`; has overrides like 私→わたし, 明日→あした, X曜日). Run it after adding Japanese sentences (needs `pip install fugashi unidic-lite`).
+- Japanese TTS: every page goes through `pickBestVoice()` (`ttsVoice.ts`), which honours the user's saved voice and never auto-picks Apple novelty voices (Eddy, Flo, Grandma…).
 
 ### TTS (Web Speech API)
 - `src/lib/tts.ts`: `getBestJapaneseVoice()` — priority: Kyoko > Google 日本語 > any `ja`

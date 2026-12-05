@@ -1,3 +1,4 @@
+import { pickBestVoice } from "../lib/ttsVoice";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { recordAction } from "../lib/streak";
 
@@ -126,10 +127,7 @@ function speak(text: string, rate = 0.85) {
   const utt = new SpeechSynthesisUtterance(text);
   utt.lang = "ja-JP";
   utt.rate = rate;
-  const voices = window.speechSynthesis.getVoices();
-  const ja = voices.find((v) => v.name.includes("Kyoko") && v.lang.startsWith("ja"))
-    ?? voices.find((v) => v.name.includes("Google 日本語"))
-    ?? voices.find((v) => v.lang.startsWith("ja"));
+  const ja = pickBestVoice();
   if (ja) utt.voice = ja;
   window.speechSynthesis.speak(utt);
 }

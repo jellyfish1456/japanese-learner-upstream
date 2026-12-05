@@ -1,6 +1,8 @@
 export interface GrammarExample {
   ja: string;
   en: string;
+  /** Traditional Chinese translation */
+  zh?: string;
 }
 
 export interface GrammarLesson {
@@ -8,6 +10,8 @@ export interface GrammarLesson {
   grammar: string;
   romaji: string;
   meaning: string;
+  /** Traditional Chinese meaning (shown first; English kept as a hint) */
+  meaningZh?: string;
   examples: GrammarExample[];
 }
 

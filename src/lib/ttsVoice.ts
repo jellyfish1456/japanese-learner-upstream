@@ -1,10 +1,16 @@
 const VOICE_KEY = "jp-learner:tts-voice";
 
 const QUALITY_KEYWORDS = ["google", "enhanced", "premium", "natural", "neural", "wavenet"];
+// Real Japanese voices on Apple / Windows / Android.
+const GOOD_JA = ["kyoko", "otoya", "o-ren", "hattori", "nanami", "keita", "haruka", "ayumi", "ichiro", "sayaka"];
+// Apple "novelty"/character voices — sound robotic, never pick them automatically.
+const NOVELTY = ["eddy", "flo", "grandma", "grandpa", "reed", "rocko", "sandy", "shelley", "bad news", "bells", "boing", "bubbles", "cellos", "jester", "organ", "superstar", "trinoids", "whisper", "wobble", "zarvox", "albert", "fred", "junior", "ralph", "kathy"];
 
 function scoreVoice(v: SpeechSynthesisVoice): number {
   const name = v.name.toLowerCase();
   let s = 0;
+  if (NOVELTY.some((k) => name.startsWith(k))) s -= 50;
+  if (GOOD_JA.some((k) => name.includes(k))) s += 8;
   if (QUALITY_KEYWORDS.some((k) => name.includes(k))) s += 10;
   if (!v.localService) s += 5;
   if (v.lang === "ja-JP") s += 2;

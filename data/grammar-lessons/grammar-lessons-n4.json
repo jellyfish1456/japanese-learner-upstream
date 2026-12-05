@@ -7,25 +7,31 @@
     "examples": [
       {
         "ja": "電車に乗っている間、ずっと本を読んでいました。",
-        "en": "I read a book the entire time I was on the train."
+        "en": "I read a book the entire time I was on the train.",
+        "zh": "搭電車的時候一直在看書。"
       },
       {
         "ja": "名古屋は東京と大阪の間にあります。",
-        "en": "Nagoya is in between Tokyo and Osaka."
+        "en": "Nagoya is in between Tokyo and Osaka.",
+        "zh": "名古屋在東京和大阪之間。"
       },
       {
         "ja": "9時から5時までの間、仕事です。",
-        "en": "I work from 9 to 5."
+        "en": "I work from 9 to 5.",
+        "zh": "九點到五點之間要上班。"
       },
       {
         "ja": "日本にいる間は、毎日日本語を話すつもりです。",
-        "en": "I plan to speak Japanese everyday while in Japan."
+        "en": "I plan to speak Japanese everyday while in Japan.",
+        "zh": "在日本的期間打算每天說日文。"
       },
       {
         "ja": "学校にいる間は、スマホを使ってはいけません。",
-        "en": "We can't use smartphones while in school."
+        "en": "We can't use smartphones while in school.",
+        "zh": "在學校期間不可以用手機。"
       }
-    ]
+    ],
+    "meaningZh": "在～期間；在～之間"
   },
   {
     "id": "n4-002",
@@ -35,17 +41,21 @@
     "examples": [
       {
         "ja": "母が寝ている間に、ケーキを作りました。",
-        "en": "I made a cake while my mother was sleeping."
+        "en": "I made a cake while my mother was sleeping.",
+        "zh": "趁媽媽睡覺時做了蛋糕。"
       },
       {
         "ja": "旅行の間に、たくさん写真を撮りました。",
-        "en": "I took many photos during the trip."
+        "en": "I took many photos during the trip.",
+        "zh": "旅行期間拍了很多照片。"
       },
       {
         "ja": "授業の間に、地震がありました。",
-        "en": "There was an earthquake during class."
+        "en": "There was an earthquake during class.",
+        "zh": "上課期間發生了地震。"
       }
-    ]
+    ],
+    "meaningZh": "趁～的時候；在～期間（發生某事）"
   },
   {
     "id": "n4-003",
@@ -55,17 +65,21 @@
     "examples": [
       {
         "ja": "この映画はあまり面白くない。",
-        "en": "This movie isn't very interesting."
+        "en": "This movie isn't very interesting.",
+        "zh": "這部電影不太好看。"
       },
       {
         "ja": "最近あまり運動していません。",
-        "en": "I haven't been exercising much lately."
+        "en": "I haven't been exercising much lately.",
+        "zh": "最近不太運動。"
       },
       {
         "ja": "あまり心配しないでください。",
-        "en": "Please don't worry too much."
+        "en": "Please don't worry too much.",
+        "zh": "請不要太擔心。"
       }
-    ]
+    ],
+    "meaningZh": "不太～"
   },
   {
     "id": "n4-004",
@@ -75,17 +89,21 @@
     "examples": [
       {
         "ja": "仕事が終わった後で、飲みに行きましょう。",
-        "en": "Let's go drinking after work."
+        "en": "Let's go drinking after work.",
+        "zh": "工作結束後去喝一杯吧。"
       },
       {
         "ja": "食事の後で散歩をします。",
-        "en": "I take a walk after meals."
+        "en": "I take a walk after meals.",
+        "zh": "吃完飯後散步。"
       },
       {
         "ja": "後で電話してもいいですか。",
-        "en": "May I call you later?"
+        "en": "May I call you later?",
+        "zh": "我待會兒可以打電話給你嗎？"
       }
-    ]
+    ],
+    "meaningZh": "～之後；待會兒"
   },
   {
     "id": "n4-005",
@@ -95,25 +113,31 @@
     "examples": [
       {
         "ja": "このボタンを押せば、ドアが開きます。",
-        "en": "If you push this button, the door will open."
+        "en": "If you push this button, the door will open.",
+        "zh": "按下這個按鈕，門就會開。"
       },
       {
         "ja": "あなたが行けば、わたしも行くよ。",
-        "en": "If you go, then I'm going too."
+        "en": "If you go, then I'm going too.",
+        "zh": "你去的話我也去喔。"
       },
       {
         "ja": "毎日練習をすれば、上手になるよ。",
-        "en": "If you practice everyday, you'll improve!"
+        "en": "If you practice everyday, you'll improve!",
+        "zh": "每天練習的話就會變厲害喔。"
       },
       {
         "ja": "数週間もすれば、みんな忘れるよ。",
-        "en": "Everyone will forget this in a few weeks."
+        "en": "Everyone will forget this in a few weeks.",
+        "zh": "過幾個星期大家就會忘了啦。"
       },
       {
         "ja": "海に行けば誰だって水着を着るわ。",
-        "en": "Everyone wears a bathing suit at the beach."
+        "en": "Everyone wears a bathing suit at the beach.",
+        "zh": "去海邊的話誰都會穿泳衣啊。"
       }
-    ]
+    ],
+    "meaningZh": "如果～就～（假定形）"
   },
   {
     "id": "n4-006",
@@ -123,17 +147,21 @@
     "examples": [
       {
         "ja": "雨の場合は、試合は中止です。",
-        "en": "In the event of rain, the game is cancelled."
+        "en": "In the event of rain, the game is cancelled.",
+        "zh": "下雨的話比賽取消。"
       },
       {
         "ja": "地震の場合は、机の下に隠れてください。",
-        "en": "In case of an earthquake, hide under a desk."
+        "en": "In case of an earthquake, hide under a desk.",
+        "zh": "地震時請躲到桌子下。"
       },
       {
         "ja": "遅れる場合は、連絡してください。",
-        "en": "In case you're late, please contact us."
+        "en": "In case you're late, please contact us.",
+        "zh": "會遲到的話請聯絡。"
       }
-    ]
+    ],
+    "meaningZh": "～的情況下；如果～時"
   },
   {
     "id": "n4-007",
@@ -143,17 +171,21 @@
     "examples": [
       {
         "ja": "彼はゲームばかりしている。",
-        "en": "He does nothing but play games."
+        "en": "He does nothing but play games.",
+        "zh": "他一直在打電動。"
       },
       {
         "ja": "文句ばかり言わないで。",
-        "en": "Stop doing nothing but complaining."
+        "en": "Stop doing nothing but complaining.",
+        "zh": "不要光是抱怨。"
       },
       {
         "ja": "甘いものばかり食べている。",
-        "en": "I eat nothing but sweets."
+        "en": "I eat nothing but sweets.",
+        "zh": "老是吃甜的東西。"
       }
-    ]
+    ],
+    "meaningZh": "光是～；總是～"
   },
   {
     "id": "n4-008",
@@ -163,17 +195,21 @@
     "examples": [
       {
         "ja": "見るだけで楽しい。",
-        "en": "It's fun just by looking."
+        "en": "It's fun just by looking.",
+        "zh": "光是看就很開心。"
       },
       {
         "ja": "話を聞くだけで疲れた。",
-        "en": "I got tired just from listening to the story."
+        "en": "I got tired just from listening to the story.",
+        "zh": "光聽他說話就累了。"
       },
       {
         "ja": "名前を書くだけでいいですか。",
-        "en": "Is it enough just to write my name?"
+        "en": "Is it enough just to write my name?",
+        "zh": "只要寫名字就好嗎？"
       }
-    ]
+    ],
+    "meaningZh": "只要～就"
   },
   {
     "id": "n4-009",
@@ -183,17 +219,21 @@
     "examples": [
       {
         "ja": "急に雨が降り出した。",
-        "en": "It suddenly started to rain."
+        "en": "It suddenly started to rain.",
+        "zh": "突然下起雨來了。"
       },
       {
         "ja": "子供が泣き出した。",
-        "en": "The child started to cry."
+        "en": "The child started to cry.",
+        "zh": "小孩哭了起來。"
       },
       {
         "ja": "彼は突然走り出した。",
-        "en": "He suddenly started running."
+        "en": "He suddenly started running.",
+        "zh": "他突然跑了起來。"
       }
-    ]
+    ],
+    "meaningZh": "開始～（突然）"
   },
   {
     "id": "n4-010",
@@ -203,17 +243,21 @@
     "examples": [
       {
         "ja": "こちらは田中でございます。",
-        "en": "This is Tanaka (speaking). (honorific)"
+        "en": "This is Tanaka (speaking). (honorific)",
+        "zh": "我是田中。（電話用語）"
       },
       {
         "ja": "お手洗いはあちらでございます。",
-        "en": "The restroom is over there. (honorific)"
+        "en": "The restroom is over there. (honorific)",
+        "zh": "洗手間在那邊。"
       },
       {
         "ja": "ありがとうございます。",
-        "en": "Thank you very much. (honorific)"
+        "en": "Thank you very much. (honorific)",
+        "zh": "非常感謝。"
       }
-    ]
+    ],
+    "meaningZh": "是～（です的鄭重說法）"
   },
   {
     "id": "n4-011",
@@ -223,17 +267,21 @@
     "examples": [
       {
         "ja": "お茶でも飲みませんか。",
-        "en": "How about having some tea or something?"
+        "en": "How about having some tea or something?",
+        "zh": "要不要喝杯茶什麼的？"
       },
       {
         "ja": "映画でも見に行こうか。",
-        "en": "Shall we go see a movie or something?"
+        "en": "Shall we go see a movie or something?",
+        "zh": "去看個電影之類的吧？"
       },
       {
         "ja": "散歩でもしましょうか。",
-        "en": "Shall we take a walk or something?"
+        "en": "Shall we take a walk or something?",
+        "zh": "散個步什麼的吧？"
       }
-    ]
+    ],
+    "meaningZh": "～之類的；～什麼的（舉例邀約）"
   },
   {
     "id": "n4-012",
@@ -243,17 +291,21 @@
     "examples": [
       {
         "ja": "これ、おいしいではないか。",
-        "en": "This is delicious, isn't it?"
+        "en": "This is delicious, isn't it?",
+        "zh": "這不是很好吃嗎？"
       },
       {
         "ja": "もう終わったのではないか。",
-        "en": "Isn't it already finished?"
+        "en": "Isn't it already finished?",
+        "zh": "不是已經結束了嗎？"
       },
       {
         "ja": "彼も知っているのではないですか。",
-        "en": "Doesn't he know about it too?"
+        "en": "Doesn't he know about it too?",
+        "zh": "他不是也知道嗎？"
       }
-    ]
+    ],
+    "meaningZh": "不是～嗎？（確認、反問）"
   },
   {
     "id": "n4-013",
@@ -263,17 +315,21 @@
     "examples": [
       {
         "ja": "この仕事にはパソコンが必要です。",
-        "en": "A computer is needed for this job."
+        "en": "A computer is needed for this job.",
+        "zh": "這份工作需要電腦。"
       },
       {
         "ja": "日本語の勉強には辞書が必要だ。",
-        "en": "A dictionary is needed for studying Japanese."
+        "en": "A dictionary is needed for studying Japanese.",
+        "zh": "學日文需要字典。"
       },
       {
         "ja": "旅行にはパスポートが必要です。",
-        "en": "A passport is needed for travel."
+        "en": "A passport is needed for travel.",
+        "zh": "旅行需要護照。"
       }
-    ]
+    ],
+    "meaningZh": "需要～"
   },
   {
     "id": "n4-014",
@@ -283,17 +339,21 @@
     "examples": [
       {
         "ja": "いい匂いがする。",
-        "en": "It smells good."
+        "en": "It smells good.",
+        "zh": "有很香的味道。"
       },
       {
         "ja": "外から変な音がする。",
-        "en": "I hear a strange sound from outside."
+        "en": "I hear a strange sound from outside.",
+        "zh": "外面有奇怪的聲音。"
       },
       {
         "ja": "このスープは少し変な味がする。",
-        "en": "This soup tastes a little strange."
+        "en": "This soup tastes a little strange.",
+        "zh": "這湯有點怪味道。"
       }
-    ]
+    ],
+    "meaningZh": "有～的味道／聲音／感覺"
   },
   {
     "id": "n4-015",
@@ -303,17 +363,21 @@
     "examples": [
       {
         "ja": "彼女は寒がりだ。",
-        "en": "She tends to feel cold easily."
+        "en": "She tends to feel cold easily.",
+        "zh": "她很怕冷。"
       },
       {
         "ja": "うちの猫は怖がりです。",
-        "en": "Our cat is easily frightened."
+        "en": "Our cat is easily frightened.",
+        "zh": "我家的貓很膽小。"
       },
       {
         "ja": "弟は暑がりで、いつもクーラーをつける。",
-        "en": "My brother tends to feel hot and always turns on the AC."
+        "en": "My brother tends to feel hot and always turns on the AC.",
+        "zh": "弟弟很怕熱，總是開冷氣。"
       }
-    ]
+    ],
+    "meaningZh": "怕～的人；容易～"
   },
   {
     "id": "n4-016",
@@ -323,17 +387,21 @@
     "examples": [
       {
         "ja": "彼女は寂しがっている。",
-        "en": "She seems to be feeling lonely."
+        "en": "She seems to be feeling lonely.",
+        "zh": "她覺得很寂寞。"
       },
       {
         "ja": "子供が新しいおもちゃを欲しがっている。",
-        "en": "The child seems to want a new toy."
+        "en": "The child seems to want a new toy.",
+        "zh": "小孩很想要新玩具。"
       },
       {
         "ja": "犬が外に行きたがっている。",
-        "en": "The dog seems to want to go outside."
+        "en": "The dog seems to want to go outside.",
+        "zh": "狗很想出去。"
       }
-    ]
+    ],
+    "meaningZh": "（第三人稱）覺得～；想要～"
   },
   {
     "id": "n4-017",
@@ -343,17 +411,21 @@
     "examples": [
       {
         "ja": "お部屋にご案内いたします。",
-        "en": "I will show you to your room. (polite)"
+        "en": "I will show you to your room. (polite)",
+        "zh": "我帶您到房間。"
       },
       {
         "ja": "只今お席のご用意がございます。",
-        "en": "We have a seat available now. (polite)"
+        "en": "We have a seat available now. (polite)",
+        "zh": "現在有座位可以為您準備。"
       },
       {
         "ja": "何かご質問はございますか。",
-        "en": "Do you have any questions? (polite)"
+        "en": "Do you have any questions? (polite)",
+        "zh": "請問有什麼問題嗎？"
       }
-    ]
+    ],
+    "meaningZh": "有；在（あります的鄭重說法）"
   },
   {
     "id": "n4-018",
@@ -363,17 +435,21 @@
     "examples": [
       {
         "ja": "雨が降り始めた。",
-        "en": "It started to rain."
+        "en": "It started to rain.",
+        "zh": "開始下雨了。"
       },
       {
         "ja": "日本語を勉強し始めました。",
-        "en": "I started studying Japanese."
+        "en": "I started studying Japanese.",
+        "zh": "開始學日文了。"
       },
       {
         "ja": "桜が咲き始めています。",
-        "en": "The cherry blossoms are starting to bloom."
+        "en": "The cherry blossoms are starting to bloom.",
+        "zh": "櫻花開始開了。"
       }
-    ]
+    ],
+    "meaningZh": "開始～"
   },
   {
     "id": "n4-019",
@@ -383,25 +459,31 @@
     "examples": [
       {
         "ja": "あなたなら分かるはずだ。",
-        "en": "You should know this."
+        "en": "You should know this.",
+        "zh": "你的話應該懂。"
       },
       {
         "ja": "彼は今学校にいるはずだ。",
-        "en": "He should be in school right now."
+        "en": "He should be in school right now.",
+        "zh": "他現在應該在學校。"
       },
       {
         "ja": "お父さんがそろそろ家に帰るはずだ。",
-        "en": "Father should be returning home anytime now."
+        "en": "Father should be returning home anytime now.",
+        "zh": "爸爸應該快回家了。"
       },
       {
         "ja": "今日は祝日だから、銀行は休みのはずだ。",
-        "en": "It's a holiday, so surely the banks are closed."
+        "en": "It's a holiday, so surely the banks are closed.",
+        "zh": "今天是國定假日，銀行應該沒開。"
       },
       {
         "ja": "それは明らかなはずだ。",
-        "en": "That should be obvious."
+        "en": "That should be obvious.",
+        "zh": "那應該很明顯。"
       }
-    ]
+    ],
+    "meaningZh": "應該～（有根據的推測）"
   },
   {
     "id": "n4-020",
@@ -411,17 +493,21 @@
     "examples": [
       {
         "ja": "彼がそんなことをするはずがない。",
-        "en": "There's no way he would do such a thing."
+        "en": "There's no way he would do such a thing.",
+        "zh": "他不可能做那種事。"
       },
       {
         "ja": "この時間に開いているはずがない。",
-        "en": "It can't possibly be open at this time."
+        "en": "It can't possibly be open at this time.",
+        "zh": "這個時間不可能開著。"
       },
       {
         "ja": "彼女が知らないはずがない。",
-        "en": "It's impossible that she doesn't know."
+        "en": "It's impossible that she doesn't know.",
+        "zh": "她不可能不知道。"
       }
-    ]
+    ],
+    "meaningZh": "不可能～"
   },
   {
     "id": "n4-021",
@@ -431,17 +517,21 @@
     "examples": [
       {
         "ja": "もっと練習する必要がある。",
-        "en": "There is a need to practice more."
+        "en": "There is a need to practice more.",
+        "zh": "需要更多練習。"
       },
       {
         "ja": "医者に行く必要があります。",
-        "en": "You need to go to the doctor."
+        "en": "You need to go to the doctor.",
+        "zh": "需要去看醫生。"
       },
       {
         "ja": "説明する必要がありますか。",
-        "en": "Is it necessary to explain?"
+        "en": "Is it necessary to explain?",
+        "zh": "需要說明嗎？"
       }
-    ]
+    ],
+    "meaningZh": "有必要～；需要～"
   },
   {
     "id": "n4-022",
@@ -451,17 +541,21 @@
     "examples": [
       {
         "ja": "映画を見よう。",
-        "en": "Let's watch a movie."
+        "en": "Let's watch a movie.",
+        "zh": "看電影吧。"
       },
       {
         "ja": "明日早く起きよう。",
-        "en": "Let's wake up early tomorrow."
+        "en": "Let's wake up early tomorrow.",
+        "zh": "明天早點起床吧。"
       },
       {
         "ja": "一緒に頑張ろう。",
-        "en": "Let's do our best together."
+        "en": "Let's do our best together.",
+        "zh": "一起加油吧。"
       }
-    ]
+    ],
+    "meaningZh": "意向形：～吧（常體）"
   },
   {
     "id": "n4-023",
@@ -471,17 +565,21 @@
     "examples": [
       {
         "ja": "先生はいらっしゃいますか。",
-        "en": "Is the teacher here? (polite)"
+        "en": "Is the teacher here? (polite)",
+        "zh": "老師在嗎？"
       },
       {
         "ja": "社長はもうお帰りになりましたか。いいえ、まだいらっしゃいます。",
-        "en": "Has the president left? No, he is still here. (polite)"
+        "en": "Has the president left? No, he is still here. (polite)",
+        "zh": "社長已經回去了嗎？不，還在。"
       },
       {
         "ja": "どちらからいらっしゃいましたか。",
-        "en": "Where did you come from? (polite)"
+        "en": "Where did you come from? (polite)",
+        "zh": "您從哪裡來的？"
       }
-    ]
+    ],
+    "meaningZh": "在／來／去（尊敬語）"
   },
   {
     "id": "n4-024",
@@ -491,17 +589,21 @@
     "examples": [
       {
         "ja": "私がご説明いたします。",
-        "en": "I will explain. (humble)"
+        "en": "I will explain. (humble)",
+        "zh": "由我來為您說明。"
       },
       {
         "ja": "すぐにお届けいたします。",
-        "en": "I will deliver it right away. (humble)"
+        "en": "I will deliver it right away. (humble)",
+        "zh": "馬上為您送達。"
       },
       {
         "ja": "後ほどお電話いたします。",
-        "en": "I will call you later. (humble)"
+        "en": "I will call you later. (humble)",
+        "zh": "稍後再打電話給您。"
       }
-    ]
+    ],
+    "meaningZh": "做（する的謙讓語）"
   },
   {
     "id": "n4-025",
@@ -511,17 +613,21 @@
     "examples": [
       {
         "ja": "これ、美味しいじゃないか！",
-        "en": "This is delicious, isn't it!"
+        "en": "This is delicious, isn't it!",
+        "zh": "這不是很好吃嗎！"
       },
       {
         "ja": "一緒に行こうじゃないか。",
-        "en": "Let's go together!"
+        "en": "Let's go together!",
+        "zh": "我們一起去吧！"
       },
       {
         "ja": "やればできるじゃないか。",
-        "en": "See, you can do it if you try!"
+        "en": "See, you can do it if you try!",
+        "zh": "你明明做得到嘛。"
       }
-    ]
+    ],
+    "meaningZh": "不是～嗎！；～吧（口語）"
   },
   {
     "id": "n4-026",
@@ -531,17 +637,21 @@
     "examples": [
       {
         "ja": "彼が来るかどうか分かりません。",
-        "en": "I don't know whether he will come or not."
+        "en": "I don't know whether he will come or not.",
+        "zh": "不知道他會不會來。"
       },
       {
         "ja": "正しいかどうか確認してください。",
-        "en": "Please check whether it's correct or not."
+        "en": "Please check whether it's correct or not.",
+        "zh": "請確認是否正確。"
       },
       {
         "ja": "間に合うかどうか心配です。",
-        "en": "I'm worried whether I'll make it on time."
+        "en": "I'm worried whether I'll make it on time.",
+        "zh": "擔心是否來得及。"
       }
-    ]
+    ],
+    "meaningZh": "是否～"
   },
   {
     "id": "n4-027",
@@ -551,17 +661,21 @@
     "examples": [
       {
         "ja": "明日は雨かしら。",
-        "en": "I wonder if it will rain tomorrow."
+        "en": "I wonder if it will rain tomorrow.",
+        "zh": "明天會下雨嗎？"
       },
       {
         "ja": "彼は元気かしら。",
-        "en": "I wonder if he's doing well."
+        "en": "I wonder if he's doing well.",
+        "zh": "不知道他好不好。"
       },
       {
         "ja": "間に合うかしら。",
-        "en": "I wonder if I'll make it in time."
+        "en": "I wonder if I'll make it in time.",
+        "zh": "來得及嗎？"
       }
-    ]
+    ],
+    "meaningZh": "～嗎？我在想～（女性用語）"
   },
   {
     "id": "n4-028",
@@ -571,17 +685,21 @@
     "examples": [
       {
         "ja": "明日も来るかい？",
-        "en": "Are you coming tomorrow too?"
+        "en": "Are you coming tomorrow too?",
+        "zh": "明天也會來嗎？"
       },
       {
         "ja": "大丈夫かい？",
-        "en": "Are you OK?"
+        "en": "Are you OK?",
+        "zh": "你沒事吧？"
       },
       {
         "ja": "この本を読んだかい？",
-        "en": "Have you read this book?"
+        "en": "Have you read this book?",
+        "zh": "這本書看過了嗎？"
       }
-    ]
+    ],
+    "meaningZh": "～嗎？（男性口語疑問）"
   },
   {
     "id": "n4-029",
@@ -591,25 +709,31 @@
     "examples": [
       {
         "ja": "難しいかも。",
-        "en": "This might be a bit difficult."
+        "en": "This might be a bit difficult.",
+        "zh": "可能很難。"
       },
       {
         "ja": "そうかもしれない。",
-        "en": "That may be the case."
+        "en": "That may be the case.",
+        "zh": "也許是那樣。"
       },
       {
         "ja": "病気かもしれない。",
-        "en": "I might be sick..."
+        "en": "I might be sick...",
+        "zh": "說不定是生病了。"
       },
       {
         "ja": "午後から雨が降るかもしれない。",
-        "en": "It might start raining in the afternoon."
+        "en": "It might start raining in the afternoon.",
+        "zh": "下午可能會下雨。"
       },
       {
         "ja": "来週、台風が来るかもしれない。",
-        "en": "A typhoon is possibly coming this week."
+        "en": "A typhoon is possibly coming this week.",
+        "zh": "下週可能有颱風。"
       }
-    ]
+    ],
+    "meaningZh": "說不定～；可能～"
   },
   {
     "id": "n4-030",
@@ -619,17 +743,21 @@
     "examples": [
       {
         "ja": "明日は晴れるかな。",
-        "en": "I wonder if it'll be sunny tomorrow."
+        "en": "I wonder if it'll be sunny tomorrow.",
+        "zh": "明天會放晴嗎？"
       },
       {
         "ja": "このケーキ、食べていいかな。",
-        "en": "I wonder if I can eat this cake."
+        "en": "I wonder if I can eat this cake.",
+        "zh": "這蛋糕可以吃嗎？"
       },
       {
         "ja": "彼女は来るかな。",
-        "en": "I wonder if she'll come."
+        "en": "I wonder if she'll come.",
+        "zh": "她會來嗎？"
       }
-    ]
+    ],
+    "meaningZh": "～呢？；～吧？（自問）"
   },
   {
     "id": "n4-031",
@@ -639,17 +767,21 @@
     "examples": [
       {
         "ja": "ワインはぶどうから作られます。",
-        "en": "Wine is made from grapes."
+        "en": "Wine is made from grapes.",
+        "zh": "葡萄酒是用葡萄做的。"
       },
       {
         "ja": "豆腐は大豆から作られています。",
-        "en": "Tofu is made from soybeans."
+        "en": "Tofu is made from soybeans.",
+        "zh": "豆腐是用黃豆做的。"
       },
       {
         "ja": "この机は木から作りました。",
-        "en": "This desk was made from wood."
+        "en": "This desk was made from wood.",
+        "zh": "這張桌子是用木頭做的。"
       }
-    ]
+    ],
+    "meaningZh": "用～做成（原料）"
   },
   {
     "id": "n4-032",
@@ -659,17 +791,21 @@
     "examples": [
       {
         "ja": "彼はきっと成功するだろう。",
-        "en": "He will surely succeed."
+        "en": "He will surely succeed.",
+        "zh": "他一定會成功的。"
       },
       {
         "ja": "明日はきっと晴れますよ。",
-        "en": "It will surely be sunny tomorrow."
+        "en": "It will surely be sunny tomorrow.",
+        "zh": "明天一定會放晴喔。"
       },
       {
         "ja": "きっと大丈夫です。",
-        "en": "I'm sure it'll be fine."
+        "en": "I'm sure it'll be fine.",
+        "zh": "一定沒問題的。"
       }
-    ]
+    ],
+    "meaningZh": "一定；肯定"
   },
   {
     "id": "n4-033",
@@ -679,17 +815,21 @@
     "examples": [
       {
         "ja": "三時ごろに会いましょう。",
-        "en": "Let's meet around 3 o'clock."
+        "en": "Let's meet around 3 o'clock.",
+        "zh": "三點左右見面吧。"
       },
       {
         "ja": "学生のころ、毎日サッカーをしていた。",
-        "en": "When I was a student, I played soccer every day."
+        "en": "When I was a student, I played soccer every day.",
+        "zh": "學生時代每天踢足球。"
       },
       {
         "ja": "子供のころの夢は何でしたか。",
-        "en": "What was your dream when you were a child?"
+        "en": "What was your dream when you were a child?",
+        "zh": "小時候的夢想是什麼？"
       }
-    ]
+    ],
+    "meaningZh": "大約～時候；～的時候"
   },
   {
     "id": "n4-034",
@@ -699,17 +839,21 @@
     "examples": [
       {
         "ja": "早く寝ることは大切です。",
-        "en": "Going to bed early is important."
+        "en": "Going to bed early is important.",
+        "zh": "早睡很重要。"
       },
       {
         "ja": "毎日運動することが健康にいい。",
-        "en": "Exercising every day is good for your health."
+        "en": "Exercising every day is good for your health.",
+        "zh": "每天運動對健康很好。"
       },
       {
         "ja": "約束を守ることは大事だ。",
-        "en": "Keeping promises is important."
+        "en": "Keeping promises is important.",
+        "zh": "遵守約定很重要。"
       }
-    ]
+    ],
+    "meaningZh": "（動詞名詞化）～這件事"
   },
   {
     "id": "n4-035",
@@ -719,17 +863,21 @@
     "examples": [
       {
         "ja": "日本では地震があることがあります。",
-        "en": "There are times when earthquakes happen in Japan."
+        "en": "There are times when earthquakes happen in Japan.",
+        "zh": "日本有時會有地震。"
       },
       {
         "ja": "朝ご飯を食べないことがある。",
-        "en": "There are times when I skip breakfast."
+        "en": "There are times when I skip breakfast.",
+        "zh": "有時不吃早餐。"
       },
       {
         "ja": "電車が遅れることがあります。",
-        "en": "Trains are sometimes delayed."
+        "en": "Trains are sometimes delayed.",
+        "zh": "電車有時會誤點。"
       }
-    ]
+    ],
+    "meaningZh": "有時會～"
   },
   {
     "id": "n4-036",
@@ -739,25 +887,31 @@
     "examples": [
       {
         "ja": "私は日本語を話すことができる。",
-        "en": "I can speak Japanese."
+        "en": "I can speak Japanese.",
+        "zh": "我會說日文。"
       },
       {
         "ja": "彼女は歌うことができる。",
-        "en": "She can sing."
+        "en": "She can sing.",
+        "zh": "她會唱歌。"
       },
       {
         "ja": "何も言うことができない。",
-        "en": "I can't say anything."
+        "en": "I can't say anything.",
+        "zh": "什麼都說不出來。"
       },
       {
         "ja": "ここからは山を見ることができます。",
-        "en": "You can see the mountains from here."
+        "en": "You can see the mountains from here.",
+        "zh": "從這裡可以看到山。"
       },
       {
         "ja": "納豆を食べることが出来ますか？",
-        "en": "Can you eat natto?"
+        "en": "Can you eat natto?",
+        "zh": "你敢吃納豆嗎？"
       }
-    ]
+    ],
+    "meaningZh": "能夠～；會～"
   },
   {
     "id": "n4-037",
@@ -767,17 +921,21 @@
     "examples": [
       {
         "ja": "来月から値段が上がることになりました。",
-        "en": "It has been decided that prices will go up from next month."
+        "en": "It has been decided that prices will go up from next month.",
+        "zh": "下個月起決定漲價。"
       },
       {
         "ja": "東京に転勤することになった。",
-        "en": "It has been decided that I'll transfer to Tokyo."
+        "en": "It has been decided that I'll transfer to Tokyo.",
+        "zh": "決定調職到東京了。"
       },
       {
         "ja": "来年日本に留学することになりました。",
-        "en": "It has been decided that I'll study in Japan next year."
+        "en": "It has been decided that I'll study in Japan next year.",
+        "zh": "決定明年去日本留學。"
       }
-    ]
+    ],
+    "meaningZh": "（被）決定～"
   },
   {
     "id": "n4-038",
@@ -787,17 +945,21 @@
     "examples": [
       {
         "ja": "毎日日本語を勉強することにしました。",
-        "en": "I decided to study Japanese every day."
+        "en": "I decided to study Japanese every day.",
+        "zh": "決定每天學日文。"
       },
       {
         "ja": "来年から走ることにした。",
-        "en": "I decided to start running from next year."
+        "en": "I decided to start running from next year.",
+        "zh": "決定從明年開始跑步。"
       },
       {
         "ja": "甘いものを食べないことにしています。",
-        "en": "I've made it a rule not to eat sweets."
+        "en": "I've made it a rule not to eat sweets.",
+        "zh": "我習慣不吃甜食。"
       }
-    ]
+    ],
+    "meaningZh": "（自己）決定～"
   },
   {
     "id": "n4-039",
@@ -807,17 +969,21 @@
     "examples": [
       {
         "ja": "部屋を明るくしてください。",
-        "en": "Please make the room bright."
+        "en": "Please make the room bright.",
+        "zh": "請把房間弄亮一點。"
       },
       {
         "ja": "音を小さくしてもらえますか。",
-        "en": "Could you make the sound quieter?"
+        "en": "Could you make the sound quieter?",
+        "zh": "可以把聲音關小一點嗎？"
       },
       {
         "ja": "もっと安くできますか。",
-        "en": "Can you make it cheaper?"
+        "en": "Can you make it cheaper?",
+        "zh": "可以再便宜一點嗎？"
       }
-    ]
+    ],
+    "meaningZh": "使～變得（形容詞）"
   },
   {
     "id": "n4-040",
@@ -827,17 +993,21 @@
     "examples": [
       {
         "ja": "急にお腹が痛くなった。",
-        "en": "My stomach suddenly started hurting."
+        "en": "My stomach suddenly started hurting.",
+        "zh": "肚子突然痛起來。"
       },
       {
         "ja": "急に雨が降ってきた。",
-        "en": "It suddenly started raining."
+        "en": "It suddenly started raining.",
+        "zh": "突然下起雨來。"
       },
       {
         "ja": "急に電気が消えた。",
-        "en": "The lights suddenly went out."
+        "en": "The lights suddenly went out.",
+        "zh": "電燈突然熄了。"
       }
-    ]
+    ],
+    "meaningZh": "突然"
   },
   {
     "id": "n4-041",
@@ -847,17 +1017,21 @@
     "examples": [
       {
         "ja": "金曜日までにレポートを出してください。",
-        "en": "Please submit the report by Friday."
+        "en": "Please submit the report by Friday.",
+        "zh": "請在星期五前交報告。"
       },
       {
         "ja": "五時までに帰らなければなりません。",
-        "en": "I must go home by 5 o'clock."
+        "en": "I must go home by 5 o'clock.",
+        "zh": "五點前必須回家。"
       },
       {
         "ja": "来週までに決めてください。",
-        "en": "Please decide by next week."
+        "en": "Please decide by next week.",
+        "zh": "請在下週前決定。"
       }
-    ]
+    ],
+    "meaningZh": "在～之前（期限）"
   },
   {
     "id": "n4-042",
@@ -867,17 +1041,21 @@
     "examples": [
       {
         "ja": "靴を履いたまま入らないでください。",
-        "en": "Please don't enter with your shoes on."
+        "en": "Please don't enter with your shoes on.",
+        "zh": "請不要穿著鞋子進來。"
       },
       {
         "ja": "テレビをつけたまま寝てしまった。",
-        "en": "I fell asleep with the TV on."
+        "en": "I fell asleep with the TV on.",
+        "zh": "開著電視就睡著了。"
       },
       {
         "ja": "窓を開けたままにしておいて。",
-        "en": "Leave the window open as it is."
+        "en": "Leave the window open as it is.",
+        "zh": "窗戶就那樣開著吧。"
       }
-    ]
+    ],
+    "meaningZh": "保持～的狀態；就那樣"
   },
   {
     "id": "n4-043",
@@ -887,17 +1065,21 @@
     "examples": [
       {
         "ja": "電車またはバスで行けます。",
-        "en": "You can go by train or bus."
+        "en": "You can go by train or bus.",
+        "zh": "可以搭電車或公車去。"
       },
       {
         "ja": "メールまたは電話でご連絡ください。",
-        "en": "Please contact us by email or phone."
+        "en": "Please contact us by email or phone.",
+        "zh": "請用郵件或電話聯絡。"
       },
       {
         "ja": "現金またはカードでお支払いできます。",
-        "en": "You can pay by cash or card."
+        "en": "You can pay by cash or card.",
+        "zh": "可以用現金或信用卡付款。"
       }
-    ]
+    ],
+    "meaningZh": "或者；或是"
   },
   {
     "id": "n4-044",
@@ -907,17 +1089,21 @@
     "examples": [
       {
         "ja": "彼は怒っているみたいだ。",
-        "en": "He seems to be angry."
+        "en": "He seems to be angry.",
+        "zh": "他好像在生氣。"
       },
       {
         "ja": "外は寒いみたいです。",
-        "en": "It seems cold outside."
+        "en": "It seems cold outside.",
+        "zh": "外面好像很冷。"
       },
       {
         "ja": "風邪をひいたみたいだ。",
-        "en": "It seems like I caught a cold."
+        "en": "It seems like I caught a cold.",
+        "zh": "我好像感冒了。"
       }
-    ]
+    ],
+    "meaningZh": "好像～（口語）"
   },
   {
     "id": "n4-045",
@@ -927,17 +1113,21 @@
     "examples": [
       {
         "ja": "子供みたいな大人。",
-        "en": "An adult who is like a child."
+        "en": "An adult who is like a child.",
+        "zh": "像小孩一樣的大人。"
       },
       {
         "ja": "夢みたいな話ですね。",
-        "en": "It's a dream-like story, isn't it?"
+        "en": "It's a dream-like story, isn't it?",
+        "zh": "像夢一樣的事呢。"
       },
       {
         "ja": "嘘みたいな本当の話。",
-        "en": "A true story that seems like a lie."
+        "en": "A true story that seems like a lie.",
+        "zh": "像假的一樣的真實故事。"
       }
-    ]
+    ],
+    "meaningZh": "像～一樣的（接名詞）"
   },
   {
     "id": "n4-046",
@@ -947,17 +1137,21 @@
     "examples": [
       {
         "ja": "彼女みたいに日本語が上手になりたい。",
-        "en": "I want to become good at Japanese like her."
+        "en": "I want to become good at Japanese like her.",
+        "zh": "想像她一樣日文很好。"
       },
       {
         "ja": "プロみたいに料理が上手ですね。",
-        "en": "You cook well, like a pro."
+        "en": "You cook well, like a pro.",
+        "zh": "菜做得像專業的一樣好。"
       },
       {
         "ja": "子供みたいに泣いた。",
-        "en": "I cried like a child."
+        "en": "I cried like a child.",
+        "zh": "像小孩一樣哭了。"
       }
-    ]
+    ],
+    "meaningZh": "像～一樣地（接動詞、形容詞）"
   },
   {
     "id": "n4-047",
@@ -967,17 +1161,21 @@
     "examples": [
       {
         "ja": "百人もの人が集まった。",
-        "en": "As many as a hundred people gathered."
+        "en": "As many as a hundred people gathered.",
+        "zh": "聚集了多達一百人。"
       },
       {
         "ja": "三時間も待たされた。",
-        "en": "I was kept waiting for as long as three hours."
+        "en": "I was kept waiting for as long as three hours.",
+        "zh": "竟然被迫等了三個小時。"
       },
       {
         "ja": "ビールを五本も飲んだ。",
-        "en": "He drank as many as five beers."
+        "en": "He drank as many as five beers.",
+        "zh": "竟然喝了五瓶啤酒。"
       }
-    ]
+    ],
+    "meaningZh": "竟然多達～（強調數量多）"
   },
   {
     "id": "n4-048",
@@ -987,17 +1185,21 @@
     "examples": [
       {
         "ja": "触るな！",
-        "en": "Don't touch!"
+        "en": "Don't touch!",
+        "zh": "不准碰！"
       },
       {
         "ja": "動くな。",
-        "en": "Don't move."
+        "en": "Don't move.",
+        "zh": "不要動。"
       },
       {
         "ja": "心配するな。",
-        "en": "Don't worry."
+        "en": "Don't worry.",
+        "zh": "別擔心。"
       }
-    ]
+    ],
+    "meaningZh": "不准～（禁止命令）"
   },
   {
     "id": "n4-049",
@@ -1007,17 +1209,21 @@
     "examples": [
       {
         "ja": "寿司や天ぷらなどの日本料理が好きです。",
-        "en": "I like Japanese food such as sushi and tempura."
+        "en": "I like Japanese food such as sushi and tempura.",
+        "zh": "我喜歡壽司、天婦羅等日本料理。"
       },
       {
         "ja": "東京や京都などに行きました。",
-        "en": "I went to places like Tokyo and Kyoto."
+        "en": "I went to places like Tokyo and Kyoto.",
+        "zh": "去了東京、京都等地方。"
       },
       {
         "ja": "私などにはとてもできません。",
-        "en": "Someone like me could never do it."
+        "en": "Someone like me could never do it.",
+        "zh": "像我這種人實在做不到。"
       }
-    ]
+    ],
+    "meaningZh": "～等等；～之類"
   },
   {
     "id": "n4-050",
@@ -1027,25 +1233,31 @@
     "examples": [
       {
         "ja": "話を聞きながらメモします。",
-        "en": "I took notes while listening."
+        "en": "I took notes while listening.",
+        "zh": "一邊聽一邊做筆記。"
       },
       {
         "ja": "テレビを見ながら晩ごはんを食べます。",
-        "en": "I eat dinner while watching TV."
+        "en": "I eat dinner while watching TV.",
+        "zh": "一邊看電視一邊吃晚餐。"
       },
       {
         "ja": "音楽を聞きながら料理します。",
-        "en": "I listen to music while I cook."
+        "en": "I listen to music while I cook.",
+        "zh": "一邊聽音樂一邊做菜。"
       },
       {
         "ja": "ギターを弾きながら歌えますか。",
-        "en": "Can you sing and play guitar at the same time?"
+        "en": "Can you sing and play guitar at the same time?",
+        "zh": "你能一邊彈吉他一邊唱歌嗎？"
       },
       {
         "ja": "アルバイトをしながら大学で勉強しています。",
-        "en": "I work part time while attending University."
+        "en": "I work part time while attending University.",
+        "zh": "一邊打工一邊在大學唸書。"
       }
-    ]
+    ],
+    "meaningZh": "一邊～一邊～"
   },
   {
     "id": "n4-051",
@@ -1055,17 +1267,21 @@
     "examples": [
       {
         "ja": "この問題はなかなか解けない。",
-        "en": "I'm struggling to solve this problem."
+        "en": "I'm struggling to solve this problem.",
+        "zh": "這題怎麼也解不出來。"
       },
       {
         "ja": "バスがなかなか来ない。",
-        "en": "The bus just won't come."
+        "en": "The bus just won't come.",
+        "zh": "公車遲遲不來。"
       },
       {
         "ja": "日本語の漢字はなかなか覚えられない。",
-        "en": "I just can't seem to memorize Japanese kanji."
+        "en": "I just can't seem to memorize Japanese kanji.",
+        "zh": "日文的漢字很難記住。"
       }
-    ]
+    ],
+    "meaningZh": "怎麼也不～；遲遲不～"
   },
   {
     "id": "n4-052",
@@ -1075,17 +1291,21 @@
     "examples": [
       {
         "ja": "明日までに終わらなければいけない。",
-        "en": "I must finish by tomorrow."
+        "en": "I must finish by tomorrow.",
+        "zh": "明天之前必須完成。"
       },
       {
         "ja": "毎日薬を飲まなければいけません。",
-        "en": "I must take medicine every day."
+        "en": "I must take medicine every day.",
+        "zh": "每天都必須吃藥。"
       },
       {
         "ja": "もっと勉強しなければいけない。",
-        "en": "I must study more."
+        "en": "I must study more.",
+        "zh": "必須更用功。"
       }
-    ]
+    ],
+    "meaningZh": "必須～"
   },
   {
     "id": "n4-053",
@@ -1095,17 +1315,21 @@
     "examples": [
       {
         "ja": "法律を守らなければならない。",
-        "en": "One must obey the law."
+        "en": "One must obey the law.",
+        "zh": "必須遵守法律。"
       },
       {
         "ja": "自分のことは自分でしなければならない。",
-        "en": "You must do things for yourself."
+        "en": "You must do things for yourself.",
+        "zh": "自己的事必須自己做。"
       },
       {
         "ja": "明日早く起きなければならない。",
-        "en": "I must wake up early tomorrow."
+        "en": "I must wake up early tomorrow.",
+        "zh": "明天必須早起。"
       }
-    ]
+    ],
+    "meaningZh": "必須～（較正式）"
   },
   {
     "id": "n4-054",
@@ -1115,17 +1339,21 @@
     "examples": [
       {
         "ja": "日本に行くなら、春がいいですよ。",
-        "en": "If you're going to Japan, spring is good."
+        "en": "If you're going to Japan, spring is good.",
+        "zh": "要去日本的話，春天比較好喔。"
       },
       {
         "ja": "安いなら買います。",
-        "en": "If it's cheap, I'll buy it."
+        "en": "If it's cheap, I'll buy it.",
+        "zh": "便宜的話就買。"
       },
       {
         "ja": "暇なら手伝ってくれませんか。",
-        "en": "If you're free, could you help me?"
+        "en": "If you're free, could you help me?",
+        "zh": "有空的話可以幫我嗎？"
       }
-    ]
+    ],
+    "meaningZh": "如果是～的話"
   },
   {
     "id": "n4-055",
@@ -1135,17 +1363,21 @@
     "examples": [
       {
         "ja": "早く寝なさい。",
-        "en": "Go to bed now."
+        "en": "Go to bed now.",
+        "zh": "快去睡覺。"
       },
       {
         "ja": "静かにしなさい。",
-        "en": "Be quiet."
+        "en": "Be quiet.",
+        "zh": "安靜。"
       },
       {
         "ja": "宿題をしなさい。",
-        "en": "Do your homework."
+        "en": "Do your homework.",
+        "zh": "去寫作業。"
       }
-    ]
+    ],
+    "meaningZh": "給我～（命令，父母、老師對下）"
   },
   {
     "id": "n4-056",
@@ -1155,17 +1387,21 @@
     "examples": [
       {
         "ja": "先生は何とおっしゃいましたか。",
-        "en": "What did the teacher say? (honorific)"
+        "en": "What did the teacher say? (honorific)",
+        "zh": "老師說了什麼？"
       },
       {
         "ja": "社長はどうなさいますか。",
-        "en": "What will the president do? (honorific)"
+        "en": "What will the president do? (honorific)",
+        "zh": "社長您打算怎麼做？"
       },
       {
         "ja": "何をなさっていますか。",
-        "en": "What are you doing? (honorific)"
+        "en": "What are you doing? (honorific)",
+        "zh": "您在做什麼呢？"
       }
-    ]
+    ],
+    "meaningZh": "做（する的尊敬語）"
   },
   {
     "id": "n4-057",
@@ -1175,17 +1411,21 @@
     "examples": [
       {
         "ja": "間違いに気がついた。",
-        "en": "I noticed the mistake."
+        "en": "I noticed the mistake.",
+        "zh": "發現錯誤了。"
       },
       {
         "ja": "財布がないことに気がつきました。",
-        "en": "I noticed that my wallet was missing."
+        "en": "I noticed that my wallet was missing.",
+        "zh": "發現錢包不見了。"
       },
       {
         "ja": "彼女の髪型が変わったことに気がつかなかった。",
-        "en": "I didn't notice that her hairstyle changed."
+        "en": "I didn't notice that her hairstyle changed.",
+        "zh": "沒注意到她換了髮型。"
       }
-    ]
+    ],
+    "meaningZh": "注意到～；發現～"
   },
   {
     "id": "n4-058",
@@ -1195,17 +1435,21 @@
     "examples": [
       {
         "ja": "彼は疲れているように見える。",
-        "en": "He looks tired."
+        "en": "He looks tired.",
+        "zh": "他看起來很累。"
       },
       {
         "ja": "彼女は幸せに見えます。",
-        "en": "She looks happy."
+        "en": "She looks happy.",
+        "zh": "她看起來很幸福。"
       },
       {
         "ja": "この料理はおいしそうに見える。",
-        "en": "This dish looks delicious."
+        "en": "This dish looks delicious.",
+        "zh": "這道菜看起來很好吃。"
       }
-    ]
+    ],
+    "meaningZh": "看起來～"
   },
   {
     "id": "n4-059",
@@ -1215,17 +1459,21 @@
     "examples": [
       {
         "ja": "部屋をきれいにしてください。",
-        "en": "Please make the room clean."
+        "en": "Please make the room clean.",
+        "zh": "請把房間打掃乾淨。"
       },
       {
         "ja": "日本語を得意にしたい。",
-        "en": "I want to make Japanese my strong point."
+        "en": "I want to make Japanese my strong point.",
+        "zh": "想讓日文變成我的強項。"
       },
       {
         "ja": "赤ちゃんを静かにしてください。",
-        "en": "Please keep the baby quiet."
+        "en": "Please keep the baby quiet.",
+        "zh": "請讓寶寶安靜下來。"
       }
-    ]
+    ],
+    "meaningZh": "使～變得（な形容詞、名詞）"
   },
   {
     "id": "n4-060",
@@ -1235,17 +1483,21 @@
     "examples": [
       {
         "ja": "この漢字は覚えにくい。",
-        "en": "This kanji is hard to remember."
+        "en": "This kanji is hard to remember.",
+        "zh": "這個漢字很難記。"
       },
       {
         "ja": "この靴は歩きにくい。",
-        "en": "These shoes are hard to walk in."
+        "en": "These shoes are hard to walk in.",
+        "zh": "這雙鞋很難走路。"
       },
       {
         "ja": "彼の字は読みにくい。",
-        "en": "His handwriting is hard to read."
+        "en": "His handwriting is hard to read.",
+        "zh": "他的字很難讀。"
       }
-    ]
+    ],
+    "meaningZh": "不容易～；很難～"
   },
   {
     "id": "n4-061",
@@ -1255,17 +1507,21 @@
     "examples": [
       {
         "ja": "クラスの中で一番背が高いです。",
-        "en": "I am the tallest in the class."
+        "en": "I am the tallest in the class.",
+        "zh": "在班上最高。"
       },
       {
         "ja": "世界の中で一番大きい国はどこですか。",
-        "en": "What is the biggest country in the world?"
+        "en": "What is the biggest country in the world?",
+        "zh": "世界上最大的國家是哪裡？"
       },
       {
         "ja": "家族の中で誰が一番料理が上手ですか。",
-        "en": "Who is the best cook in the family?"
+        "en": "Who is the best cook in the family?",
+        "zh": "家人之中誰最會做菜？"
       }
-    ]
+    ],
+    "meaningZh": "在～之中"
   },
   {
     "id": "n4-062",
@@ -1275,17 +1531,21 @@
     "examples": [
       {
         "ja": "勉強したのに、テストに落ちた。",
-        "en": "Even though I studied, I failed the test."
+        "en": "Even though I studied, I failed the test.",
+        "zh": "明明唸書了，考試還是沒過。"
       },
       {
         "ja": "約束したのに、来なかった。",
-        "en": "Although he promised, he didn't come."
+        "en": "Although he promised, he didn't come.",
+        "zh": "明明約好了，卻沒來。"
       },
       {
         "ja": "高いのに、品質が悪い。",
-        "en": "It's expensive, yet the quality is bad."
+        "en": "It's expensive, yet the quality is bad.",
+        "zh": "明明很貴，品質卻很差。"
       }
-    ]
+    ],
+    "meaningZh": "明明～卻～"
   },
   {
     "id": "n4-063",
@@ -1295,17 +1555,21 @@
     "examples": [
       {
         "ja": "この辞書は漢字を調べるのに便利です。",
-        "en": "This dictionary is convenient for looking up kanji."
+        "en": "This dictionary is convenient for looking up kanji.",
+        "zh": "這本字典查漢字很方便。"
       },
       {
         "ja": "この部屋は勉強するのに最適です。",
-        "en": "This room is ideal for studying."
+        "en": "This room is ideal for studying.",
+        "zh": "這個房間最適合唸書。"
       },
       {
         "ja": "旅行するのにいくら必要ですか。",
-        "en": "How much money do you need for traveling?"
+        "en": "How much money do you need for traveling?",
+        "zh": "旅行需要多少錢？"
       }
-    ]
+    ],
+    "meaningZh": "用來～；為了～"
   },
   {
     "id": "n4-064",
@@ -1315,17 +1579,21 @@
     "examples": [
       {
         "ja": "遅刻したのは電車が遅れたからだ。",
-        "en": "The reason I was late is that the train was delayed."
+        "en": "The reason I was late is that the train was delayed.",
+        "zh": "遲到是因為電車誤點。"
       },
       {
         "ja": "成功したのは努力のおかげだ。",
-        "en": "The reason for success is thanks to effort."
+        "en": "The reason for success is thanks to effort.",
+        "zh": "成功是努力的成果。"
       },
       {
         "ja": "嬉しいのは合格したことだ。",
-        "en": "What makes me happy is that I passed."
+        "en": "What makes me happy is that I passed.",
+        "zh": "高興的是考上了。"
       }
-    ]
+    ],
+    "meaningZh": "～的是～（強調）"
   },
   {
     "id": "n4-065",
@@ -1335,17 +1603,21 @@
     "examples": [
       {
         "ja": "こちらにお座りください。",
-        "en": "Please sit here. (honorific)"
+        "en": "Please sit here. (honorific)",
+        "zh": "請坐這邊。"
       },
       {
         "ja": "どうぞお飲みください。",
-        "en": "Please drink. (honorific)"
+        "en": "Please drink. (honorific)",
+        "zh": "請喝。"
       },
       {
         "ja": "少々お待ちください。",
-        "en": "Please wait a moment. (honorific)"
+        "en": "Please wait a moment. (honorific)",
+        "zh": "請稍等。"
       }
-    ]
+    ],
+    "meaningZh": "請～（尊敬語）"
   },
   {
     "id": "n4-066",
@@ -1355,17 +1627,21 @@
     "examples": [
       {
         "ja": "先生がお書きになった本です。",
-        "en": "This is a book the teacher wrote. (honorific)"
+        "en": "This is a book the teacher wrote. (honorific)",
+        "zh": "這是老師寫的書。"
       },
       {
         "ja": "社長はもうお帰りになりました。",
-        "en": "The president has already left. (honorific)"
+        "en": "The president has already left. (honorific)",
+        "zh": "社長已經回去了。"
       },
       {
         "ja": "何時にお起きになりますか。",
-        "en": "What time do you wake up? (honorific)"
+        "en": "What time do you wake up? (honorific)",
+        "zh": "您幾點起床呢？"
       }
-    ]
+    ],
+    "meaningZh": "（對方）做～（尊敬語）"
   },
   {
     "id": "n4-067",
@@ -1375,17 +1651,21 @@
     "examples": [
       {
         "ja": "この薬は四時間おきに飲んでください。",
-        "en": "Please take this medicine every four hours."
+        "en": "Please take this medicine every four hours.",
+        "zh": "這藥請每隔四小時吃一次。"
       },
       {
         "ja": "三メートルおきに木が植えてある。",
-        "en": "Trees are planted every three meters."
+        "en": "Trees are planted every three meters.",
+        "zh": "每隔三公尺種了一棵樹。"
       },
       {
         "ja": "一日おきにジョギングしています。",
-        "en": "I jog every other day."
+        "en": "I jog every other day.",
+        "zh": "每隔一天去慢跑。"
       }
-    ]
+    ],
+    "meaningZh": "每隔～"
   },
   {
     "id": "n4-068",
@@ -1395,17 +1675,21 @@
     "examples": [
       {
         "ja": "本を読み終わりました。",
-        "en": "I finished reading the book."
+        "en": "I finished reading the book.",
+        "zh": "書看完了。"
       },
       {
         "ja": "宿題はもう書き終わった。",
-        "en": "I've already finished writing the homework."
+        "en": "I've already finished writing the homework.",
+        "zh": "作業已經寫完了。"
       },
       {
         "ja": "食べ終わったら皿を洗ってね。",
-        "en": "Wash the dishes when you finish eating."
+        "en": "Wash the dishes when you finish eating.",
+        "zh": "吃完了要洗盤子喔。"
       }
-    ]
+    ],
+    "meaningZh": "～完；做完～"
   },
   {
     "id": "n4-069",
@@ -1415,17 +1699,21 @@
     "examples": [
       {
         "ja": "日本語が話せますか。",
-        "en": "Can you speak Japanese?"
+        "en": "Can you speak Japanese?",
+        "zh": "你會說日文嗎？"
       },
       {
         "ja": "この漢字が読めません。",
-        "en": "I can't read this kanji."
+        "en": "I can't read this kanji.",
+        "zh": "我不會唸這個漢字。"
       },
       {
         "ja": "一人で帰れますか。",
-        "en": "Can you go home by yourself?"
+        "en": "Can you go home by yourself?",
+        "zh": "你能自己回家嗎？"
       }
-    ]
+    ],
+    "meaningZh": "能夠～（可能形）"
   },
   {
     "id": "n4-070",
@@ -1435,17 +1723,21 @@
     "examples": [
       {
         "ja": "明日は雨らしい。",
-        "en": "It seems like it will rain tomorrow."
+        "en": "It seems like it will rain tomorrow.",
+        "zh": "聽說明天會下雨。"
       },
       {
         "ja": "彼は会社を辞めたらしいよ。",
-        "en": "Apparently he quit his job."
+        "en": "Apparently he quit his job.",
+        "zh": "聽說他辭職了喔。"
       },
       {
         "ja": "あの店はおいしいらしい。",
-        "en": "That restaurant is supposedly good."
+        "en": "That restaurant is supposedly good.",
+        "zh": "聽說那家店很好吃。"
       }
-    ]
+    ],
+    "meaningZh": "好像～；聽說～"
   },
   {
     "id": "n4-071",
@@ -1455,17 +1747,21 @@
     "examples": [
       {
         "ja": "この山は高さが3776メートルです。",
-        "en": "This mountain has a height of 3776 meters."
+        "en": "This mountain has a height of 3776 meters.",
+        "zh": "這座山的高度是 3776 公尺。"
       },
       {
         "ja": "温かさが感じられる手紙だった。",
-        "en": "It was a letter that conveyed warmth."
+        "en": "It was a letter that conveyed warmth.",
+        "zh": "那是一封讓人感受到溫暖的信。"
       },
       {
         "ja": "大切さに気がついた。",
-        "en": "I realized the importance."
+        "en": "I realized the importance.",
+        "zh": "我察覺到了它的重要性。"
       }
-    ]
+    ],
+    "meaningZh": "～度（形容詞名詞化）"
   },
   {
     "id": "n4-072",
@@ -1475,17 +1771,21 @@
     "examples": [
       {
         "ja": "さっき電話がありましたよ。",
-        "en": "There was a phone call just now."
+        "en": "There was a phone call just now.",
+        "zh": "剛才有電話喔。"
       },
       {
         "ja": "さっきまでここにいたのに。",
-        "en": "He was here just a moment ago."
+        "en": "He was here just a moment ago.",
+        "zh": "剛才明明還在這裡的。"
       },
       {
         "ja": "さっき食べたばかりです。",
-        "en": "I just ate a moment ago."
+        "en": "I just ate a moment ago.",
+        "zh": "剛剛才吃過。"
       }
-    ]
+    ],
+    "meaningZh": "剛才"
   },
   {
     "id": "n4-073",
@@ -1495,17 +1795,21 @@
     "examples": [
       {
         "ja": "母に野菜を食べさせられた。",
-        "en": "I was made to eat vegetables by my mother."
+        "en": "I was made to eat vegetables by my mother.",
+        "zh": "被媽媽逼著吃蔬菜。"
       },
       {
         "ja": "上司に残業させられました。",
-        "en": "I was made to work overtime by my boss."
+        "en": "I was made to work overtime by my boss.",
+        "zh": "被上司要求加班。"
       },
       {
         "ja": "三時間も待たせられた。",
-        "en": "I was made to wait for three whole hours."
+        "en": "I was made to wait for three whole hours.",
+        "zh": "被迫等了三個小時。"
       }
-    ]
+    ],
+    "meaningZh": "被迫～（使役被動）"
   },
   {
     "id": "n4-074",
@@ -1515,17 +1819,21 @@
     "examples": [
       {
         "ja": "母は子供に薬を飲ませた。",
-        "en": "The mother made the child take medicine."
+        "en": "The mother made the child take medicine.",
+        "zh": "媽媽讓小孩吃藥。"
       },
       {
         "ja": "先生は学生に作文を書かせた。",
-        "en": "The teacher made the students write an essay."
+        "en": "The teacher made the students write an essay.",
+        "zh": "老師叫學生寫作文。"
       },
       {
         "ja": "好きなようにさせてあげて。",
-        "en": "Let them do as they like."
+        "en": "Let them do as they like.",
+        "zh": "就讓他做喜歡的事吧。"
       }
-    ]
+    ],
+    "meaningZh": "讓～做；叫～做（使役）"
   },
   {
     "id": "n4-075",
@@ -1535,17 +1843,21 @@
     "examples": [
       {
         "ja": "私に説明させてください。",
-        "en": "Please let me explain."
+        "en": "Please let me explain.",
+        "zh": "請讓我來說明。"
       },
       {
         "ja": "少し考えさせてください。",
-        "en": "Please let me think about it."
+        "en": "Please let me think about it.",
+        "zh": "請讓我想一下。"
       },
       {
         "ja": "お手伝いさせてください。",
-        "en": "Please let me help."
+        "en": "Please let me help.",
+        "zh": "請讓我幫忙。"
       }
-    ]
+    ],
+    "meaningZh": "請讓我～"
   },
   {
     "id": "n4-076",
@@ -1555,17 +1867,21 @@
     "examples": [
       {
         "ja": "さすが先生、よく知っていますね。",
-        "en": "As expected of a teacher, you know a lot."
+        "en": "As expected of a teacher, you know a lot.",
+        "zh": "不愧是老師，懂得真多。"
       },
       {
         "ja": "さすがにそれは無理だ。",
-        "en": "Even for me, that's impossible."
+        "en": "Even for me, that's impossible.",
+        "zh": "那實在是太勉強了。"
       },
       {
         "ja": "さすが日本製、品質がいい。",
-        "en": "As you'd expect from something made in Japan, the quality is good."
+        "en": "As you'd expect from something made in Japan, the quality is good.",
+        "zh": "不愧是日本製，品質很好。"
       }
-    ]
+    ],
+    "meaningZh": "不愧是～；果然"
   },
   {
     "id": "n4-077",
@@ -1575,17 +1891,21 @@
     "examples": [
       {
         "ja": "この店は安いし、おいしいし、最高です。",
-        "en": "This restaurant is cheap, tasty, and the best."
+        "en": "This restaurant is cheap, tasty, and the best.",
+        "zh": "這家店又便宜又好吃，太棒了。"
       },
       {
         "ja": "雨も降っているし、風も強いし、出かけたくない。",
-        "en": "It's raining and the wind is strong, so I don't want to go out."
+        "en": "It's raining and the wind is strong, so I don't want to go out.",
+        "zh": "又下雨又颳大風，不想出門。"
       },
       {
         "ja": "彼は頭もいいし、スポーツもできる。",
-        "en": "He's smart and also good at sports."
+        "en": "He's smart and also good at sports.",
+        "zh": "他頭腦好，運動也很行。"
       }
-    ]
+    ],
+    "meaningZh": "又～又～（列舉理由）"
   },
   {
     "id": "n4-078",
@@ -1595,17 +1915,21 @@
     "examples": [
       {
         "ja": "そんなに心配しなくていいよ。",
-        "en": "You don't need to worry that much."
+        "en": "You don't need to worry that much.",
+        "zh": "不用那麼擔心啦。"
       },
       {
         "ja": "そんなに食べたら太りますよ。",
-        "en": "If you eat that much, you'll gain weight."
+        "en": "If you eat that much, you'll gain weight.",
+        "zh": "吃那麼多會胖喔。"
       },
       {
         "ja": "そんなに難しくなかった。",
-        "en": "It wasn't that difficult."
+        "en": "It wasn't that difficult.",
+        "zh": "沒有那麼難。"
       }
-    ]
+    ],
+    "meaningZh": "那麼～；那樣"
   },
   {
     "id": "n4-079",
@@ -1615,17 +1939,21 @@
     "examples": [
       {
         "ja": "雨が降っている。それでも出かけるの？",
-        "en": "It's raining. Even so, you're going out?"
+        "en": "It's raining. Even so, you're going out?",
+        "zh": "在下雨。你還是要出門嗎？"
       },
       {
         "ja": "失敗した。それでも諦めなかった。",
-        "en": "I failed. But still, I didn't give up."
+        "en": "I failed. But still, I didn't give up.",
+        "zh": "失敗了。即使如此也沒放棄。"
       },
       {
         "ja": "高い。それでも買いたい。",
-        "en": "It's expensive. Even so, I want to buy it."
+        "en": "It's expensive. Even so, I want to buy it.",
+        "zh": "很貴。即使如此還是想買。"
       }
-    ]
+    ],
+    "meaningZh": "即使如此；儘管那樣"
   },
   {
     "id": "n4-080",
@@ -1635,17 +1963,21 @@
     "examples": [
       {
         "ja": "安いです。それに品質もいいです。",
-        "en": "It's cheap. Moreover, the quality is good."
+        "en": "It's cheap. Moreover, the quality is good.",
+        "zh": "很便宜。而且品質也好。"
       },
       {
         "ja": "彼は優しい。それに頭もいい。",
-        "en": "He's kind. Besides, he's also smart."
+        "en": "He's kind. Besides, he's also smart.",
+        "zh": "他很溫柔。而且頭腦也好。"
       },
       {
         "ja": "駅から近い。それに家賃も安い。",
-        "en": "It's close to the station. In addition, the rent is cheap."
+        "en": "It's close to the station. In addition, the rent is cheap.",
+        "zh": "離車站近。而且房租也便宜。"
       }
-    ]
+    ],
+    "meaningZh": "而且；再加上"
   },
   {
     "id": "n4-081",
@@ -1654,26 +1986,32 @@
     "meaning": "I heard that; it is said that ~",
     "examples": [
       {
-        "ja": "いまにも、雨が降りそうだ。",
-        "en": "It seems like it's gonna rain any moment."
+        "ja": "明日は雨が降るそうだ。",
+        "en": "",
+        "zh": "聽說明天會下雨。"
       },
       {
-        "ja": "その人は倒れそうです。",
-        "en": "That person looks like they're about to fall."
+        "ja": "あの店はおいしいそうです。",
+        "en": "",
+        "zh": "聽說那家店很好吃。"
       },
       {
-        "ja": "どうしたの？眠そうだね。",
-        "en": "What's wrong. You look sleepy."
+        "ja": "彼は来月結婚するそうだ。",
+        "en": "",
+        "zh": "聽說他下個月要結婚。"
       },
       {
-        "ja": "わぁ、おいしそうな料理がたくさんありますね。",
-        "en": "Wow, there's a lot of good looking food here!"
+        "ja": "ニュースによると、今年の夏は暑いそうです。",
+        "en": "",
+        "zh": "聽新聞說今年夏天會很熱。"
       },
       {
-        "ja": "彼女は嬉しそうな表情で教室に入ってきた。",
-        "en": "She entered the classroom with a happy expression."
+        "ja": "田中さんは入院したそうです。",
+        "en": "",
+        "zh": "聽說田中先生住院了。"
       }
-    ]
+    ],
+    "meaningZh": "聽說～（傳聞）"
   },
   {
     "id": "n4-082",
@@ -1683,25 +2021,31 @@
     "examples": [
       {
         "ja": "いまにも、雨が降りそうだ。",
-        "en": "It seems like it's gonna rain any moment."
+        "en": "It seems like it's gonna rain any moment.",
+        "zh": "眼看就要下雨了。"
       },
       {
         "ja": "その人は倒れそうです。",
-        "en": "That person looks like they're about to fall."
+        "en": "That person looks like they're about to fall.",
+        "zh": "那個人好像快倒下了。"
       },
       {
         "ja": "どうしたの？眠そうだね。",
-        "en": "What's wrong. You look sleepy."
+        "en": "What's wrong. You look sleepy.",
+        "zh": "怎麼了？看起來很睏耶。"
       },
       {
         "ja": "わぁ、おいしそうな料理がたくさんありますね。",
-        "en": "Wow, there's a lot of good looking food here!"
+        "en": "Wow, there's a lot of good looking food here!",
+        "zh": "哇，有好多看起來很好吃的菜呢。"
       },
       {
         "ja": "彼女は嬉しそうな表情で教室に入ってきた。",
-        "en": "She entered the classroom with a happy expression."
+        "en": "She entered the classroom with a happy expression.",
+        "zh": "她一臉高興地走進教室。"
       }
-    ]
+    ],
+    "meaningZh": "看起來～；好像快要～（樣態）"
   },
   {
     "id": "n4-083",
@@ -1711,17 +2055,21 @@
     "examples": [
       {
         "ja": "彼は嬉しそうな顔をしている。",
-        "en": "He has a happy-looking face."
+        "en": "He has a happy-looking face.",
+        "zh": "他一臉高興的樣子。"
       },
       {
         "ja": "おいしそうに食べていますね。",
-        "en": "You're eating it as if it's delicious."
+        "en": "You're eating it as if it's delicious.",
+        "zh": "吃得津津有味呢。"
       },
       {
         "ja": "寂しそうな目をしている。",
-        "en": "She has sad-looking eyes."
+        "en": "She has sad-looking eyes.",
+        "zh": "眼神看起來很寂寞。"
       }
-    ]
+    ],
+    "meaningZh": "看起來～的樣子"
   },
   {
     "id": "n4-084",
@@ -1731,17 +2079,21 @@
     "examples": [
       {
         "ja": "今来たばかりです。",
-        "en": "I just arrived."
+        "en": "I just arrived.",
+        "zh": "我剛到。"
       },
       {
         "ja": "さっき食べたばかりなのに、もうお腹が空いた。",
-        "en": "I just ate, but I'm already hungry."
+        "en": "I just ate, but I'm already hungry.",
+        "zh": "明明剛吃過，肚子已經餓了。"
       },
       {
         "ja": "日本に来たばかりで、まだ何も分からない。",
-        "en": "I just came to Japan and don't know anything yet."
+        "en": "I just came to Japan and don't know anything yet.",
+        "zh": "剛來日本，什麼都還不懂。"
       }
-    ]
+    ],
+    "meaningZh": "剛～完"
   },
   {
     "id": "n4-085",
@@ -1751,17 +2103,21 @@
     "examples": [
       {
         "ja": "家に帰ったところです。",
-        "en": "I just got home."
+        "en": "I just got home.",
+        "zh": "剛回到家。"
       },
       {
         "ja": "電話をかけたところだったのに、出なかった。",
-        "en": "I had just called, but they didn't answer."
+        "en": "I had just called, but they didn't answer.",
+        "zh": "我才剛打電話，他卻沒接。"
       },
       {
         "ja": "今ちょうど食べ終わったところです。",
-        "en": "I just finished eating."
+        "en": "I just finished eating.",
+        "zh": "現在剛好吃完。"
       }
-    ]
+    ],
+    "meaningZh": "剛好～完；正要～"
   },
   {
     "id": "n4-086",
@@ -1771,17 +2127,21 @@
     "examples": [
       {
         "ja": "弟は外で遊びたがっている。",
-        "en": "My little brother wants to play outside."
+        "en": "My little brother wants to play outside.",
+        "zh": "弟弟想在外面玩。"
       },
       {
         "ja": "彼女は日本に行きたがっている。",
-        "en": "She wants to go to Japan."
+        "en": "She wants to go to Japan.",
+        "zh": "她很想去日本。"
       },
       {
         "ja": "子供はお菓子を食べたがる。",
-        "en": "Children tend to want to eat sweets."
+        "en": "Children tend to want to eat sweets.",
+        "zh": "小孩總想吃零食。"
       }
-    ]
+    ],
+    "meaningZh": "（第三人稱）想要做～"
   },
   {
     "id": "n4-087",
@@ -1791,17 +2151,21 @@
     "examples": [
       {
         "ja": "家に帰ったら、電話してください。",
-        "en": "Please call me when you get home."
+        "en": "Please call me when you get home.",
+        "zh": "回到家後請打電話。"
       },
       {
         "ja": "もし時間があったら、遊びに来てね。",
-        "en": "If you have time, come hang out."
+        "en": "If you have time, come hang out.",
+        "zh": "如果有時間就來玩喔。"
       },
       {
         "ja": "薬を飲んだら、すぐ元気になった。",
-        "en": "After taking medicine, I felt better right away."
+        "en": "After taking medicine, I felt better right away.",
+        "zh": "吃了藥之後馬上就好了。"
       }
-    ]
+    ],
+    "meaningZh": "如果～；～之後"
   },
   {
     "id": "n4-088",
@@ -1811,17 +2175,21 @@
     "examples": [
       {
         "ja": "医者に行ったらどうですか。",
-        "en": "Why don't you go to the doctor?"
+        "en": "Why don't you go to the doctor?",
+        "zh": "去看醫生怎麼樣？"
       },
       {
         "ja": "もう少し休んだらどう？",
-        "en": "How about resting a bit more?"
+        "en": "How about resting a bit more?",
+        "zh": "再休息一下如何？"
       },
       {
         "ja": "彼に直接聞いたらどうですか。",
-        "en": "Why don't you ask him directly?"
+        "en": "Why don't you ask him directly?",
+        "zh": "直接問他怎麼樣？"
       }
-    ]
+    ],
+    "meaningZh": "～怎麼樣？（建議）"
   },
   {
     "id": "n4-089",
@@ -1831,17 +2199,21 @@
     "examples": [
       {
         "ja": "何を買ったらいいですか。",
-        "en": "What should I buy?"
+        "en": "What should I buy?",
+        "zh": "該買什麼好？"
       },
       {
         "ja": "どこに行ったらいいですか。",
-        "en": "Where should I go?"
+        "en": "Where should I go?",
+        "zh": "該去哪裡好？"
       },
       {
         "ja": "何時に来たらいいですか。",
-        "en": "What time should I come?"
+        "en": "What time should I come?",
+        "zh": "幾點來比較好？"
       }
-    ]
+    ],
+    "meaningZh": "該～才好？"
   },
   {
     "id": "n4-090",
@@ -1851,17 +2223,21 @@
     "examples": [
       {
         "ja": "友達にプレゼントを買ってあげた。",
-        "en": "I bought a present for my friend."
+        "en": "I bought a present for my friend.",
+        "zh": "買了禮物給朋友。"
       },
       {
         "ja": "道を教えてあげましょうか。",
-        "en": "Shall I show you the way?"
+        "en": "Shall I show you the way?",
+        "zh": "我告訴你路怎麼走吧？"
       },
       {
         "ja": "妹に日本語を教えてあげている。",
-        "en": "I'm teaching my younger sister Japanese."
+        "en": "I'm teaching my younger sister Japanese.",
+        "zh": "我在教妹妹日文。"
       }
-    ]
+    ],
+    "meaningZh": "（我）為別人做～"
   },
   {
     "id": "n4-091",
@@ -1871,17 +2247,21 @@
     "examples": [
       {
         "ja": "静かにしてほしい。",
-        "en": "I want you to be quiet."
+        "en": "I want you to be quiet.",
+        "zh": "希望你安靜。"
       },
       {
         "ja": "もう少し待ってほしいんですが。",
-        "en": "I'd like you to wait a bit more."
+        "en": "I'd like you to wait a bit more.",
+        "zh": "希望你再等一下。"
       },
       {
         "ja": "本当のことを言ってほしい。",
-        "en": "I want you to tell the truth."
+        "en": "I want you to tell the truth.",
+        "zh": "希望你說實話。"
       }
-    ]
+    ],
+    "meaningZh": "希望（你）～"
   },
   {
     "id": "n4-092",
@@ -1891,17 +2271,21 @@
     "examples": [
       {
         "ja": "これからもっと暑くなっていく。",
-        "en": "It will continue to get hotter from now on."
+        "en": "It will continue to get hotter from now on.",
+        "zh": "今後會越來越熱。"
       },
       {
         "ja": "日本語が少しずつ分かっていく。",
-        "en": "I'm gradually coming to understand Japanese."
+        "en": "I'm gradually coming to understand Japanese.",
+        "zh": "日文會慢慢懂起來。"
       },
       {
         "ja": "子供たちは大きくなっていく。",
-        "en": "The children will continue to grow."
+        "en": "The children will continue to grow.",
+        "zh": "孩子們會漸漸長大。"
       }
-    ]
+    ],
+    "meaningZh": "～下去（從現在往後變化）"
   },
   {
     "id": "n4-093",
@@ -1911,17 +2295,21 @@
     "examples": [
       {
         "ja": "昨日の夜、本を読んでいた。",
-        "en": "I was reading a book last night."
+        "en": "I was reading a book last night.",
+        "zh": "昨晚在看書。"
       },
       {
         "ja": "彼女が来たとき、私は料理をしていた。",
-        "en": "When she came, I was cooking."
+        "en": "When she came, I was cooking.",
+        "zh": "她來的時候我在做菜。"
       },
       {
         "ja": "子供のころ、毎日サッカーをしていた。",
-        "en": "When I was a child, I was playing soccer every day."
+        "en": "When I was a child, I was playing soccer every day.",
+        "zh": "小時候每天踢足球。"
       }
-    ]
+    ],
+    "meaningZh": "那時正在～（過去進行）"
   },
   {
     "id": "n4-094",
@@ -1931,17 +2319,21 @@
     "examples": [
       {
         "ja": "すみませんが、もう一度説明していただけませんか。",
-        "en": "Excuse me, could you explain once more?"
+        "en": "Excuse me, could you explain once more?",
+        "zh": "不好意思，能請您再說明一次嗎？"
       },
       {
         "ja": "写真を撮っていただけませんか。",
-        "en": "Could you take a photo for me?"
+        "en": "Could you take a photo for me?",
+        "zh": "能請您幫我拍照嗎？"
       },
       {
         "ja": "ここに名前を書いていただけませんか。",
-        "en": "Could you write your name here?"
+        "en": "Could you write your name here?",
+        "zh": "能請您在這裡寫名字嗎？"
       }
-    ]
+    ],
+    "meaningZh": "能不能請您～？"
   },
   {
     "id": "n4-095",
@@ -1951,17 +2343,21 @@
     "examples": [
       {
         "ja": "友達が空港まで送ってくれた。",
-        "en": "My friend took me to the airport."
+        "en": "My friend took me to the airport.",
+        "zh": "朋友送我到機場。"
       },
       {
         "ja": "母が弁当を作ってくれた。",
-        "en": "My mother made a bento for me."
+        "en": "My mother made a bento for me.",
+        "zh": "媽媽幫我做了便當。"
       },
       {
         "ja": "先生が丁寧に教えてくれました。",
-        "en": "The teacher taught me carefully."
+        "en": "The teacher taught me carefully.",
+        "zh": "老師很仔細地教我。"
       }
-    ]
+    ],
+    "meaningZh": "（別人）為我做～"
   },
   {
     "id": "n4-096",
@@ -1971,17 +2367,21 @@
     "examples": [
       {
         "ja": "だんだん寒くなってきた。",
-        "en": "It's been getting colder gradually."
+        "en": "It's been getting colder gradually.",
+        "zh": "漸漸冷起來了。"
       },
       {
         "ja": "雨が降ってきた。",
-        "en": "It started raining."
+        "en": "It started raining.",
+        "zh": "下起雨來了。"
       },
       {
         "ja": "日本語が分かるようになってきました。",
-        "en": "I've come to understand Japanese."
+        "en": "I've come to understand Japanese.",
+        "zh": "漸漸看得懂日文了。"
       }
-    ]
+    ],
+    "meaningZh": "～起來（逐漸變化、到現在）"
   },
   {
     "id": "n4-097",
@@ -1991,17 +2391,21 @@
     "examples": [
       {
         "ja": "この料理を食べてみてください。",
-        "en": "Please try eating this dish."
+        "en": "Please try eating this dish.",
+        "zh": "請吃吃看這道菜。"
       },
       {
         "ja": "一度着てみたいです。",
-        "en": "I'd like to try wearing it once."
+        "en": "I'd like to try wearing it once.",
+        "zh": "想穿一次看看。"
       },
       {
         "ja": "やってみないと分からない。",
-        "en": "You won't know unless you try."
+        "en": "You won't know unless you try.",
+        "zh": "不試試看不知道。"
       }
-    ]
+    ],
+    "meaningZh": "試著～"
   },
   {
     "id": "n4-098",
@@ -2011,17 +2415,21 @@
     "examples": [
       {
         "ja": "友達に日本語を教えてもらった。",
-        "en": "I had my friend teach me Japanese."
+        "en": "I had my friend teach me Japanese.",
+        "zh": "請朋友教我日文。"
       },
       {
         "ja": "先生に推薦状を書いてもらいました。",
-        "en": "I had my teacher write a recommendation letter."
+        "en": "I had my teacher write a recommendation letter.",
+        "zh": "請老師幫我寫了推薦信。"
       },
       {
         "ja": "駅までの道を教えてもらえますか。",
-        "en": "Could you tell me the way to the station?"
+        "en": "Could you tell me the way to the station?",
+        "zh": "可以告訴我去車站的路嗎？"
       }
-    ]
+    ],
+    "meaningZh": "請（別人）為我做～"
   },
   {
     "id": "n4-099",
@@ -2031,17 +2439,21 @@
     "examples": [
       {
         "ja": "明日のためにお弁当を作っておいた。",
-        "en": "I made a bento in advance for tomorrow."
+        "en": "I made a bento in advance for tomorrow.",
+        "zh": "為了明天先做好了便當。"
       },
       {
         "ja": "旅行の前にホテルを予約しておきました。",
-        "en": "I booked the hotel in advance before the trip."
+        "en": "I booked the hotel in advance before the trip.",
+        "zh": "旅行前先訂好了飯店。"
       },
       {
         "ja": "窓を開けておいてください。",
-        "en": "Please leave the window open."
+        "en": "Please leave the window open.",
+        "zh": "請把窗戶開著。"
       }
-    ]
+    ],
+    "meaningZh": "事先～好"
   },
   {
     "id": "n4-100",
@@ -2051,25 +2463,31 @@
     "examples": [
       {
         "ja": "仕事は全部終わってしまいました。",
-        "en": "I've finished with all of my work."
+        "en": "I've finished with all of my work.",
+        "zh": "工作全部做完了。"
       },
       {
         "ja": "疲れが出たので、寝ちゃった。",
-        "en": "I was tired and fell asleep."
+        "en": "I was tired and fell asleep.",
+        "zh": "累了，就睡著了。"
       },
       {
         "ja": "パスポートをなくしてしまいました。",
-        "en": "I've lost my passport."
+        "en": "I've lost my passport.",
+        "zh": "把護照弄丟了。"
       },
       {
         "ja": "漢字の宿題はもうやってしまいました。",
-        "en": "I've already finished my kanji homework."
+        "en": "I've already finished my kanji homework.",
+        "zh": "漢字作業已經寫完了。"
       },
       {
         "ja": "ごめん！ジュースを全部飲んじゃった！",
-        "en": "Sorry, I drank all the juice!"
+        "en": "Sorry, I drank all the juice!",
+        "zh": "抱歉！我把果汁全喝光了！"
       }
-    ]
+    ],
+    "meaningZh": "～完了；不小心～了"
   },
   {
     "id": "n4-101",
@@ -2079,17 +2497,21 @@
     "examples": [
       {
         "ja": "遅くなってすみません。",
-        "en": "I'm sorry for being late."
+        "en": "I'm sorry for being late.",
+        "zh": "抱歉來晚了。"
       },
       {
         "ja": "お待たせしてすみません。",
-        "en": "I'm sorry for making you wait."
+        "en": "I'm sorry for making you wait.",
+        "zh": "抱歉讓您久等了。"
       },
       {
         "ja": "ご迷惑をかけてすみませんでした。",
-        "en": "I'm sorry for causing you trouble."
+        "en": "I'm sorry for causing you trouble.",
+        "zh": "抱歉給您添麻煩了。"
       }
-    ]
+    ],
+    "meaningZh": "抱歉～"
   },
   {
     "id": "n4-102",
@@ -2099,17 +2521,21 @@
     "examples": [
       {
         "ja": "弟に漢字を教えてやった。",
-        "en": "I taught my brother kanji (casual)."
+        "en": "I taught my brother kanji (casual).",
+        "zh": "教了弟弟漢字。"
       },
       {
         "ja": "犬に餌をやった。",
-        "en": "I gave the dog food."
+        "en": "I gave the dog food.",
+        "zh": "餵了狗。"
       },
       {
         "ja": "子供に本を読んでやった。",
-        "en": "I read a book for the kids (casual)."
+        "en": "I read a book for the kids (casual).",
+        "zh": "念書給小孩聽。"
       }
-    ]
+    ],
+    "meaningZh": "（為晚輩、動物）做～（口語）"
   },
   {
     "id": "n4-103",
@@ -2119,17 +2545,21 @@
     "examples": [
       {
         "ja": "日本に来てよかった。",
-        "en": "I'm glad I came to Japan."
+        "en": "I'm glad I came to Japan.",
+        "zh": "來日本真是太好了。"
       },
       {
         "ja": "あの時諦めなくてよかった。",
-        "en": "I'm glad I didn't give up then."
+        "en": "I'm glad I didn't give up then.",
+        "zh": "幸好那時沒放棄。"
       },
       {
         "ja": "傘を持ってきてよかった。",
-        "en": "I'm glad I brought an umbrella."
+        "en": "I'm glad I brought an umbrella.",
+        "zh": "幸好有帶傘來。"
       }
-    ]
+    ],
+    "meaningZh": "幸好～；～真是太好了"
   },
   {
     "id": "n4-104",
@@ -2139,17 +2569,21 @@
     "examples": [
       {
         "ja": "今ちょうど食べているところです。",
-        "en": "I'm in the middle of eating right now."
+        "en": "I'm in the middle of eating right now.",
+        "zh": "現在正在吃。"
       },
       {
         "ja": "レポートを書いているところです。",
-        "en": "I'm in the process of writing a report."
+        "en": "I'm in the process of writing a report.",
+        "zh": "正在寫報告。"
       },
       {
         "ja": "準備をしているところだった。",
-        "en": "I was in the middle of getting ready."
+        "en": "I was in the middle of getting ready.",
+        "zh": "那時正在準備。"
       }
-    ]
+    ],
+    "meaningZh": "正在～的時候"
   },
   {
     "id": "n4-105",
@@ -2159,25 +2593,31 @@
     "examples": [
       {
         "ja": "たくさん食べても、お腹が空きます。",
-        "en": "Even if I eat a lot, I still feel hungry."
+        "en": "Even if I eat a lot, I still feel hungry.",
+        "zh": "吃很多肚子還是會餓。"
       },
       {
         "ja": "日曜日でも、働きます。",
-        "en": "I work even on Sundays."
+        "en": "I work even on Sundays.",
+        "zh": "星期日也要工作。"
       },
       {
         "ja": "子どもでもできることよ。",
-        "en": "Even children can do this."
+        "en": "Even children can do this.",
+        "zh": "連小孩都做得到喔。"
       },
       {
         "ja": "必要なので、高くても買います。",
-        "en": "I need this, so I'll buy it even if it's expensive."
+        "en": "I need this, so I'll buy it even if it's expensive.",
+        "zh": "因為需要，就算貴也要買。"
       },
       {
         "ja": "雨が降っても、今日洗濯をします。",
-        "en": "Even if it rains, I'm doing the laundry today."
+        "en": "Even if it rains, I'm doing the laundry today.",
+        "zh": "即使下雨，今天也要洗衣服。"
       }
-    ]
+    ],
+    "meaningZh": "即使～也～"
   },
   {
     "id": "n4-106",
@@ -2187,17 +2627,21 @@
     "examples": [
       {
         "ja": "春になると桜が咲く。",
-        "en": "Whenever spring comes, cherry blossoms bloom."
+        "en": "Whenever spring comes, cherry blossoms bloom.",
+        "zh": "到了春天櫻花就會開。"
       },
       {
         "ja": "このボタンを押すと、ドアが開きます。",
-        "en": "When you press this button, the door opens."
+        "en": "When you press this button, the door opens.",
+        "zh": "按下這個按鈕門就會開。"
       },
       {
         "ja": "右に曲がると、駅が見えます。",
-        "en": "When you turn right, you'll see the station."
+        "en": "When you turn right, you'll see the station.",
+        "zh": "右轉就會看到車站。"
       }
-    ]
+    ],
+    "meaningZh": "一～就～（必然結果）"
   },
   {
     "id": "n4-107",
@@ -2207,17 +2651,21 @@
     "examples": [
       {
         "ja": "日本語は難しいと言ってもいい。",
-        "en": "You could say Japanese is difficult."
+        "en": "You could say Japanese is difficult.",
+        "zh": "日文可以說是很難的。"
       },
       {
         "ja": "彼は天才と言ってもいいだろう。",
-        "en": "One might say he's a genius."
+        "en": "One might say he's a genius.",
+        "zh": "他可以說是天才吧。"
       },
       {
         "ja": "この映画は傑作と言ってもいい。",
-        "en": "You could say this movie is a masterpiece."
+        "en": "You could say this movie is a masterpiece.",
+        "zh": "這部電影可以說是傑作。"
       }
-    ]
+    ],
+    "meaningZh": "可以說是～"
   },
   {
     "id": "n4-108",
@@ -2227,17 +2675,21 @@
     "examples": [
       {
         "ja": "東京タワーという建物を知っていますか。",
-        "en": "Do you know the building called Tokyo Tower?"
+        "en": "Do you know the building called Tokyo Tower?",
+        "zh": "你知道叫東京鐵塔的建築嗎？"
       },
       {
         "ja": "「鬼滅の刃」というアニメが人気です。",
-        "en": "The anime called 'Demon Slayer' is popular."
+        "en": "The anime called 'Demon Slayer' is popular.",
+        "zh": "《鬼滅之刃》這部動畫很紅。"
       },
       {
         "ja": "田中という人から電話がありました。",
-        "en": "There was a call from a person named Tanaka."
+        "en": "There was a call from a person named Tanaka.",
+        "zh": "有位叫田中的人打電話來。"
       }
-    ]
+    ],
+    "meaningZh": "叫做～的"
   },
   {
     "id": "n4-109",
@@ -2247,17 +2699,21 @@
     "examples": [
       {
         "ja": "日本語が上手だということは知っています。",
-        "en": "I know (the fact) that your Japanese is good."
+        "en": "I know (the fact) that your Japanese is good.",
+        "zh": "我知道你日文很好。"
       },
       {
         "ja": "彼が来ないということを聞きました。",
-        "en": "I heard that he won't come."
+        "en": "I heard that he won't come.",
+        "zh": "聽說他不會來。"
       },
       {
         "ja": "健康が大切だということを忘れないで。",
-        "en": "Don't forget that health is important."
+        "en": "Don't forget that health is important.",
+        "zh": "不要忘了健康很重要。"
       }
-    ]
+    ],
+    "meaningZh": "～這件事（引述內容名詞化）"
   },
   {
     "id": "n4-110",
@@ -2267,17 +2723,21 @@
     "examples": [
       {
         "ja": "日本茶は体にいいと言われている。",
-        "en": "It is said that Japanese tea is good for your body."
+        "en": "It is said that Japanese tea is good for your body.",
+        "zh": "據說日本茶對身體好。"
       },
       {
         "ja": "この山は一番高いと言われています。",
-        "en": "It is said that this mountain is the tallest."
+        "en": "It is said that this mountain is the tallest.",
+        "zh": "據說這座山是最高的。"
       },
       {
         "ja": "魚を食べると頭がよくなると言われている。",
-        "en": "It is said that eating fish makes you smarter."
+        "en": "It is said that eating fish makes you smarter.",
+        "zh": "據說吃魚會變聰明。"
       }
-    ]
+    ],
+    "meaningZh": "一般認為～；據說～"
   },
   {
     "id": "n4-111",
@@ -2287,17 +2747,21 @@
     "examples": [
       {
         "ja": "明日は雨だと聞いた。",
-        "en": "I heard it'll rain tomorrow."
+        "en": "I heard it'll rain tomorrow.",
+        "zh": "聽說明天會下雨。"
       },
       {
         "ja": "彼は転職すると聞いた。",
-        "en": "I heard he's changing jobs."
+        "en": "I heard he's changing jobs.",
+        "zh": "聽說他要換工作。"
       },
       {
         "ja": "あの店は来月閉まると聞きました。",
-        "en": "I heard that store is closing next month."
+        "en": "I heard that store is closing next month.",
+        "zh": "聽說那家店下個月要關。"
       }
-    ]
+    ],
+    "meaningZh": "聽說～"
   },
   {
     "id": "n4-112",
@@ -2307,17 +2771,21 @@
     "examples": [
       {
         "ja": "明日は晴れると思います。",
-        "en": "I think it will be sunny tomorrow."
+        "en": "I think it will be sunny tomorrow.",
+        "zh": "我覺得明天會放晴。"
       },
       {
         "ja": "彼は来ないと思う。",
-        "en": "I think he won't come."
+        "en": "I think he won't come.",
+        "zh": "我覺得他不會來。"
       },
       {
         "ja": "日本語は面白いと思います。",
-        "en": "I think Japanese is interesting."
+        "en": "I think Japanese is interesting.",
+        "zh": "我覺得日文很有趣。"
       }
-    ]
+    ],
+    "meaningZh": "我覺得～"
   },
   {
     "id": "n4-113",
@@ -2327,17 +2795,21 @@
     "examples": [
       {
         "ja": "週末は映画を見るとか買い物をするとかしている。",
-        "en": "On weekends I do things like watching movies and shopping."
+        "en": "On weekends I do things like watching movies and shopping.",
+        "zh": "週末會看看電影、買買東西之類的。"
       },
       {
         "ja": "寿司とかラーメンとかが好きです。",
-        "en": "I like things like sushi and ramen."
+        "en": "I like things like sushi and ramen.",
+        "zh": "喜歡壽司、拉麵之類的。"
       },
       {
         "ja": "テニスとかサッカーとかのスポーツが好きです。",
-        "en": "I like sports such as tennis and soccer."
+        "en": "I like sports such as tennis and soccer.",
+        "zh": "喜歡網球、足球之類的運動。"
       }
-    ]
+    ],
+    "meaningZh": "～啦～啦之類的"
   },
   {
     "id": "n4-114",
@@ -2347,17 +2819,21 @@
     "examples": [
       {
         "ja": "今から出かけるところです。",
-        "en": "I'm just about to go out."
+        "en": "I'm just about to go out.",
+        "zh": "現在正要出門。"
       },
       {
         "ja": "電話しようとしたところに、彼が来た。",
-        "en": "Just as I was about to call, he came."
+        "en": "Just as I was about to call, he came.",
+        "zh": "正想打電話時他就來了。"
       },
       {
         "ja": "ちょうど寝るところだった。",
-        "en": "I was just about to go to sleep."
+        "en": "I was just about to go to sleep.",
+        "zh": "那時正要睡覺。"
       }
-    ]
+    ],
+    "meaningZh": "正要～的時候"
   },
   {
     "id": "n4-115",
@@ -2367,17 +2843,21 @@
     "examples": [
       {
         "ja": "毎日日本語を勉強し続けています。",
-        "en": "I continue to study Japanese every day."
+        "en": "I continue to study Japanese every day.",
+        "zh": "每天持續學日文。"
       },
       {
         "ja": "雨が降り続けている。",
-        "en": "It keeps on raining."
+        "en": "It keeps on raining.",
+        "zh": "雨一直下個不停。"
       },
       {
         "ja": "走り続けて疲れた。",
-        "en": "I'm tired from continuing to run."
+        "en": "I'm tired from continuing to run.",
+        "zh": "一直跑，好累。"
       }
-    ]
+    ],
+    "meaningZh": "持續～；一直～"
   },
   {
     "id": "n4-116",
@@ -2387,17 +2867,21 @@
     "examples": [
       {
         "ja": "田中って人、知ってる？",
-        "en": "Do you know the person called Tanaka?"
+        "en": "Do you know the person called Tanaka?",
+        "zh": "你認識叫田中的人嗎？"
       },
       {
         "ja": "明日は休みだって。",
-        "en": "I heard tomorrow is a day off."
+        "en": "I heard tomorrow is a day off.",
+        "zh": "他說明天放假。"
       },
       {
         "ja": "彼、来ないって。",
-        "en": "He said he's not coming."
+        "en": "He said he's not coming.",
+        "zh": "他說不來了。"
       }
-    ]
+    ],
+    "meaningZh": "叫～的；聽說～（口語引用）"
   },
   {
     "id": "n4-117",
@@ -2407,17 +2891,21 @@
     "examples": [
       {
         "ja": "この本は読みやすい。",
-        "en": "This book is easy to read."
+        "en": "This book is easy to read.",
+        "zh": "這本書很好讀。"
       },
       {
         "ja": "この道は歩きやすいです。",
-        "en": "This road is easy to walk on."
+        "en": "This road is easy to walk on.",
+        "zh": "這條路很好走。"
       },
       {
         "ja": "彼は話しやすい人です。",
-        "en": "He's an easy person to talk to."
+        "en": "He's an easy person to talk to.",
+        "zh": "他是很好聊的人。"
       }
-    ]
+    ],
+    "meaningZh": "容易～"
   },
   {
     "id": "n4-118",
@@ -2427,17 +2915,21 @@
     "examples": [
       {
         "ja": "やっと宿題が終わった！",
-        "en": "I finally finished my homework!"
+        "en": "I finally finished my homework!",
+        "zh": "作業終於寫完了！"
       },
       {
         "ja": "やっと春が来ましたね。",
-        "en": "Spring has finally arrived."
+        "en": "Spring has finally arrived.",
+        "zh": "春天終於來了呢。"
       },
       {
         "ja": "やっと彼に会えた。",
-        "en": "I was finally able to meet him."
+        "en": "I was finally able to meet him.",
+        "zh": "終於見到他了。"
       }
-    ]
+    ],
+    "meaningZh": "終於"
   },
   {
     "id": "n4-119",
@@ -2447,17 +2939,21 @@
     "examples": [
       {
         "ja": "バスより電車のほうが速い。",
-        "en": "The train is faster than the bus."
+        "en": "The train is faster than the bus.",
+        "zh": "比起公車，電車比較快。"
       },
       {
         "ja": "今日は昨日より暖かい。",
-        "en": "Today is warmer than yesterday."
+        "en": "Today is warmer than yesterday.",
+        "zh": "今天比昨天暖和。"
       },
       {
         "ja": "肉より魚のほうが好きです。",
-        "en": "I prefer fish over meat."
+        "en": "I prefer fish over meat.",
+        "zh": "比起肉，我比較喜歡魚。"
       }
-    ]
+    ],
+    "meaningZh": "比～"
   },
   {
     "id": "n4-120",
@@ -2467,17 +2963,21 @@
     "examples": [
       {
         "ja": "来月日本に行く予定です。",
-        "en": "I plan to go to Japan next month."
+        "en": "I plan to go to Japan next month.",
+        "zh": "預計下個月去日本。"
       },
       {
         "ja": "明日会議がある予定だ。",
-        "en": "There's supposed to be a meeting tomorrow."
+        "en": "There's supposed to be a meeting tomorrow.",
+        "zh": "明天預定有會議。"
       },
       {
         "ja": "来年結婚する予定です。",
-        "en": "I plan to get married next year."
+        "en": "I plan to get married next year.",
+        "zh": "預計明年結婚。"
       }
-    ]
+    ],
+    "meaningZh": "預定～；打算～"
   },
   {
     "id": "n4-121",
@@ -2487,17 +2987,21 @@
     "examples": [
       {
         "ja": "彼は疲れているようだ。",
-        "en": "He appears to be tired."
+        "en": "He appears to be tired.",
+        "zh": "他好像很累。"
       },
       {
         "ja": "雨が降るようです。",
-        "en": "It seems like it will rain."
+        "en": "It seems like it will rain.",
+        "zh": "好像要下雨了。"
       },
       {
         "ja": "彼女は日本人のようだ。",
-        "en": "She seems to be Japanese."
+        "en": "She seems to be Japanese.",
+        "zh": "她好像是日本人。"
       }
-    ]
+    ],
+    "meaningZh": "好像～（根據觀察判斷）"
   },
   {
     "id": "n4-122",
@@ -2507,17 +3011,21 @@
     "examples": [
       {
         "ja": "花のようにきれいだ。",
-        "en": "She's beautiful like a flower."
+        "en": "She's beautiful like a flower.",
+        "zh": "像花一樣漂亮。"
       },
       {
         "ja": "夢のような話です。",
-        "en": "It's a dream-like story."
+        "en": "It's a dream-like story.",
+        "zh": "像夢一樣的事。"
       },
       {
         "ja": "子供のように遊んだ。",
-        "en": "I played like a child."
+        "en": "I played like a child.",
+        "zh": "像小孩一樣玩。"
       }
-    ]
+    ],
+    "meaningZh": "像～一樣"
   },
   {
     "id": "n4-123",
@@ -2527,25 +3035,31 @@
     "examples": [
       {
         "ja": "大きくなったら分かるようになるよ。",
-        "en": "When you get older, you'll understand."
+        "en": "When you get older, you'll understand.",
+        "zh": "長大了就會懂了。"
       },
       {
         "ja": "毎日練習すれば、泳げるようになります。",
-        "en": "If you practice everyday, you'll be able to swim."
+        "en": "If you practice everyday, you'll be able to swim.",
+        "zh": "每天練習就會游泳了。"
       },
       {
         "ja": "やっと自転車に乗れるようになりました。",
-        "en": "I finally learned how to ride a bicycle!"
+        "en": "I finally learned how to ride a bicycle!",
+        "zh": "終於會騎腳踏車了。"
       },
       {
         "ja": "たくさん勉強したので、日本語を話せるようになりました。",
-        "en": "I became able to speak Japanese."
+        "en": "I became able to speak Japanese.",
+        "zh": "因為很用功，變得會說日文了。"
       },
       {
         "ja": "薬を飲んで、よく寝られるようになりました。",
-        "en": "I was able to sleep well after taking medicine."
+        "en": "I was able to sleep well after taking medicine.",
+        "zh": "吃了藥之後，變得睡得好了。"
       }
-    ]
+    ],
+    "meaningZh": "變得能～；漸漸會～"
   },
   {
     "id": "n4-124",
@@ -2555,17 +3069,21 @@
     "examples": [
       {
         "ja": "遅刻しないようにしてください。",
-        "en": "Please try not to be late."
+        "en": "Please try not to be late.",
+        "zh": "請盡量不要遲到。"
       },
       {
         "ja": "毎日運動するようにしています。",
-        "en": "I try to exercise every day."
+        "en": "I try to exercise every day.",
+        "zh": "我盡量每天運動。"
       },
       {
         "ja": "野菜を食べるようにしなさい。",
-        "en": "Make sure to eat vegetables."
+        "en": "Make sure to eat vegetables.",
+        "zh": "要盡量吃蔬菜。"
       }
-    ]
+    ],
+    "meaningZh": "盡量～；設法～"
   },
   {
     "id": "n4-125",
@@ -2575,17 +3093,21 @@
     "examples": [
       {
         "ja": "来年留学しようと思っています。",
-        "en": "I'm thinking of studying abroad next year."
+        "en": "I'm thinking of studying abroad next year.",
+        "zh": "我打算明年去留學。"
       },
       {
         "ja": "ダイエットしようと思う。",
-        "en": "I'm thinking of going on a diet."
+        "en": "I'm thinking of going on a diet.",
+        "zh": "我想減肥。"
       },
       {
         "ja": "新しい仕事を探そうと思っている。",
-        "en": "I'm thinking of looking for a new job."
+        "en": "I'm thinking of looking for a new job.",
+        "zh": "我在想要找新工作。"
       }
-    ]
+    ],
+    "meaningZh": "我想要～；打算～"
   },
   {
     "id": "n4-126",
@@ -2595,17 +3117,21 @@
     "examples": [
       {
         "ja": "ぜひ遊びに来てください。",
-        "en": "Please do come visit."
+        "en": "Please do come visit.",
+        "zh": "請一定要來玩。"
       },
       {
         "ja": "ぜひ食べてみてください。",
-        "en": "You really should try eating it."
+        "en": "You really should try eating it.",
+        "zh": "請務必吃吃看。"
       },
       {
         "ja": "ぜひ日本に来てくださいね。",
-        "en": "You must come to Japan."
+        "en": "You must come to Japan.",
+        "zh": "請一定要來日本喔。"
       }
-    ]
+    ],
+    "meaningZh": "務必；一定"
   },
   {
     "id": "n4-127",
@@ -2615,17 +3141,21 @@
     "examples": [
       {
         "ja": "全然分かりません。",
-        "en": "I don't understand at all."
+        "en": "I don't understand at all.",
+        "zh": "完全不懂。"
       },
       {
         "ja": "全然眠くない。",
-        "en": "I'm not sleepy at all."
+        "en": "I'm not sleepy at all.",
+        "zh": "一點都不睏。"
       },
       {
         "ja": "全然問題ないですよ。",
-        "en": "It's no problem at all."
+        "en": "It's no problem at all.",
+        "zh": "完全沒問題喔。"
       }
-    ]
+    ],
+    "meaningZh": "完全不～"
   },
   {
     "id": "n4-128",
@@ -2635,16 +3165,20 @@
     "examples": [
       {
         "ja": "この字は書きづらい。",
-        "en": "This character is hard to write."
+        "en": "This character is hard to write.",
+        "zh": "這個字很難寫。"
       },
       {
         "ja": "彼には話しづらいことがある。",
-        "en": "There's something difficult to tell him."
+        "en": "There's something difficult to tell him.",
+        "zh": "有些事很難跟他說。"
       },
       {
         "ja": "このペンは持ちづらい。",
-        "en": "This pen is hard to hold."
+        "en": "This pen is hard to hold.",
+        "zh": "這支筆很難握。"
       }
-    ]
+    ],
+    "meaningZh": "難以～（心理上、身體上不順）"
   }
 ]

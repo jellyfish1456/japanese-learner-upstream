@@ -319,12 +319,12 @@ export default function PhraseSearchPage() {
                         {m.level}
                       </span>
                       <span className="text-xs font-medium text-gray-600 dark:text-gray-300">{m.lesson.grammar}</span>
-                      <span className="text-xs text-gray-400 dark:text-gray-500">— {m.lesson.meaning}</span>
+                      <span className="text-xs text-gray-400 dark:text-gray-500">— {m.lesson.meaningZh ?? m.lesson.meaning}</span>
                     </div>
                     <p className="text-base text-gray-900 dark:text-gray-100 leading-relaxed mb-1">
                       {highlightMatch(m.example.ja, submitted)}
                     </p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">{m.example.en}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{m.example.zh ?? m.example.en}</p>
                   </button>
                 ))}
               </div>

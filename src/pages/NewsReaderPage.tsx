@@ -1,3 +1,4 @@
+import { pickBestVoice } from "../lib/ttsVoice";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { shadowingArticles } from "../data/shadowing";
@@ -5,12 +6,7 @@ import RubyTextAuto from "../components/RubyTextAuto";
 
 // ── Voice helper ──────────────────────────────────────────────────────────────
 function getJapaneseVoice(): SpeechSynthesisVoice | null {
-  const voices = window.speechSynthesis.getVoices();
-  for (const name of ["Kyoko", "Google 日本語", "O-Ren", "Otoya", "Hattori"]) {
-    const v = voices.find((v) => v.name.includes(name) && v.lang.startsWith("ja"));
-    if (v) return v;
-  }
-  return voices.find((v) => v.lang.startsWith("ja")) ?? null;
+  return pickBestVoice();
 }
 
 const SPEEDS = [0.5, 0.75, 1.0, 1.25] as const;

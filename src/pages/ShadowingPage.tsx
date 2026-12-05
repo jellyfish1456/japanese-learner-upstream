@@ -1,3 +1,4 @@
+import { pickBestVoice } from "../lib/ttsVoice";
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { shadowingArticles } from "../data/shadowing";
@@ -58,12 +59,7 @@ type Speed = (typeof SPEEDS)[number];
 
 // ── Voice helpers ────────────────────────────────────────────────────────────
 function getJapaneseVoice(): SpeechSynthesisVoice | null {
-  const voices = window.speechSynthesis.getVoices();
-  for (const name of ["Kyoko", "Google 日本語", "O-Ren", "Otoya", "Hattori"]) {
-    const v = voices.find((v) => v.name.includes(name) && v.lang.startsWith("ja"));
-    if (v) return v;
-  }
-  return voices.find((v) => v.lang.startsWith("ja")) ?? null;
+  return pickBestVoice();
 }
 
 // ── Extract YouTube video ID from URL or plain ID ───────────────────────────

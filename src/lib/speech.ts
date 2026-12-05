@@ -10,6 +10,7 @@ const DE_QUALITY = ["anna", "helena", "petra", "markus", "yannick", "google", "e
 function scoreGerman(v: SpeechSynthesisVoice): number {
   const name = v.name.toLowerCase();
   let s = 0;
+  if (/^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/.test(name)) s -= 50;
   if (DE_QUALITY.some((k) => name.includes(k))) s += 10;
   if (!v.localService) s += 5;
   if (v.lang === "de-DE") s += 2;

@@ -1,5 +1,8 @@
 import { useState, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import CopyButton from "../components/CopyButton";
+import Furigana from "../components/Furigana";
+import SpeakButton from "../components/SpeakButton";
 import { useGrammarLessonsByLevel, type GrammarLesson } from "../hooks/useGrammarLessons";
 
 function GrammarCard({ lesson }: { lesson: GrammarLesson }) {
@@ -20,9 +23,10 @@ function GrammarCard({ lesson }: { lesson: GrammarLesson }) {
               {lesson.romaji}
             </span>
           </div>
-          <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 leading-relaxed">
-            {lesson.meaning}
+          <p className="text-sm text-gray-700 dark:text-gray-200 mt-1 leading-relaxed">
+            {lesson.meaningZh ?? lesson.meaning}
           </p>
+          {lesson.meaningZh && <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{lesson.meaning}</p>}
         </div>
         <svg
           className={`w-5 h-5 text-gray-400 flex-shrink-0 mt-1 transition-transform ${open ? "rotate-180" : ""}`}
@@ -44,14 +48,16 @@ function GrammarCard({ lesson }: { lesson: GrammarLesson }) {
                   <span className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs flex items-center justify-center font-bold mt-0.5">
                     {i + 1}
                   </span>
-                  <div>
-                    <p className="text-sm text-gray-900 dark:text-gray-50 font-medium leading-relaxed">
-                      {ex.ja}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-base text-gray-900 dark:text-gray-50 font-medium leading-loose">
+                      <Furigana text={ex.ja} />
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                      {ex.en}
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                      {ex.zh ?? ex.en}
                     </p>
                   </div>
+                  <SpeakButton text={ex.ja} />
+                  <CopyButton text={ex.ja} />
                 </div>
               ))}
             </div>
@@ -79,7 +85,8 @@ export default function GrammarLessonPage() {
       (l) =>
         l.grammar.toLowerCase().includes(q) ||
         l.romaji.toLowerCase().includes(q) ||
-        l.meaning.toLowerCase().includes(q),
+        l.meaning.toLowerCase().includes(q) ||
+        (l.meaningZh ?? "").includes(q),
     );
   }, [lessons, search]);
 
@@ -132,7 +139,7 @@ export default function GrammarLessonPage() {
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="搜尋文法、羅馬拼音或英文意思..."
+          placeholder="搜尋文法、中文意思或羅馬拼音..."
           className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-50 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-700"
         />
       </div>
