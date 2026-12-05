@@ -4,12 +4,14 @@ import SpeakButton from "../components/SpeakButton";
 import { recordAction } from "../lib/streak";
 import {
   SPEAKING_CATEGORIES,
-  SPEAKING_SCENARIOS,
   buildChatGptPrompt,
+  scenarioLang,
   type PromptOptions,
   type SpeakingCategory,
   type SpeakingScenario,
 } from "../data/speakingScenarios";
+import { findSpeakingScenario, getSpeakingScenarios } from "../data/speakingIndex";
+import { useLanguage, type Lang } from "../lib/language";
 import {
   loadSpeakingOpts,
   loadSpeakingProgress,
@@ -54,8 +56,9 @@ async function copyText(text: string): Promise<boolean> {
 
 // ── List view ────────────────────────────────────────────────────────────────
 
-function ScenarioList({ progress }: { progress: Record<string, SpeakingRecord> }) {
+function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRecord>; lang: Lang }) {
   const navigate = useNavigate();
+  const SPEAKING_SCENARIOS = getSpeakingScenarios(lang);
   const [cat, setCat] = useState<SpeakingCategory | "all">("all");
   const [showHow, setShowHow] = useState(false);
 
@@ -75,7 +78,7 @@ function ScenarioList({ progress }: { progress: Record<string, SpeakingRecord> }
 
       <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-50">AI 口說陪練</h2>
       <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-        選一個情境 → 複製指令 → 到 ChatGPT 用語音模式角色扮演
+        {lang === "de" ? "🇩🇪 德文 A1～B1 情境" : "🇯🇵 日文 N4 情境"}：選一個情境 → 複製指令 → 到 ChatGPT 用語音模式角色扮演
       </p>
 
       {/* Progress + random */}
@@ -151,6 +154,9 @@ function ScenarioList({ progress }: { progress: Record<string, SpeakingRecord> }
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-gray-900 dark:text-gray-50">{s.title}</span>
                   <Stars n={s.stars} />
+                  {s.level && (
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300">{s.level}</span>
+                  )}
                 </div>
                 <div className="text-sm text-gray-500 dark:text-gray-400 truncate">{s.titleJa}</div>
               </div>
@@ -189,6 +195,8 @@ function ScenarioDetail({
   const [copied, setCopied] = useState<string | null>(null);
   const [justDone, setJustDone] = useState(false);
 
+  const lang = scenarioLang(s);
+  const SPEAKING_SCENARIOS = getSpeakingScenarios(lang);
   const prompt = buildChatGptPrompt(s, opts);
   const rec = progress[s.id];
   const idx = SPEAKING_SCENARIOS.findIndex((x) => x.id === s.id);
@@ -276,23 +284,23 @@ function ScenarioDetail({
         {s.phrases.map((p, i) => (
           <div key={i} className="flex items-center gap-2 px-4 py-3">
             <div className="flex-1 min-w-0">
-              <p className="text-base font-medium text-gray-900 dark:text-gray-50 leading-relaxed">{p.ja}</p>
+              <p className="text-base font-medium text-gray-900 dark:text-gray-50 leading-relaxed">{p.text}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400">{p.zh}</p>
             </div>
-            <SpeakButton text={p.ja} />
+            <SpeakButton text={p.text} lang={lang} />
           </div>
         ))}
       </div>
 
       <button
-        onClick={() => navigate(`/drill/session?lang=ja&level=N4&topic=sp-${s.id}&mode=speak`)}
+        onClick={() => navigate(`/drill/session?lang=${lang}&level=${s.level ?? "N4"}&topic=sp-${s.id}&mode=speak`)}
         className="mt-3 w-full py-3 rounded-xl font-bold bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-300 border border-orange-200 dark:border-orange-800 tap-active"
       >
         🗣️ 先用短句特訓把這幾句練熟
       </button>
 
       {/* Grammar */}
-      <h3 className="mt-6 mb-2 text-sm font-semibold text-gray-500 dark:text-gray-400">📐 這個情境會用到的 N4 文法</h3>
+      <h3 className="mt-6 mb-2 text-sm font-semibold text-gray-500 dark:text-gray-400">📐 這個情境會用到的{lang === "de" ? ` ${s.level} ` : " N4 "}文法</h3>
       <div className="flex flex-wrap gap-2">
         {s.grammar.map((g) => (
           <span key={g} className="px-3 py-1.5 rounded-full text-sm bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
@@ -416,14 +424,15 @@ function ScenarioDetail({
 export default function SpeakingPracticePage() {
   const { scenarioId } = useParams<{ scenarioId?: string }>();
   const [progress, setProgress] = useState(() => loadSpeakingProgress());
+  const lang = useLanguage();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [scenarioId]);
 
-  const scenario = scenarioId ? SPEAKING_SCENARIOS.find((s) => s.id === scenarioId) : undefined;
+  const scenario = scenarioId ? findSpeakingScenario(scenarioId) : undefined;
 
-  if (!scenario) return <ScenarioList progress={progress} />;
+  if (!scenario) return <ScenarioList progress={progress} lang={lang} />;
 
   return (
     <ScenarioDetail

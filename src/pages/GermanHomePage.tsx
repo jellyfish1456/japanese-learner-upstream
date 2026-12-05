@@ -45,13 +45,13 @@ function SectionBlock({ s }: { s: GermanSection }) {
 
   return (
     <button
-      onClick={() => navigate(`/de/${s.id}`)}
+      onClick={() => navigate(s.route ?? `/de/${s.id}`)}
       className={`w-full bg-gradient-to-r ${s.gradient} text-white rounded-2xl p-5 flex items-center gap-4 transition-opacity hover:opacity-95 tap-active shadow-sm`}
     >
       <div className="text-4xl">{s.emoji}</div>
       <div className="text-left min-w-0">
         <div className="text-lg font-bold">
-          {s.title} <SoonBadge />
+          {s.title} {!s.route && <SoonBadge />}
         </div>
         <div className="text-xs opacity-80 mt-0.5">{s.desc}</div>
       </div>

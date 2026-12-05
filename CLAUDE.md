@@ -25,7 +25,7 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-3`
+- **Current version**: `CH20261205-4`
 - Do this automatically — user will never need to ask.
 
 ---
@@ -79,7 +79,7 @@ See `src/hooks/useDialogues.ts` and `src/hooks/useGrammarQuiz.ts` for reference.
 | **克漏字測驗** | `/grammar/:level` | `data/grammar-quiz/grammar-quiz-n{5,4,3}.json` |
 | 速測五題 | `/quick-quiz` | random vocab+grammar, history in localStorage |
 | **短句特訓 (both langs, top of home)** | `/drill`, `/drill/session?lang&level&topic&mode` | ja: dialogues (≤30 chars) + speaking phrases; de: `data/german/sentences/{a1,a2,b1}.json` |
-| AI 口說陪練 | `/speaking`, `/speaking/:scenarioId` | `src/data/speakingScenarios.ts` (24 scenarios + ChatGPT prompt builder) |
+| AI 口說陪練 (ja+de) | `/speaking`, `/speaking/:scenarioId` | ja: `src/data/speakingScenarios.ts` (24, N4); de: `speakingScenariosDe.ts` (16, A1–B1, ids prefixed `de-`); list follows `useLanguage()` |
 | JLPT 模擬練習 | `/jlpt`, `/jlpt/:level`, `/jlpt/:level/:section` | `data/jlpt-questions/{n5,n4,n3}/*.json` (Open-JLPT) |
 | Settings | `/settings` | — |
 

@@ -1,5 +1,6 @@
 import type { Lang } from "../lib/language";
 import { SPEAKING_SCENARIOS } from "./speakingScenarios";
+import { SPEAKING_SCENARIOS_DE } from "./speakingScenariosDe";
 
 export interface DrillSentence {
   id: string;
@@ -58,7 +59,7 @@ function buildJapanese(): DrillLevel[] {
           id: `sp-${s.id}`,
           emoji: s.emoji,
           title: `口說：${s.title}`,
-          sentences: s.phrases.map((p, i) => ({ id: `sp-${s.id}-${i}`, text: p.ja, zh: p.zh })),
+          sentences: s.phrases.map((p, i) => ({ id: `sp-${s.id}-${i}`, text: p.text, zh: p.zh })),
         })),
       );
     }
@@ -69,7 +70,18 @@ function buildJapanese(): DrillLevel[] {
 
 function buildGerman(): DrillLevel[] {
   return Object.values(deModules)
-    .map((f) => ({ level: f.level, topics: f.topics }))
+    .map((f) => ({
+      level: f.level,
+      topics: [
+        ...SPEAKING_SCENARIOS_DE.filter((s) => s.level === f.level).map((s) => ({
+          id: `sp-${s.id}`,
+          emoji: s.emoji,
+          title: `口說：${s.title}`,
+          sentences: s.phrases.map((p, i) => ({ id: `sp-${s.id}-${i}`, text: p.text, zh: p.zh })),
+        })),
+        ...f.topics,
+      ],
+    }))
     .sort((a, b) => DE_ORDER.indexOf(a.level) - DE_ORDER.indexOf(b.level));
 }
 

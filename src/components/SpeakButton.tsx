@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { getBestJapaneseVoice } from "../lib/tts";
+import { LOCALE, pickVoice, type SpeechLang } from "../lib/speech";
 import { loadSettings } from "../lib/storage";
 
 interface SpeakButtonProps {
   text: string;
   className?: string;
   rateOverride?: number;
+  lang?: SpeechLang;
 }
 
-export default function SpeakButton({ text, className, rateOverride }: SpeakButtonProps) {
+export default function SpeakButton({ text, className, rateOverride, lang = "ja" }: SpeakButtonProps) {
   const [speaking, setSpeaking] = useState(false);
 
   const handleSpeak = (e: React.MouseEvent) => {
@@ -16,8 +18,8 @@ export default function SpeakButton({ text, className, rateOverride }: SpeakButt
     if (!window.speechSynthesis) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "ja-JP";
-    const v = getBestJapaneseVoice();
+    utterance.lang = LOCALE[lang];
+    const v = lang === "ja" ? getBestJapaneseVoice() : pickVoice(lang);
     if (v) utterance.voice = v;
     const settings = loadSettings();
     utterance.rate = rateOverride ?? settings.speechRate ?? 0.9;
