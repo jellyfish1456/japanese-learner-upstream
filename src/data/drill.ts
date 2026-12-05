@@ -3,6 +3,8 @@ import { SPEAKING_SCENARIOS } from "./speakingScenarios";
 import { SPEAKING_SCENARIOS_DE } from "./speakingScenariosDe";
 import { getGermanDialogues } from "./germanDialogues";
 import { getGermanLessons } from "./germanGrammar";
+import { GOETHE } from "./germanGoethe";
+import { TRAVEL } from "./germanTravel";
 import { getGermanVocab, KIND_LABEL, type GermanWord } from "./germanVocab";
 
 export interface DrillSentence {
@@ -158,6 +160,15 @@ function buildGerman(): DrillLevel[] {
           title: `口說：${s.title}`,
           sentences: s.phrases.map((p, i) => ({ id: `sp-${s.id}-${i}`, text: p.text, zh: p.zh })),
         })),
+        ...GOETHE.filter((g) => g.level === f.level).map((g) => ({
+          id: `gt-${g.level.toLowerCase()}`,
+          emoji: "📝",
+          title: `歌德口說：${g.level} 必備句`,
+          sentences: g.speaking.map((p, i) => ({ id: `gt-${g.level.toLowerCase()}-${i}`, text: p.de, zh: p.zh })),
+        })),
+        ...(f.level === "A2"
+          ? [{ id: "trv-de", emoji: "🗺️", title: "旅遊實用句", sentences: TRAVEL.map((r) => ({ id: `trv-${r.id}`, text: r.phrase.de, zh: r.phrase.zh })) }]
+          : []),
         ...getGermanLessons(f.level).map((l) => ({
           id: `dgx-${l.id}`,
           emoji: "📐",
@@ -188,10 +199,10 @@ export const TOPIC_GROUPS: { id: TopicGroup; label: string }[] = [
 ];
 
 export function topicGroup(topicId: string): TopicGroup {
-  if (topicId.startsWith("sp-")) return "speak";
+  if (topicId.startsWith("sp-") || topicId.startsWith("gt-")) return "speak";
   if (topicId.startsWith("gx-") || topicId.startsWith("dgx-")) return "grammar";
   if (topicId.startsWith("vx-") || topicId.startsWith("dvx-")) return "vocab";
-  if (topicId.startsWith("de-")) return "life";
+  if (topicId.startsWith("de-") || topicId.startsWith("trv-")) return "life";
   return "dialogue";
 }
 

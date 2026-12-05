@@ -67,11 +67,11 @@ export default function GermanHomePage() {
 
       <div className="bg-gradient-to-r from-amber-50 to-red-50 dark:from-amber-900/20 dark:to-red-900/20 rounded-2xl border border-amber-200 dark:border-amber-800 p-4 mb-2">
         <div className="flex items-center gap-2">
-          <span className="text-xl">🚧</span>
-          <span className="text-sm font-bold text-amber-700 dark:text-amber-300">德文學習建置中</span>
+          <span className="text-xl">💡</span>
+          <span className="text-sm font-bold text-amber-700 dark:text-amber-300">建議學習順序</span>
         </div>
         <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
-          下面是德文區的完整架構，每個區塊都可以點進去看預計會有的內容。
+          每天先做上面的「短句特訓」10 句，再背單字、看一課文法。所有例句、對話和口說句都會自動進入短句特訓。
         </p>
       </div>
 
