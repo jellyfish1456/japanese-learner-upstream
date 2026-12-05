@@ -5,6 +5,32 @@ import Furigana from "../components/Furigana";
 import SpeakButton from "../components/SpeakButton";
 import { notesFor, type NoteItem, type NoteLang } from "../data/notes";
 
+const PER_PAGE = 20;
+
+function Pager({ page, pages, go }: { page: number; pages: number; go: (p: number) => void }) {
+  if (pages <= 1) return null;
+  const btn = "min-w-[30px] h-9 px-1 rounded-lg text-sm font-bold tap-active";
+  return (
+    <div className="mt-4 flex items-center justify-center gap-1 flex-wrap">
+      <button disabled={page === 0} onClick={() => go(page - 1)} className={`${btn} bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 disabled:opacity-30`}>
+        ‹
+      </button>
+      {Array.from({ length: pages }, (_, i) => (
+        <button
+          key={i}
+          onClick={() => go(i)}
+          className={`${btn} ${i === page ? "bg-blue-500 text-white" : "bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200"}`}
+        >
+          {i + 1}
+        </button>
+      ))}
+      <button disabled={page === pages - 1} onClick={() => go(page + 1)} className={`${btn} bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 disabled:opacity-30`}>
+        ›
+      </button>
+    </div>
+  );
+}
+
 function ItemRow({ it, lang }: { it: NoteItem; lang: NoteLang }) {
   return (
     <div className="px-4 py-3">
@@ -43,9 +69,11 @@ export default function NotesPage() {
   const batches = notesFor(lang);
   const total = batches.reduce((n, b) => n + b.items.length, 0);
 
+  const [page, setPage] = useState(0);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [lang]);
+  }, [lang, page]);
 
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -54,6 +82,20 @@ export default function NotesPage() {
       .map((b) => ({ ...b, items: b.items.filter((it) => [it.text, it.reading, it.zh, it.note, it.ex, it.exZh, it.tag].some((x) => x?.toLowerCase().includes(s))) }))
       .filter((b) => b.items.length > 0);
   }, [batches, q]);
+
+  // Flatten to (batch, item) so pages hold exactly PER_PAGE items, then regroup by batch for display.
+  const flat = useMemo(() => shown.flatMap((b) => b.items.map((it, i) => ({ b, it, n: i + 1 }))), [shown]);
+  const pages = Math.max(1, Math.ceil(flat.length / PER_PAGE));
+  const cur = Math.min(page, pages - 1);
+  const groups = useMemo(() => {
+    const out: { b: (typeof shown)[number]; rows: { it: NoteItem; n: number }[] }[] = [];
+    for (const r of flat.slice(cur * PER_PAGE, (cur + 1) * PER_PAGE)) {
+      const last = out[out.length - 1];
+      if (last && last.b.id === r.b.id) last.rows.push(r);
+      else out.push({ b: r.b, rows: [r] });
+    }
+    return out;
+  }, [flat, cur]);
 
   return (
     <div className="pb-12">
@@ -64,7 +106,10 @@ export default function NotesPage() {
         {(["ja", "de"] as NoteLang[]).map((l) => (
           <button
             key={l}
-            onClick={() => setParams({ lang: l }, { replace: true })}
+            onClick={() => {
+              setParams({ lang: l }, { replace: true });
+              setPage(0);
+            }}
             className={`py-2 rounded-xl text-base font-bold tap-active ${l === lang ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm" : "text-gray-500 dark:text-gray-400"}`}
           >
             {l === "ja" ? "🇯🇵 日文" : "🇩🇪 德文"}
@@ -83,7 +128,10 @@ export default function NotesPage() {
           <div className="mt-4 flex items-center gap-2">
             <input
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setPage(0);
+              }}
               placeholder={`搜尋 ${total} 條筆記⋯`}
               className="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-50"
             />
@@ -94,21 +142,28 @@ export default function NotesPage() {
               🗣️ 特訓
             </button>
           </div>
-          {shown.map((b) => (
-            <div key={b.id} className="mt-5">
+          {flat.length === 0 && <p className="mt-8 text-center text-gray-400">找不到符合的筆記</p>}
+          {pages > 1 && (
+            <p className="mt-3 text-xs text-center text-gray-400 tabular-nums">
+              第 {cur + 1} / {pages} 頁・第 {cur * PER_PAGE + 1}–{Math.min((cur + 1) * PER_PAGE, flat.length)} 條（共 {flat.length} 條）
+            </p>
+          )}
+          {groups.map(({ b, rows }) => (
+            <div key={b.id} className="mt-4">
               <div className="flex items-baseline gap-2 mb-2">
                 <span className="font-bold text-gray-900 dark:text-gray-50">{b.title}</span>
-                <span className="text-xs text-gray-400">
-                  {b.date}・{b.items.length} 條
+                <span className="text-xs text-gray-400 tabular-nums">
+                  {b.date}・第 {rows[0].n}–{rows[rows.length - 1].n} 條 / {b.items.length}
                 </span>
               </div>
               <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 divide-y divide-gray-100 dark:divide-gray-700">
-                {b.items.map((it) => (
+                {rows.map(({ it }) => (
                   <ItemRow key={it.id} it={it} lang={lang} />
                 ))}
               </div>
             </div>
           ))}
+          <Pager page={cur} pages={pages} go={setPage} />
         </>
       )}
     </div>
