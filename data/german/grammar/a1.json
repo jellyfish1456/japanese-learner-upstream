@@ -1,0 +1,330 @@
+{
+ "level": "A1",
+ "lessons": [
+  {
+   "id": "a1-sein-haben",
+   "title": "sein 與 haben",
+   "point": "ich bin / ich habe",
+   "explanation": "最重要的兩個不規則動詞。sein（是、在）：ich bin, du bist, er ist, wir sind, ihr seid, sie sind。haben（有）：ich habe, du hast, er hat, wir haben, ihr habt, sie haben。",
+   "examples": [
+    {
+     "de": "Ich bin Student.",
+     "zh": "我是學生。"
+    },
+    {
+     "de": "Bist du müde?",
+     "zh": "你累了嗎？"
+    },
+    {
+     "de": "Wir haben einen Hund.",
+     "zh": "我們有一隻狗。"
+    },
+    {
+     "de": "Hast du Zeit?",
+     "zh": "你有空嗎？"
+    }
+   ],
+   "tip": "說年齡用 sein：Ich bin 30 Jahre alt.（不是 habe）"
+  },
+  {
+   "id": "a1-present",
+   "title": "規則動詞現在式",
+   "point": "ich mache, du machst, er macht",
+   "explanation": "去掉 -en 加詞尾：-e, -st, -t, -en, -t, -en。詞幹以 -t/-d 結尾要加 e：du arbeitest, er arbeitet。",
+   "examples": [
+    {
+     "de": "Ich wohne in Berlin.",
+     "zh": "我住在柏林。"
+    },
+    {
+     "de": "Wo arbeitest du?",
+     "zh": "你在哪裡工作？"
+    },
+    {
+     "de": "Er lernt Deutsch.",
+     "zh": "他在學德文。"
+    },
+    {
+     "de": "Wir spielen Fußball.",
+     "zh": "我們踢足球。"
+    }
+   ],
+   "tip": "Sie（您）和 sie（他們）動詞變化一樣。"
+  },
+  {
+   "id": "a1-strong",
+   "title": "母音變化動詞",
+   "point": "du fährst, er liest",
+   "explanation": "部分強變化動詞在 du / er 時母音改變：a→ä（fahren, schlafen）、e→i（sprechen, essen, geben, helfen）、e→ie（lesen, sehen）。",
+   "examples": [
+    {
+     "de": "Fährst du mit dem Bus?",
+     "zh": "你搭公車嗎？"
+    },
+    {
+     "de": "Er spricht gut Englisch.",
+     "zh": "他英文說得很好。"
+    },
+    {
+     "de": "Sie liest ein Buch.",
+     "zh": "她在看書。"
+    },
+    {
+     "de": "Was isst du gern?",
+     "zh": "你喜歡吃什麼？"
+    }
+   ],
+   "tip": "只有 du 和 er/sie/es 會變，ich 和複數不變。"
+  },
+  {
+   "id": "a1-wordorder",
+   "title": "動詞第二位",
+   "point": "Heute gehe ich ins Kino.",
+   "explanation": "德文直述句動詞一定在第二個位置。把時間或地點放句首時，主詞要放到動詞後面。",
+   "examples": [
+    {
+     "de": "Heute gehe ich ins Kino.",
+     "zh": "今天我去看電影。"
+    },
+    {
+     "de": "Am Montag habe ich frei.",
+     "zh": "星期一我休假。"
+    },
+    {
+     "de": "In Taiwan ist es heiß.",
+     "zh": "台灣很熱。"
+    },
+    {
+     "de": "Morgen kommt mein Bruder.",
+     "zh": "明天我哥哥來。"
+    }
+   ],
+   "tip": "常見錯誤：Heute ich gehe ✗ → Heute gehe ich ✓"
+  },
+  {
+   "id": "a1-questions",
+   "title": "疑問句",
+   "point": "Wo wohnst du? / Kommst du?",
+   "explanation": "W 疑問詞（wer, was, wo, woher, wohin, wann, wie, warum）放句首，動詞第二位。是非問句動詞放最前面。",
+   "examples": [
+    {
+     "de": "Woher kommst du?",
+     "zh": "你從哪裡來？"
+    },
+    {
+     "de": "Wie heißen Sie?",
+     "zh": "您叫什麼名字？"
+    },
+    {
+     "de": "Sprichst du Deutsch?",
+     "zh": "你會說德文嗎？"
+    },
+    {
+     "de": "Wann beginnt der Kurs?",
+     "zh": "課程什麼時候開始？"
+    }
+   ],
+   "tip": "wo（在哪）、woher（從哪）、wohin（去哪）要分清楚。"
+  },
+  {
+   "id": "a1-articles",
+   "title": "定冠詞與不定冠詞",
+   "point": "der / ein, die / eine, das / ein",
+   "explanation": "陽性 der → ein、陰性 die → eine、中性 das → ein、複數 die → （無）。第一次提到用不定冠詞，之後用定冠詞。",
+   "examples": [
+    {
+     "de": "Das ist ein Tisch. Der Tisch ist neu.",
+     "zh": "這是一張桌子。這桌子是新的。"
+    },
+    {
+     "de": "Ich habe eine Schwester.",
+     "zh": "我有一個姊姊。"
+    },
+    {
+     "de": "Das Kind spielt.",
+     "zh": "那個小孩在玩。"
+    },
+    {
+     "de": "Die Kinder sind laut.",
+     "zh": "孩子們很吵。"
+    }
+   ],
+   "tip": "名詞一定要連冠詞一起背！"
+  },
+  {
+   "id": "a1-negation",
+   "title": "否定：nicht 與 kein",
+   "point": "Ich habe kein Auto. / Ich komme nicht.",
+   "explanation": "否定名詞（有 ein 或無冠詞）用 kein（變化同 ein）；其他情況用 nicht。",
+   "examples": [
+    {
+     "de": "Ich habe keine Zeit.",
+     "zh": "我沒有時間。"
+    },
+    {
+     "de": "Das ist kein Problem.",
+     "zh": "這不是問題。"
+    },
+    {
+     "de": "Ich komme heute nicht.",
+     "zh": "我今天不來。"
+    },
+    {
+     "de": "Das ist nicht mein Handy.",
+     "zh": "這不是我的手機。"
+    }
+   ],
+   "tip": "Ich habe nicht Zeit ✗ → Ich habe keine Zeit ✓"
+  },
+  {
+   "id": "a1-akkusativ",
+   "title": "受格 Akkusativ",
+   "point": "Ich kaufe einen Apfel.",
+   "explanation": "動作的對象用受格。只有陽性會變：der → den、ein → einen。陰性、中性、複數不變。",
+   "examples": [
+    {
+     "de": "Ich kaufe einen Apfel.",
+     "zh": "我買一顆蘋果。"
+    },
+    {
+     "de": "Siehst du den Mann?",
+     "zh": "你看到那個男人嗎？"
+    },
+    {
+     "de": "Ich brauche eine Tasche.",
+     "zh": "我需要一個包包。"
+    },
+    {
+     "de": "Wir haben keinen Hunger.",
+     "zh": "我們不餓。"
+    }
+   ],
+   "tip": "haben、brauchen、kaufen、möchten、sehen 後面都接受格。"
+  },
+  {
+   "id": "a1-modal",
+   "title": "情態動詞",
+   "point": "Ich kann schwimmen.",
+   "explanation": "können, müssen, wollen, dürfen, sollen, möchten。情態動詞在第二位，原形動詞放句尾。ich 和 er 形式相同（ich kann, er kann）。",
+   "examples": [
+    {
+     "de": "Ich kann gut kochen.",
+     "zh": "我很會做菜。"
+    },
+    {
+     "de": "Du musst mehr schlafen.",
+     "zh": "你要多睡一點。"
+    },
+    {
+     "de": "Darf ich hier parken?",
+     "zh": "我可以停在這裡嗎？"
+    },
+    {
+     "de": "Ich möchte einen Tee trinken.",
+     "zh": "我想喝茶。"
+    }
+   ],
+   "tip": "句子像一個框：Ich [kann] heute nicht [kommen]."
+  },
+  {
+   "id": "a1-separable",
+   "title": "可分離動詞",
+   "point": "Ich stehe um 7 Uhr auf.",
+   "explanation": "anrufen, aufstehen, einkaufen, mitkommen⋯⋯ 現在式時前綴跑到句尾。",
+   "examples": [
+    {
+     "de": "Ich rufe dich später an.",
+     "zh": "我晚點打給你。"
+    },
+    {
+     "de": "Wann stehst du auf?",
+     "zh": "你幾點起床？"
+    },
+    {
+     "de": "Wir kaufen am Samstag ein.",
+     "zh": "我們星期六去買東西。"
+    },
+    {
+     "de": "Kommst du mit?",
+     "zh": "你要一起來嗎？"
+    }
+   ],
+   "tip": "和情態動詞一起時不分開：Ich muss früh aufstehen."
+  },
+  {
+   "id": "a1-possessive",
+   "title": "所有格冠詞",
+   "point": "mein, dein, sein, ihr, unser",
+   "explanation": "mein（我的）、dein（你的）、sein（他的）、ihr（她的／他們的）、unser、euer、Ihr（您的）。詞尾變化同 ein。",
+   "examples": [
+    {
+     "de": "Das ist meine Mutter.",
+     "zh": "這是我媽媽。"
+    },
+    {
+     "de": "Wie ist deine Telefonnummer?",
+     "zh": "你的電話號碼是多少？"
+    },
+    {
+     "de": "Sein Auto ist neu.",
+     "zh": "他的車是新的。"
+    },
+    {
+     "de": "Ich suche meinen Schlüssel.",
+     "zh": "我在找我的鑰匙。"
+    }
+   ],
+   "tip": "ihr 有兩個意思：她的、他們的；大寫 Ihr 是「您的」。"
+  },
+  {
+   "id": "a1-imperative",
+   "title": "命令句",
+   "point": "Komm! / Kommen Sie bitte!",
+   "explanation": "du：去掉 -st（Komm! Nimm!）；ihr：同現在式（Kommt!）；Sie：動詞＋Sie（Kommen Sie!）。加 bitte 比較客氣。",
+   "examples": [
+    {
+     "de": "Komm bitte her!",
+     "zh": "請過來！"
+    },
+    {
+     "de": "Sprechen Sie bitte langsamer!",
+     "zh": "請說慢一點！"
+    },
+    {
+     "de": "Nimm doch den Bus!",
+     "zh": "你就搭公車吧！"
+    },
+    {
+     "de": "Wartet hier!",
+     "zh": "你們在這裡等！"
+    }
+   ],
+   "tip": "sein 的命令式：Sei ruhig! / Seien Sie pünktlich!"
+  },
+  {
+   "id": "a1-time",
+   "title": "時間與日期",
+   "point": "um 8 Uhr, am Montag, im Mai",
+   "explanation": "時刻用 um、星期和日期用 am、月份季節用 im。",
+   "examples": [
+    {
+     "de": "Der Kurs beginnt um neun Uhr.",
+     "zh": "課程九點開始。"
+    },
+    {
+     "de": "Am Freitag gehe ich ins Kino.",
+     "zh": "星期五我去看電影。"
+    },
+    {
+     "de": "Im Sommer fahren wir ans Meer.",
+     "zh": "夏天我們去海邊。"
+    },
+    {
+     "de": "Es ist halb acht.",
+     "zh": "現在七點半。"
+    }
+   ],
+   "tip": "halb acht = 7:30（是「八點的一半」，不是 8:30！）"
+  }
+ ]
+}

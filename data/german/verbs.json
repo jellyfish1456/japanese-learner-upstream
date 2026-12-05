@@ -1,0 +1,1194 @@
+{
+ "verbs": [
+  {
+   "id": "verb-sein",
+   "level": "A1",
+   "inf": "sein",
+   "zh": "是；在",
+   "present": [
+    "bin",
+    "bist",
+    "ist",
+    "sind",
+    "seid",
+    "sind"
+   ],
+   "prateritum": "war",
+   "aux": "sein",
+   "partizip": "gewesen"
+  },
+  {
+   "id": "verb-haben",
+   "level": "A1",
+   "inf": "haben",
+   "zh": "有",
+   "present": [
+    "habe",
+    "hast",
+    "hat",
+    "haben",
+    "habt",
+    "haben"
+   ],
+   "prateritum": "hatte",
+   "aux": "haben",
+   "partizip": "gehabt"
+  },
+  {
+   "id": "verb-werden",
+   "level": "A1",
+   "inf": "werden",
+   "zh": "變成；將",
+   "present": [
+    "werde",
+    "wirst",
+    "wird",
+    "werden",
+    "werdet",
+    "werden"
+   ],
+   "prateritum": "wurde",
+   "aux": "sein",
+   "partizip": "geworden"
+  },
+  {
+   "id": "verb-machen",
+   "level": "A1",
+   "inf": "machen",
+   "zh": "做",
+   "present": [
+    "mache",
+    "machst",
+    "macht",
+    "machen",
+    "macht",
+    "machen"
+   ],
+   "prateritum": "machte",
+   "aux": "haben",
+   "partizip": "gemacht"
+  },
+  {
+   "id": "verb-wohnen",
+   "level": "A1",
+   "inf": "wohnen",
+   "zh": "住",
+   "present": [
+    "wohne",
+    "wohnst",
+    "wohnt",
+    "wohnen",
+    "wohnt",
+    "wohnen"
+   ],
+   "prateritum": "wohnte",
+   "aux": "haben",
+   "partizip": "gewohnt"
+  },
+  {
+   "id": "verb-lernen",
+   "level": "A1",
+   "inf": "lernen",
+   "zh": "學習",
+   "present": [
+    "lerne",
+    "lernst",
+    "lernt",
+    "lernen",
+    "lernt",
+    "lernen"
+   ],
+   "prateritum": "lernte",
+   "aux": "haben",
+   "partizip": "gelernt"
+  },
+  {
+   "id": "verb-arbeiten",
+   "level": "A1",
+   "inf": "arbeiten",
+   "zh": "工作",
+   "present": [
+    "arbeite",
+    "arbeitest",
+    "arbeitet",
+    "arbeiten",
+    "arbeitet",
+    "arbeiten"
+   ],
+   "prateritum": "arbeitete",
+   "aux": "haben",
+   "partizip": "gearbeitet"
+  },
+  {
+   "id": "verb-heißen",
+   "level": "A1",
+   "inf": "heißen",
+   "zh": "叫做",
+   "present": [
+    "heiße",
+    "heißt",
+    "heißt",
+    "heißen",
+    "heißt",
+    "heißen"
+   ],
+   "prateritum": "hieß",
+   "aux": "haben",
+   "partizip": "geheißen"
+  },
+  {
+   "id": "verb-kommen",
+   "level": "A1",
+   "inf": "kommen",
+   "zh": "來",
+   "present": [
+    "komme",
+    "kommst",
+    "kommt",
+    "kommen",
+    "kommt",
+    "kommen"
+   ],
+   "prateritum": "kam",
+   "aux": "sein",
+   "partizip": "gekommen"
+  },
+  {
+   "id": "verb-gehen",
+   "level": "A1",
+   "inf": "gehen",
+   "zh": "去；走",
+   "present": [
+    "gehe",
+    "gehst",
+    "geht",
+    "gehen",
+    "geht",
+    "gehen"
+   ],
+   "prateritum": "ging",
+   "aux": "sein",
+   "partizip": "gegangen"
+  },
+  {
+   "id": "verb-fahren",
+   "level": "A1",
+   "inf": "fahren",
+   "zh": "搭乘；開車",
+   "present": [
+    "fahre",
+    "fährst",
+    "fährt",
+    "fahren",
+    "fahrt",
+    "fahren"
+   ],
+   "prateritum": "fuhr",
+   "aux": "sein",
+   "partizip": "gefahren"
+  },
+  {
+   "id": "verb-schlafen",
+   "level": "A1",
+   "inf": "schlafen",
+   "zh": "睡覺",
+   "present": [
+    "schlafe",
+    "schläfst",
+    "schläft",
+    "schlafen",
+    "schlaft",
+    "schlafen"
+   ],
+   "prateritum": "schlief",
+   "aux": "haben",
+   "partizip": "geschlafen"
+  },
+  {
+   "id": "verb-essen",
+   "level": "A1",
+   "inf": "essen",
+   "zh": "吃",
+   "present": [
+    "esse",
+    "isst",
+    "isst",
+    "essen",
+    "esst",
+    "essen"
+   ],
+   "prateritum": "aß",
+   "aux": "haben",
+   "partizip": "gegessen"
+  },
+  {
+   "id": "verb-trinken",
+   "level": "A1",
+   "inf": "trinken",
+   "zh": "喝",
+   "present": [
+    "trinke",
+    "trinkst",
+    "trinkt",
+    "trinken",
+    "trinkt",
+    "trinken"
+   ],
+   "prateritum": "trank",
+   "aux": "haben",
+   "partizip": "getrunken"
+  },
+  {
+   "id": "verb-sprechen",
+   "level": "A1",
+   "inf": "sprechen",
+   "zh": "說",
+   "present": [
+    "spreche",
+    "sprichst",
+    "spricht",
+    "sprechen",
+    "sprecht",
+    "sprechen"
+   ],
+   "prateritum": "sprach",
+   "aux": "haben",
+   "partizip": "gesprochen"
+  },
+  {
+   "id": "verb-sehen",
+   "level": "A1",
+   "inf": "sehen",
+   "zh": "看",
+   "present": [
+    "sehe",
+    "siehst",
+    "sieht",
+    "sehen",
+    "seht",
+    "sehen"
+   ],
+   "prateritum": "sah",
+   "aux": "haben",
+   "partizip": "gesehen"
+  },
+  {
+   "id": "verb-lesen",
+   "level": "A1",
+   "inf": "lesen",
+   "zh": "讀",
+   "present": [
+    "lese",
+    "liest",
+    "liest",
+    "lesen",
+    "lest",
+    "lesen"
+   ],
+   "prateritum": "las",
+   "aux": "haben",
+   "partizip": "gelesen"
+  },
+  {
+   "id": "verb-nehmen",
+   "level": "A1",
+   "inf": "nehmen",
+   "zh": "拿；選",
+   "present": [
+    "nehme",
+    "nimmst",
+    "nimmt",
+    "nehmen",
+    "nehmt",
+    "nehmen"
+   ],
+   "prateritum": "nahm",
+   "aux": "haben",
+   "partizip": "genommen"
+  },
+  {
+   "id": "verb-geben",
+   "level": "A1",
+   "inf": "geben",
+   "zh": "給",
+   "present": [
+    "gebe",
+    "gibst",
+    "gibt",
+    "geben",
+    "gebt",
+    "geben"
+   ],
+   "prateritum": "gab",
+   "aux": "haben",
+   "partizip": "gegeben"
+  },
+  {
+   "id": "verb-helfen",
+   "level": "A1",
+   "inf": "helfen",
+   "zh": "幫忙",
+   "present": [
+    "helfe",
+    "hilfst",
+    "hilft",
+    "helfen",
+    "helft",
+    "helfen"
+   ],
+   "prateritum": "half",
+   "aux": "haben",
+   "partizip": "geholfen"
+  },
+  {
+   "id": "verb-wissen",
+   "level": "A1",
+   "inf": "wissen",
+   "zh": "知道",
+   "present": [
+    "weiß",
+    "weißt",
+    "weiß",
+    "wissen",
+    "wisst",
+    "wissen"
+   ],
+   "prateritum": "wusste",
+   "aux": "haben",
+   "partizip": "gewusst"
+  },
+  {
+   "id": "verb-finden",
+   "level": "A1",
+   "inf": "finden",
+   "zh": "找到；覺得",
+   "present": [
+    "finde",
+    "findest",
+    "findet",
+    "finden",
+    "findet",
+    "finden"
+   ],
+   "prateritum": "fand",
+   "aux": "haben",
+   "partizip": "gefunden"
+  },
+  {
+   "id": "verb-schreiben",
+   "level": "A1",
+   "inf": "schreiben",
+   "zh": "寫",
+   "present": [
+    "schreibe",
+    "schreibst",
+    "schreibt",
+    "schreiben",
+    "schreibt",
+    "schreiben"
+   ],
+   "prateritum": "schrieb",
+   "aux": "haben",
+   "partizip": "geschrieben"
+  },
+  {
+   "id": "verb-kaufen",
+   "level": "A1",
+   "inf": "kaufen",
+   "zh": "買",
+   "present": [
+    "kaufe",
+    "kaufst",
+    "kauft",
+    "kaufen",
+    "kauft",
+    "kaufen"
+   ],
+   "prateritum": "kaufte",
+   "aux": "haben",
+   "partizip": "gekauft"
+  },
+  {
+   "id": "verb-treffen",
+   "level": "A1",
+   "inf": "treffen",
+   "zh": "見面",
+   "present": [
+    "treffe",
+    "triffst",
+    "trifft",
+    "treffen",
+    "trefft",
+    "treffen"
+   ],
+   "prateritum": "traf",
+   "aux": "haben",
+   "partizip": "getroffen"
+  },
+  {
+   "id": "verb-bleiben",
+   "level": "A1",
+   "inf": "bleiben",
+   "zh": "停留",
+   "present": [
+    "bleibe",
+    "bleibst",
+    "bleibt",
+    "bleiben",
+    "bleibt",
+    "bleiben"
+   ],
+   "prateritum": "blieb",
+   "aux": "sein",
+   "partizip": "geblieben"
+  },
+  {
+   "id": "verb-aufstehen",
+   "level": "A1",
+   "inf": "aufstehen",
+   "zh": "起床",
+   "present": [
+    "stehe auf",
+    "stehst auf",
+    "steht auf",
+    "stehen auf",
+    "steht auf",
+    "stehen auf"
+   ],
+   "prateritum": "stand auf",
+   "aux": "sein",
+   "partizip": "aufgestanden"
+  },
+  {
+   "id": "verb-anrufen",
+   "level": "A1",
+   "inf": "anrufen",
+   "zh": "打電話",
+   "present": [
+    "rufe an",
+    "rufst an",
+    "ruft an",
+    "rufen an",
+    "ruft an",
+    "rufen an"
+   ],
+   "prateritum": "rief an",
+   "aux": "haben",
+   "partizip": "angerufen"
+  },
+  {
+   "id": "verb-einkaufen",
+   "level": "A1",
+   "inf": "einkaufen",
+   "zh": "購物",
+   "present": [
+    "kaufe ein",
+    "kaufst ein",
+    "kauft ein",
+    "kaufen ein",
+    "kauft ein",
+    "kaufen ein"
+   ],
+   "prateritum": "kaufte ein",
+   "aux": "haben",
+   "partizip": "eingekauft"
+  },
+  {
+   "id": "verb-können",
+   "level": "A1",
+   "inf": "können",
+   "zh": "能；會",
+   "present": [
+    "kann",
+    "kannst",
+    "kann",
+    "können",
+    "könnt",
+    "können"
+   ],
+   "prateritum": "konnte",
+   "aux": "haben",
+   "partizip": "gekonnt"
+  },
+  {
+   "id": "verb-müssen",
+   "level": "A1",
+   "inf": "müssen",
+   "zh": "必須",
+   "present": [
+    "muss",
+    "musst",
+    "muss",
+    "müssen",
+    "müsst",
+    "müssen"
+   ],
+   "prateritum": "musste",
+   "aux": "haben",
+   "partizip": "gemusst"
+  },
+  {
+   "id": "verb-wollen",
+   "level": "A1",
+   "inf": "wollen",
+   "zh": "想要",
+   "present": [
+    "will",
+    "willst",
+    "will",
+    "wollen",
+    "wollt",
+    "wollen"
+   ],
+   "prateritum": "wollte",
+   "aux": "haben",
+   "partizip": "gewollt"
+  },
+  {
+   "id": "verb-dürfen",
+   "level": "A1",
+   "inf": "dürfen",
+   "zh": "可以",
+   "present": [
+    "darf",
+    "darfst",
+    "darf",
+    "dürfen",
+    "dürft",
+    "dürfen"
+   ],
+   "prateritum": "durfte",
+   "aux": "haben",
+   "partizip": "gedurft"
+  },
+  {
+   "id": "verb-möchten",
+   "level": "A1",
+   "inf": "möchten",
+   "zh": "想要（客氣）",
+   "present": [
+    "möchte",
+    "möchtest",
+    "möchte",
+    "möchten",
+    "möchtet",
+    "möchten"
+   ],
+   "prateritum": "wollte",
+   "aux": "haben",
+   "partizip": "gewollt"
+  },
+  {
+   "id": "verb-sollen",
+   "level": "A2",
+   "inf": "sollen",
+   "zh": "應該",
+   "present": [
+    "soll",
+    "sollst",
+    "soll",
+    "sollen",
+    "sollt",
+    "sollen"
+   ],
+   "prateritum": "sollte",
+   "aux": "haben",
+   "partizip": "gesollt"
+  },
+  {
+   "id": "verb-laufen",
+   "level": "A2",
+   "inf": "laufen",
+   "zh": "跑；走",
+   "present": [
+    "laufe",
+    "läufst",
+    "läuft",
+    "laufen",
+    "lauft",
+    "laufen"
+   ],
+   "prateritum": "lief",
+   "aux": "sein",
+   "partizip": "gelaufen"
+  },
+  {
+   "id": "verb-tragen",
+   "level": "A2",
+   "inf": "tragen",
+   "zh": "穿；提",
+   "present": [
+    "trage",
+    "trägst",
+    "trägt",
+    "tragen",
+    "tragt",
+    "tragen"
+   ],
+   "prateritum": "trug",
+   "aux": "haben",
+   "partizip": "getragen"
+  },
+  {
+   "id": "verb-waschen",
+   "level": "A2",
+   "inf": "waschen",
+   "zh": "洗",
+   "present": [
+    "wasche",
+    "wäschst",
+    "wäscht",
+    "waschen",
+    "wascht",
+    "waschen"
+   ],
+   "prateritum": "wusch",
+   "aux": "haben",
+   "partizip": "gewaschen"
+  },
+  {
+   "id": "verb-vergessen",
+   "level": "A2",
+   "inf": "vergessen",
+   "zh": "忘記",
+   "present": [
+    "vergesse",
+    "vergisst",
+    "vergisst",
+    "vergessen",
+    "vergesst",
+    "vergessen"
+   ],
+   "prateritum": "vergaß",
+   "aux": "haben",
+   "partizip": "vergessen"
+  },
+  {
+   "id": "verb-verlieren",
+   "level": "A2",
+   "inf": "verlieren",
+   "zh": "遺失",
+   "present": [
+    "verliere",
+    "verlierst",
+    "verliert",
+    "verlieren",
+    "verliert",
+    "verlieren"
+   ],
+   "prateritum": "verlor",
+   "aux": "haben",
+   "partizip": "verloren"
+  },
+  {
+   "id": "verb-verstehen",
+   "level": "A2",
+   "inf": "verstehen",
+   "zh": "理解",
+   "present": [
+    "verstehe",
+    "verstehst",
+    "versteht",
+    "verstehen",
+    "versteht",
+    "verstehen"
+   ],
+   "prateritum": "verstand",
+   "aux": "haben",
+   "partizip": "verstanden"
+  },
+  {
+   "id": "verb-bekommen",
+   "level": "A2",
+   "inf": "bekommen",
+   "zh": "得到",
+   "present": [
+    "bekomme",
+    "bekommst",
+    "bekommt",
+    "bekommen",
+    "bekommt",
+    "bekommen"
+   ],
+   "prateritum": "bekam",
+   "aux": "haben",
+   "partizip": "bekommen"
+  },
+  {
+   "id": "verb-beginnen",
+   "level": "A2",
+   "inf": "beginnen",
+   "zh": "開始",
+   "present": [
+    "beginne",
+    "beginnst",
+    "beginnt",
+    "beginnen",
+    "beginnt",
+    "beginnen"
+   ],
+   "prateritum": "begann",
+   "aux": "haben",
+   "partizip": "begonnen"
+  },
+  {
+   "id": "verb-denken",
+   "level": "A2",
+   "inf": "denken",
+   "zh": "想",
+   "present": [
+    "denke",
+    "denkst",
+    "denkt",
+    "denken",
+    "denkt",
+    "denken"
+   ],
+   "prateritum": "dachte",
+   "aux": "haben",
+   "partizip": "gedacht"
+  },
+  {
+   "id": "verb-bringen",
+   "level": "A2",
+   "inf": "bringen",
+   "zh": "帶來",
+   "present": [
+    "bringe",
+    "bringst",
+    "bringt",
+    "bringen",
+    "bringt",
+    "bringen"
+   ],
+   "prateritum": "brachte",
+   "aux": "haben",
+   "partizip": "gebracht"
+  },
+  {
+   "id": "verb-kennen",
+   "level": "A2",
+   "inf": "kennen",
+   "zh": "認識",
+   "present": [
+    "kenne",
+    "kennst",
+    "kennt",
+    "kennen",
+    "kennt",
+    "kennen"
+   ],
+   "prateritum": "kannte",
+   "aux": "haben",
+   "partizip": "gekannt"
+  },
+  {
+   "id": "verb-sitzen",
+   "level": "A2",
+   "inf": "sitzen",
+   "zh": "坐著",
+   "present": [
+    "sitze",
+    "sitzt",
+    "sitzt",
+    "sitzen",
+    "sitzt",
+    "sitzen"
+   ],
+   "prateritum": "saß",
+   "aux": "haben",
+   "partizip": "gesessen"
+  },
+  {
+   "id": "verb-stehen",
+   "level": "A2",
+   "inf": "stehen",
+   "zh": "站著",
+   "present": [
+    "stehe",
+    "stehst",
+    "steht",
+    "stehen",
+    "steht",
+    "stehen"
+   ],
+   "prateritum": "stand",
+   "aux": "haben",
+   "partizip": "gestanden"
+  },
+  {
+   "id": "verb-liegen",
+   "level": "A2",
+   "inf": "liegen",
+   "zh": "躺著；位於",
+   "present": [
+    "liege",
+    "liegst",
+    "liegt",
+    "liegen",
+    "liegt",
+    "liegen"
+   ],
+   "prateritum": "lag",
+   "aux": "haben",
+   "partizip": "gelegen"
+  },
+  {
+   "id": "verb-einladen",
+   "level": "A2",
+   "inf": "einladen",
+   "zh": "邀請",
+   "present": [
+    "lade ein",
+    "lädst ein",
+    "lädt ein",
+    "laden ein",
+    "ladet ein",
+    "laden ein"
+   ],
+   "prateritum": "lud ein",
+   "aux": "haben",
+   "partizip": "eingeladen"
+  },
+  {
+   "id": "verb-umsteigen",
+   "level": "A2",
+   "inf": "umsteigen",
+   "zh": "轉車",
+   "present": [
+    "steige um",
+    "steigst um",
+    "steigt um",
+    "steigen um",
+    "steigt um",
+    "steigen um"
+   ],
+   "prateritum": "stieg um",
+   "aux": "sein",
+   "partizip": "umgestiegen"
+  },
+  {
+   "id": "verb-ankommen",
+   "level": "A2",
+   "inf": "ankommen",
+   "zh": "抵達",
+   "present": [
+    "komme an",
+    "kommst an",
+    "kommt an",
+    "kommen an",
+    "kommt an",
+    "kommen an"
+   ],
+   "prateritum": "kam an",
+   "aux": "sein",
+   "partizip": "angekommen"
+  },
+  {
+   "id": "verb-passieren",
+   "level": "A2",
+   "inf": "passieren",
+   "zh": "發生",
+   "present": [
+    "—",
+    "—",
+    "passiert",
+    "—",
+    "—",
+    "passieren"
+   ],
+   "prateritum": "passierte",
+   "aux": "sein",
+   "partizip": "passiert"
+  },
+  {
+   "id": "verb-studieren",
+   "level": "A2",
+   "inf": "studieren",
+   "zh": "讀大學",
+   "present": [
+    "studiere",
+    "studierst",
+    "studiert",
+    "studieren",
+    "studiert",
+    "studieren"
+   ],
+   "prateritum": "studierte",
+   "aux": "haben",
+   "partizip": "studiert"
+  },
+  {
+   "id": "verb-gefallen",
+   "level": "A2",
+   "inf": "gefallen",
+   "zh": "讓人喜歡",
+   "present": [
+    "gefalle",
+    "gefällst",
+    "gefällt",
+    "gefallen",
+    "gefallt",
+    "gefallen"
+   ],
+   "prateritum": "gefiel",
+   "aux": "haben",
+   "partizip": "gefallen"
+  },
+  {
+   "id": "verb-empfehlen",
+   "level": "B1",
+   "inf": "empfehlen",
+   "zh": "推薦",
+   "present": [
+    "empfehle",
+    "empfiehlst",
+    "empfiehlt",
+    "empfehlen",
+    "empfehlt",
+    "empfehlen"
+   ],
+   "prateritum": "empfahl",
+   "aux": "haben",
+   "partizip": "empfohlen"
+  },
+  {
+   "id": "verb-entscheiden",
+   "level": "B1",
+   "inf": "entscheiden",
+   "zh": "決定",
+   "present": [
+    "entscheide",
+    "entscheidest",
+    "entscheidet",
+    "entscheiden",
+    "entscheidet",
+    "entscheiden"
+   ],
+   "prateritum": "entschied",
+   "aux": "haben",
+   "partizip": "entschieden"
+  },
+  {
+   "id": "verb-vorschlagen",
+   "level": "B1",
+   "inf": "vorschlagen",
+   "zh": "提議",
+   "present": [
+    "schlage vor",
+    "schlägst vor",
+    "schlägt vor",
+    "schlagen vor",
+    "schlagt vor",
+    "schlagen vor"
+   ],
+   "prateritum": "schlug vor",
+   "aux": "haben",
+   "partizip": "vorgeschlagen"
+  },
+  {
+   "id": "verb-teilnehmen",
+   "level": "B1",
+   "inf": "teilnehmen",
+   "zh": "參加",
+   "present": [
+    "nehme teil",
+    "nimmst teil",
+    "nimmt teil",
+    "nehmen teil",
+    "nehmt teil",
+    "nehmen teil"
+   ],
+   "prateritum": "nahm teil",
+   "aux": "haben",
+   "partizip": "teilgenommen"
+  },
+  {
+   "id": "verb-verbieten",
+   "level": "B1",
+   "inf": "verbieten",
+   "zh": "禁止",
+   "present": [
+    "verbiete",
+    "verbietest",
+    "verbietet",
+    "verbieten",
+    "verbietet",
+    "verbieten"
+   ],
+   "prateritum": "verbot",
+   "aux": "haben",
+   "partizip": "verboten"
+  },
+  {
+   "id": "verb-vergleichen",
+   "level": "B1",
+   "inf": "vergleichen",
+   "zh": "比較",
+   "present": [
+    "vergleiche",
+    "vergleichst",
+    "vergleicht",
+    "vergleichen",
+    "vergleicht",
+    "vergleichen"
+   ],
+   "prateritum": "verglich",
+   "aux": "haben",
+   "partizip": "verglichen"
+  },
+  {
+   "id": "verb-widersprechen",
+   "level": "B1",
+   "inf": "widersprechen",
+   "zh": "反駁",
+   "present": [
+    "widerspreche",
+    "widersprichst",
+    "widerspricht",
+    "widersprechen",
+    "widersprecht",
+    "widersprechen"
+   ],
+   "prateritum": "widersprach",
+   "aux": "haben",
+   "partizip": "widersprochen"
+  },
+  {
+   "id": "verb-verlassen",
+   "level": "B1",
+   "inf": "verlassen",
+   "zh": "離開；依賴",
+   "present": [
+    "verlasse",
+    "verlässt",
+    "verlässt",
+    "verlassen",
+    "verlasst",
+    "verlassen"
+   ],
+   "prateritum": "verließ",
+   "aux": "haben",
+   "partizip": "verlassen"
+  },
+  {
+   "id": "verb-ziehen",
+   "level": "B1",
+   "inf": "ziehen",
+   "zh": "拉；搬",
+   "present": [
+    "ziehe",
+    "ziehst",
+    "zieht",
+    "ziehen",
+    "zieht",
+    "ziehen"
+   ],
+   "prateritum": "zog",
+   "aux": "haben/sein",
+   "partizip": "gezogen"
+  },
+  {
+   "id": "verb-steigen",
+   "level": "B1",
+   "inf": "steigen",
+   "zh": "上升；爬",
+   "present": [
+    "steige",
+    "steigst",
+    "steigt",
+    "steigen",
+    "steigt",
+    "steigen"
+   ],
+   "prateritum": "stieg",
+   "aux": "sein",
+   "partizip": "gestiegen"
+  },
+  {
+   "id": "verb-sterben",
+   "level": "B1",
+   "inf": "sterben",
+   "zh": "死亡",
+   "present": [
+    "sterbe",
+    "stirbst",
+    "stirbt",
+    "sterben",
+    "sterbt",
+    "sterben"
+   ],
+   "prateritum": "starb",
+   "aux": "sein",
+   "partizip": "gestorben"
+  },
+  {
+   "id": "verb-gelten",
+   "level": "B1",
+   "inf": "gelten",
+   "zh": "有效",
+   "present": [
+    "gelte",
+    "giltst",
+    "gilt",
+    "gelten",
+    "geltet",
+    "gelten"
+   ],
+   "prateritum": "galt",
+   "aux": "haben",
+   "partizip": "gegolten"
+  },
+  {
+   "id": "verb-geschehen",
+   "level": "B1",
+   "inf": "geschehen",
+   "zh": "發生",
+   "present": [
+    "—",
+    "—",
+    "geschieht",
+    "—",
+    "—",
+    "geschehen"
+   ],
+   "prateritum": "geschah",
+   "aux": "sein",
+   "partizip": "geschehen"
+  },
+  {
+   "id": "verb-wachsen",
+   "level": "B1",
+   "inf": "wachsen",
+   "zh": "成長",
+   "present": [
+    "wachse",
+    "wächst",
+    "wächst",
+    "wachsen",
+    "wachst",
+    "wachsen"
+   ],
+   "prateritum": "wuchs",
+   "aux": "sein",
+   "partizip": "gewachsen"
+  },
+  {
+   "id": "verb-werfen",
+   "level": "B1",
+   "inf": "werfen",
+   "zh": "丟",
+   "present": [
+    "werfe",
+    "wirfst",
+    "wirft",
+    "werfen",
+    "werft",
+    "werfen"
+   ],
+   "prateritum": "warf",
+   "aux": "haben",
+   "partizip": "geworfen"
+  }
+ ]
+}

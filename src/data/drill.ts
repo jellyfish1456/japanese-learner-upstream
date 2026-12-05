@@ -1,6 +1,7 @@
 import type { Lang } from "../lib/language";
 import { SPEAKING_SCENARIOS } from "./speakingScenarios";
 import { SPEAKING_SCENARIOS_DE } from "./speakingScenariosDe";
+import { getGermanLessons } from "./germanGrammar";
 import { getGermanVocab, KIND_LABEL, type GermanWord } from "./germanVocab";
 
 export interface DrillSentence {
@@ -156,6 +157,12 @@ function buildGerman(): DrillLevel[] {
           title: `口說：${s.title}`,
           sentences: s.phrases.map((p, i) => ({ id: `sp-${s.id}-${i}`, text: p.text, zh: p.zh })),
         })),
+        ...getGermanLessons(f.level).map((l) => ({
+          id: `dgx-${l.id}`,
+          emoji: "📐",
+          title: `文法：${l.title}`,
+          sentences: l.examples.map((e, i) => ({ id: `dgx-${l.id}-${i}`, text: e.de, zh: e.zh })),
+        })),
         ...f.topics,
         ...vocabTopics(f.level),
       ],
@@ -175,7 +182,7 @@ export const TOPIC_GROUPS: { id: TopicGroup; label: string }[] = [
 
 export function topicGroup(topicId: string): TopicGroup {
   if (topicId.startsWith("sp-")) return "speak";
-  if (topicId.startsWith("gx-")) return "grammar";
+  if (topicId.startsWith("gx-") || topicId.startsWith("dgx-")) return "grammar";
   if (topicId.startsWith("vx-") || topicId.startsWith("dvx-")) return "vocab";
   if (topicId.startsWith("de-")) return "life";
   return "dialogue";

@@ -1,0 +1,305 @@
+{
+ "level": "B1",
+ "lessons": [
+  {
+   "id": "b1-relative",
+   "title": "關係子句",
+   "point": "der Mann, der dort steht",
+   "explanation": "關係代名詞的格位取決於它在子句中的角色，性和數跟前面的名詞一致。動詞放子句最後。",
+   "examples": [
+    {
+     "de": "Das ist der Mann, der mir geholfen hat.",
+     "zh": "這就是幫過我的那個人。"
+    },
+    {
+     "de": "Die Frau, die ich gestern getroffen habe, ist Ärztin.",
+     "zh": "我昨天遇到的那位女士是醫生。"
+    },
+    {
+     "de": "Das Buch, das du mir gegeben hast, ist toll.",
+     "zh": "你給我的那本書很棒。"
+    },
+    {
+     "de": "Der Freund, dem ich das Geld geliehen habe, ist weg.",
+     "zh": "我借錢給他的那個朋友不見了。"
+    }
+   ],
+   "tip": "與格複數是 denen：die Leute, denen ich helfe。"
+  },
+  {
+   "id": "b1-passive",
+   "title": "被動語態",
+   "point": "Das Haus wird gebaut.",
+   "explanation": "werden ＋ 過去分詞。過去式 wurde，完成式 ist … worden。動作者用 von ＋ 與格。",
+   "examples": [
+    {
+     "de": "Hier wird Deutsch gesprochen.",
+     "zh": "這裡說德文。"
+    },
+    {
+     "de": "Das Museum wurde 1900 gebaut.",
+     "zh": "博物館建於 1900 年。"
+    },
+    {
+     "de": "Die Briefe werden morgen verschickt.",
+     "zh": "信件明天寄出。"
+    },
+    {
+     "de": "Der Termin ist abgesagt worden.",
+     "zh": "預約已被取消。"
+    }
+   ],
+   "tip": "有情態動詞時：Das muss gemacht werden."
+  },
+  {
+   "id": "b1-konjunktiv2",
+   "title": "Konjunktiv II 假設語氣",
+   "point": "Wenn ich Zeit hätte, würde ich reisen.",
+   "explanation": "表示與事實相反的假設或願望：wäre, hätte, könnte, müsste ＋ würde ＋ 原形。",
+   "examples": [
+    {
+     "de": "Wenn ich reich wäre, würde ich ein Haus kaufen.",
+     "zh": "如果我有錢，我會買房子。"
+    },
+    {
+     "de": "Ich an deiner Stelle würde das nicht machen.",
+     "zh": "如果我是你，我不會這麼做。"
+    },
+    {
+     "de": "Hätte ich doch mehr Zeit!",
+     "zh": "要是我有更多時間就好了！"
+    },
+    {
+     "de": "Du solltest mehr schlafen.",
+     "zh": "你應該多睡一點。"
+    }
+   ],
+   "tip": "給建議：Du solltest… / An deiner Stelle würde ich…"
+  },
+  {
+   "id": "b1-praeteritum",
+   "title": "Präteritum 敘事過去式",
+   "point": "Er ging nach Hause.",
+   "explanation": "書面和故事敘述用 Präteritum。規則：-te（machte）；不規則要背（ging, kam, sah, fand）。",
+   "examples": [
+    {
+     "de": "Als Kind wohnte ich in Hamburg.",
+     "zh": "小時候我住在漢堡。"
+    },
+    {
+     "de": "Er kam spät nach Hause.",
+     "zh": "他很晚才回家。"
+    },
+    {
+     "de": "Wir gingen zusammen ins Kino.",
+     "zh": "我們一起去看電影。"
+    },
+    {
+     "de": "Sie fand den Fehler sofort.",
+     "zh": "她馬上找到錯誤。"
+    }
+   ],
+   "tip": "口語仍以 Perfekt 為主，但讀新聞、小說會一直看到。"
+  },
+  {
+   "id": "b1-als-wenn",
+   "title": "als 與 wenn",
+   "point": "Als ich klein war… / Immer wenn ich…",
+   "explanation": "過去一次性事件用 als；過去重複或現在、未來用 wenn。",
+   "examples": [
+    {
+     "de": "Als ich in Berlin war, habe ich Anna getroffen.",
+     "zh": "我在柏林時遇到了安娜。"
+    },
+    {
+     "de": "Immer wenn es regnete, blieben wir zu Hause.",
+     "zh": "每次下雨我們就待在家。"
+    },
+    {
+     "de": "Wenn du kommst, kochen wir zusammen.",
+     "zh": "你來的話我們一起煮。"
+    },
+    {
+     "de": "Als ich ankam, war der Zug schon weg.",
+     "zh": "我到的時候火車已經開走了。"
+    }
+   ],
+   "tip": "als 只用於過去「那一次」。"
+  },
+  {
+   "id": "b1-infinitiv-zu",
+   "title": "zu ＋ 不定式",
+   "point": "Ich habe keine Lust, heute zu kochen.",
+   "explanation": "許多動詞和名詞後接 zu ＋ 原形：versuchen, vergessen, anfangen, Lust haben, Zeit haben。可分離動詞 zu 夾中間：anzurufen。",
+   "examples": [
+    {
+     "de": "Ich versuche, mehr Deutsch zu sprechen.",
+     "zh": "我試著多說德文。"
+    },
+    {
+     "de": "Vergiss nicht, mich anzurufen!",
+     "zh": "別忘了打電話給我！"
+    },
+    {
+     "de": "Es ist wichtig, regelmäßig zu üben.",
+     "zh": "規律練習很重要。"
+    },
+    {
+     "de": "Ich habe keine Zeit, ins Kino zu gehen.",
+     "zh": "我沒時間去看電影。"
+    }
+   ],
+   "tip": "情態動詞後面不加 zu：Ich kann kommen（不是 zu kommen）。"
+  },
+  {
+   "id": "b1-um-zu",
+   "title": "um … zu / damit",
+   "point": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+   "explanation": "表目的：主詞相同用 um … zu，主詞不同用 damit。",
+   "examples": [
+    {
+     "de": "Ich spare Geld, um eine Reise zu machen.",
+     "zh": "我存錢去旅行。"
+    },
+    {
+     "de": "Ich spreche langsam, damit du mich verstehst.",
+     "zh": "我說慢一點好讓你聽懂。"
+    },
+    {
+     "de": "Er steht früh auf, um den Zug zu erreichen.",
+     "zh": "他早起趕火車。"
+    },
+    {
+     "de": "Ich erkläre es dir, damit du keinen Fehler machst.",
+     "zh": "我解釋給你聽，免得你犯錯。"
+    }
+   ],
+   "tip": "um … zu 和 damit 都回答 Wozu?（為了什麼？）"
+  },
+  {
+   "id": "b1-obwohl",
+   "title": "obwohl / trotzdem / während",
+   "point": "Obwohl es regnet, gehe ich spazieren.",
+   "explanation": "obwohl（雖然）是從屬連接詞，動詞在句尾；trotzdem 是副詞，動詞在第二位。während 可表「在…期間」或「而」。",
+   "examples": [
+    {
+     "de": "Obwohl ich müde bin, lerne ich weiter.",
+     "zh": "雖然很累，我繼續讀書。"
+    },
+    {
+     "de": "Ich bin müde. Trotzdem lerne ich weiter.",
+     "zh": "我很累，但還是繼續讀。"
+    },
+    {
+     "de": "Während ich koche, hört er Musik.",
+     "zh": "我煮飯時他在聽音樂。"
+    },
+    {
+     "de": "Obwohl es teuer war, haben wir es gekauft.",
+     "zh": "雖然很貴，我們還是買了。"
+    }
+   ],
+   "tip": "Obwohl 和 trotzdem 意思相近，語序不同。"
+  },
+  {
+   "id": "b1-genitiv",
+   "title": "屬格 Genitiv",
+   "point": "das Auto meines Vaters",
+   "explanation": "表所屬：des/eines（陽性、中性，名詞加 -s）、der/einer（陰性、複數）。wegen, trotz, während 常接屬格。",
+   "examples": [
+    {
+     "de": "Das ist das Auto meines Vaters.",
+     "zh": "這是我爸爸的車。"
+    },
+    {
+     "de": "Wegen des Wetters bleiben wir zu Hause.",
+     "zh": "因為天氣我們待在家。"
+    },
+    {
+     "de": "Trotz des Regens sind wir gewandert.",
+     "zh": "儘管下雨我們還是去健行了。"
+    },
+    {
+     "de": "Am Ende der Straße ist ein Café.",
+     "zh": "街道盡頭有一間咖啡廳。"
+    }
+   ],
+   "tip": "口語常用 von ＋ 與格代替：das Auto von meinem Vater。"
+  },
+  {
+   "id": "b1-verb-prep",
+   "title": "動詞＋固定介系詞",
+   "point": "sich freuen auf, warten auf, denken an",
+   "explanation": "很多動詞搭配固定介系詞，要整組背。疑問：Worauf? Woran?；代指：darauf, daran。",
+   "examples": [
+    {
+     "de": "Ich warte auf den Bus.",
+     "zh": "我在等公車。"
+    },
+    {
+     "de": "Denkst du oft an deine Familie?",
+     "zh": "你常想念家人嗎？"
+    },
+    {
+     "de": "Worüber sprecht ihr?",
+     "zh": "你們在聊什麼？"
+    },
+    {
+     "de": "Ich habe keine Lust darauf.",
+     "zh": "我對那個沒興趣。"
+    }
+   ],
+   "tip": "人用 auf wen / an wen；物用 worauf / woran。"
+  },
+  {
+   "id": "b1-plusquamperfekt",
+   "title": "過去完成式",
+   "point": "Nachdem ich gegessen hatte…",
+   "explanation": "hatte/war ＋ 過去分詞，表示比另一個過去事件更早發生。常與 nachdem 連用。",
+   "examples": [
+    {
+     "de": "Nachdem ich gegessen hatte, ging ich spazieren.",
+     "zh": "吃完飯後我去散步。"
+    },
+    {
+     "de": "Als ich ankam, war er schon gegangen.",
+     "zh": "我到的時候他已經走了。"
+    },
+    {
+     "de": "Ich hatte den Film schon gesehen.",
+     "zh": "那部電影我早就看過了。"
+    },
+    {
+     "de": "Sie war vorher noch nie in Wien gewesen.",
+     "zh": "她之前從沒去過維也納。"
+    }
+   ],
+   "tip": "nachdem 子句用過去完成，主句用 Präteritum 或 Perfekt。"
+  },
+  {
+   "id": "b1-n-deklination",
+   "title": "n 變格名詞",
+   "point": "den Kollegen, dem Studenten",
+   "explanation": "部分陽性名詞（多指人或動物）除了主格以外都加 -(e)n：der Kollege → den Kollegen、der Herr → dem Herrn。",
+   "examples": [
+    {
+     "de": "Ich frage den Kollegen.",
+     "zh": "我問同事。"
+    },
+    {
+     "de": "Kennst du den Studenten?",
+     "zh": "你認識那個學生嗎？"
+    },
+    {
+     "de": "Das gehört dem Herrn dort.",
+     "zh": "那是那位先生的。"
+    },
+    {
+     "de": "Ich habe einen Nachbarn in Bonn.",
+     "zh": "我在波昂有一個鄰居。"
+    }
+   ],
+   "tip": "常見：Kollege, Kunde, Junge, Name, Mensch, Nachbar, Student, Herr。"
+  }
+ ]
+}

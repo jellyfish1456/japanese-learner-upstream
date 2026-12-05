@@ -1,0 +1,305 @@
+{
+ "level": "A2",
+ "lessons": [
+  {
+   "id": "a2-perfekt",
+   "title": "現在完成式 Perfekt",
+   "point": "Ich habe gegessen. / Ich bin gefahren.",
+   "explanation": "口語談過去幾乎都用 Perfekt：haben/sein（第二位）＋ 過去分詞（句尾）。移動或狀態改變用 sein（gehen, fahren, kommen, aufstehen），其他多用 haben。",
+   "examples": [
+    {
+     "de": "Ich habe gestern Pizza gegessen.",
+     "zh": "我昨天吃了披薩。"
+    },
+    {
+     "de": "Wir sind nach München gefahren.",
+     "zh": "我們去了慕尼黑。"
+    },
+    {
+     "de": "Hast du gut geschlafen?",
+     "zh": "你睡得好嗎？"
+    },
+    {
+     "de": "Er ist um sechs aufgestanden.",
+     "zh": "他六點起床的。"
+    }
+   ],
+   "tip": "bleiben 和 sein 也用 sein：Ich bin zu Hause geblieben."
+  },
+  {
+   "id": "a2-partizip",
+   "title": "過去分詞的形成",
+   "point": "gemacht, gefahren, eingekauft, besucht",
+   "explanation": "規則：ge-詞幹-t（gemacht）。不規則：ge-…-en（gefahren）。可分離：前綴＋ge（eingekauft）。不可分離前綴 be-/ver-/er- 和 -ieren 不加 ge（besucht, studiert）。",
+   "examples": [
+    {
+     "de": "Ich habe mein Zimmer aufgeräumt.",
+     "zh": "我整理了房間。"
+    },
+    {
+     "de": "Hast du das verstanden?",
+     "zh": "你聽懂了嗎？"
+    },
+    {
+     "de": "Sie hat Medizin studiert.",
+     "zh": "她讀醫學。"
+    },
+    {
+     "de": "Wir haben Oma besucht.",
+     "zh": "我們去看了奶奶。"
+    }
+   ],
+   "tip": "-ieren 動詞：telefoniert, repariert, passiert。"
+  },
+  {
+   "id": "a2-dativ",
+   "title": "與格 Dativ",
+   "point": "Ich helfe dem Mann.",
+   "explanation": "間接受詞用與格：der→dem、die→der、das→dem、複數 die→den（名詞加 -n）。helfen, danken, gefallen, gehören, schmecken 接與格。",
+   "examples": [
+    {
+     "de": "Ich gebe dem Kind ein Buch.",
+     "zh": "我給小孩一本書。"
+    },
+    {
+     "de": "Das Kleid gefällt mir.",
+     "zh": "我喜歡這件洋裝。"
+    },
+    {
+     "de": "Kannst du mir helfen?",
+     "zh": "你可以幫我嗎？"
+    },
+    {
+     "de": "Das Auto gehört meinem Vater.",
+     "zh": "這台車是我爸爸的。"
+    }
+   ],
+   "tip": "人稱代名詞與格：mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen。"
+  },
+  {
+   "id": "a2-prepositions",
+   "title": "介系詞與格位",
+   "point": "mit dem Bus, für dich",
+   "explanation": "永遠接與格：aus, bei, mit, nach, seit, von, zu。永遠接受格：durch, für, gegen, ohne, um。",
+   "examples": [
+    {
+     "de": "Ich fahre mit dem Zug.",
+     "zh": "我搭火車。"
+    },
+    {
+     "de": "Das Geschenk ist für dich.",
+     "zh": "這禮物是給你的。"
+    },
+    {
+     "de": "Ich wohne seit einem Jahr hier.",
+     "zh": "我住在這裡一年了。"
+    },
+    {
+     "de": "Ich gehe zum Arzt.",
+     "zh": "我去看醫生。"
+    }
+   ],
+   "tip": "zu dem = zum、zu der = zur、bei dem = beim、von dem = vom。"
+  },
+  {
+   "id": "a2-wechsel",
+   "title": "雙向介系詞",
+   "point": "Ich lege das Buch auf den Tisch. / Das Buch liegt auf dem Tisch.",
+   "explanation": "in, an, auf, über, unter, vor, hinter, neben, zwischen：問 wohin（移動方向）用受格，問 wo（位置）用與格。",
+   "examples": [
+    {
+     "de": "Ich gehe in die Stadt.",
+     "zh": "我進城去。"
+    },
+    {
+     "de": "Ich bin in der Stadt.",
+     "zh": "我在城裡。"
+    },
+    {
+     "de": "Stell die Flasche auf den Tisch.",
+     "zh": "把瓶子放到桌上。"
+    },
+    {
+     "de": "Die Flasche steht auf dem Tisch.",
+     "zh": "瓶子在桌上。"
+    }
+   ],
+   "tip": "動詞成對：legen/liegen、stellen/stehen、hängen（放/在）。"
+  },
+  {
+   "id": "a2-weil",
+   "title": "從屬子句：weil / dass / wenn",
+   "point": "…, weil ich krank bin.",
+   "explanation": "weil（因為）、dass（引導內容）、wenn（如果／每當）、ob（是否）開頭的子句，動詞要放到子句最後。",
+   "examples": [
+    {
+     "de": "Ich bleibe zu Hause, weil ich krank bin.",
+     "zh": "我待在家，因為我生病了。"
+    },
+    {
+     "de": "Ich glaube, dass er recht hat.",
+     "zh": "我覺得他是對的。"
+    },
+    {
+     "de": "Wenn ich Zeit habe, rufe ich dich an.",
+     "zh": "我有空就打給你。"
+    },
+    {
+     "de": "Weißt du, ob der Laden offen ist?",
+     "zh": "你知道店有開嗎？"
+    }
+   ],
+   "tip": "子句在前時，主句動詞緊接在逗號後：Wenn …, rufe ich …"
+  },
+  {
+   "id": "a2-deshalb",
+   "title": "連接副詞 deshalb / trotzdem",
+   "point": "Ich bin müde, deshalb gehe ich ins Bett.",
+   "explanation": "deshalb（所以）、trotzdem（儘管如此）、dann（然後）佔句首位置，後面動詞第二位、主詞在後。",
+   "examples": [
+    {
+     "de": "Es regnet, deshalb bleibe ich zu Hause.",
+     "zh": "下雨了，所以我待在家。"
+    },
+    {
+     "de": "Ich bin müde, trotzdem gehe ich joggen.",
+     "zh": "我很累，但還是去跑步。"
+    },
+    {
+     "de": "Zuerst essen wir, dann gehen wir spazieren.",
+     "zh": "我們先吃飯，然後去散步。"
+    },
+    {
+     "de": "Ich habe kein Geld, deshalb kaufe ich nichts.",
+     "zh": "我沒錢，所以什麼都不買。"
+    }
+   ],
+   "tip": "和 und/aber/oder/denn 不同：這些連接詞不佔位置。"
+  },
+  {
+   "id": "a2-reflexive",
+   "title": "反身動詞",
+   "point": "Ich freue mich.",
+   "explanation": "sich freuen, sich treffen, sich interessieren 等。反身代名詞：mich, dich, sich, uns, euch, sich。",
+   "examples": [
+    {
+     "de": "Ich freue mich auf den Urlaub.",
+     "zh": "我很期待假期。"
+    },
+    {
+     "de": "Wir treffen uns um acht.",
+     "zh": "我們八點碰面。"
+    },
+    {
+     "de": "Interessierst du dich für Musik?",
+     "zh": "你對音樂有興趣嗎？"
+    },
+    {
+     "de": "Er hat sich erkältet.",
+     "zh": "他感冒了。"
+    }
+   ],
+   "tip": "freuen auf（期待未來）vs freuen über（對已發生的事高興）。"
+  },
+  {
+   "id": "a2-comparison",
+   "title": "比較級與最高級",
+   "point": "größer als, am größten",
+   "explanation": "比較級 -er（schneller），最高級 am -sten（am schnellsten）。單音節常加變音：alt→älter, groß→größer。特殊：gut→besser→am besten、gern→lieber→am liebsten。",
+   "examples": [
+    {
+     "de": "Berlin ist größer als München.",
+     "zh": "柏林比慕尼黑大。"
+    },
+    {
+     "de": "Ich trinke lieber Tee als Kaffee.",
+     "zh": "比起咖啡我比較喜歡喝茶。"
+    },
+    {
+     "de": "Er läuft am schnellsten.",
+     "zh": "他跑得最快。"
+    },
+    {
+     "de": "Das ist genauso teuer wie hier.",
+     "zh": "這和這裡一樣貴。"
+    }
+   ],
+   "tip": "比較用 als，相同用 so … wie。"
+  },
+  {
+   "id": "a2-adjective",
+   "title": "形容詞詞尾（定冠詞後）",
+   "point": "der neue Lehrer, mit dem neuen Auto",
+   "explanation": "定冠詞後：主格單數和受格的陰性、中性加 -e，其他都加 -en。",
+   "examples": [
+    {
+     "de": "Der neue Kollege ist nett.",
+     "zh": "新同事人很好。"
+    },
+    {
+     "de": "Ich nehme die rote Jacke.",
+     "zh": "我要那件紅外套。"
+    },
+    {
+     "de": "Mit dem neuen Handy bin ich zufrieden.",
+     "zh": "我對新手機很滿意。"
+    },
+    {
+     "de": "Die alten Häuser sind schön.",
+     "zh": "那些老房子很漂亮。"
+    }
+   ],
+   "tip": "口訣：定冠詞已經表示格位，形容詞只需要 -e 或 -en。"
+  },
+  {
+   "id": "a2-praeteritum",
+   "title": "過去式 Präteritum（sein/haben/情態動詞）",
+   "point": "Ich war / Ich hatte / Ich konnte",
+   "explanation": "口語中 sein、haben 和情態動詞常用 Präteritum：war, hatte, konnte, musste, wollte, durfte。",
+   "examples": [
+    {
+     "de": "Gestern war ich krank.",
+     "zh": "我昨天生病了。"
+    },
+    {
+     "de": "Ich hatte keine Zeit.",
+     "zh": "我那時沒空。"
+    },
+    {
+     "de": "Ich musste lange warten.",
+     "zh": "我得等很久。"
+    },
+    {
+     "de": "Wir konnten nicht kommen.",
+     "zh": "我們沒辦法來。"
+    }
+   ],
+   "tip": "ich 和 er 形式相同：ich war, er war。"
+  },
+  {
+   "id": "a2-konjunktiv-wuerde",
+   "title": "禮貌請求 würde / könnte",
+   "point": "Könnten Sie mir helfen?",
+   "explanation": "Konjunktiv II 讓語氣更客氣：Könnten Sie…? Würden Sie…? Ich hätte gern…",
+   "examples": [
+    {
+     "de": "Könnten Sie das bitte wiederholen?",
+     "zh": "您可以再說一次嗎？"
+    },
+    {
+     "de": "Ich hätte gern ein Glas Wasser.",
+     "zh": "我想要一杯水。"
+    },
+    {
+     "de": "Würden Sie mir bitte helfen?",
+     "zh": "您可以幫我嗎？"
+    },
+    {
+     "de": "Ich würde gern nach Wien fahren.",
+     "zh": "我很想去維也納。"
+    }
+   ],
+   "tip": "點餐用 Ich hätte gern… 比 Ich will… 禮貌很多。"
+  }
+ ]
+}

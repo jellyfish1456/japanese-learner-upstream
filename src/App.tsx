@@ -33,6 +33,9 @@ import SpeakingPracticePage from "./pages/SpeakingPracticePage";
 import GermanComingSoonPage from "./pages/GermanComingSoonPage";
 import GermanVocabPage from "./pages/GermanVocabPage";
 import GermanGenderPage from "./pages/GermanGenderPage";
+import GermanGrammarPage from "./pages/GermanGrammarPage";
+import GermanVerbsPage from "./pages/GermanVerbsPage";
+import GermanCasesPage from "./pages/GermanCasesPage";
 import DrillHomePage from "./pages/DrillHomePage";
 import DrillSessionPage from "./pages/DrillSessionPage";
 
@@ -78,6 +81,9 @@ export default function App() {
           <Route path="/sengoku-timeline" element={<SengokuTimelinePage />} />
           <Route path="/de/vocab/:level" element={<GermanVocabPage />} />
           <Route path="/de/gender" element={<GermanGenderPage />} />
+          <Route path="/de/verbs" element={<GermanVerbsPage />} />
+          <Route path="/de/cases" element={<GermanCasesPage />} />
+          <Route path="/de/grammar-lessons/:level" element={<GermanGrammarPage />} />
           <Route path="/de/:section" element={<GermanComingSoonPage />} />
           <Route path="/de/:section/:level" element={<GermanComingSoonPage />} />
           <Route path="/settings" element={<SettingsPage />} />

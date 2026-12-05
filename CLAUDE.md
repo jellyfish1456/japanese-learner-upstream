@@ -25,7 +25,7 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-6`
+- **Current version**: `CH20261205-7`
 - Do this automatically — user will never need to ask.
 
 ---
@@ -36,7 +36,13 @@ If lint or build fails → fix immediately before pushing.
 - `src/pages/HomePage.tsx` = switcher + `JapaneseHomePage` or `GermanHomePage`; header title follows `LANG_META[lang].title`
 - Japanese routes are unchanged (no prefix). German lives under `/de/...`
 - `src/data/germanSections.ts` defines the German home (sections, planned items, A1/A2/B1). Unbuilt tiles go to `GermanComingSoonPage`. When a feature is built: add its real route in `App.tsx` **before** `/de/:section`, set `route` (single tile) or `ready: true` (byLevel tiles) on the section.
-- Built so far: AI 口說陪練 (`/speaking`), 單字卡 (`/de/vocab/:level`), der/die/das (`/de/gender`)
+- Built so far: AI 口說陪練 (`/speaking`), 單字卡 (`/de/vocab/:level`), der/die/das (`/de/gender`), 文法辭典 (`/de/grammar-lessons/:level`), 動詞變化 (`/de/verbs`), 格變化 (`/de/cases`)
+- Not built yet: grammar-quiz, dialogue, listening, shadowing, goethe, travel
+
+### German grammar / verbs
+- `data/german/grammar/{a1,a2,b1}.json` (37 lessons, source `scratchpad/gen/de_grammar.py`): `{id,title,point,explanation,examples[{de,zh}],tip}`; examples are drill topics `dgx-{lessonId}` (sentence ids `dgx-{lessonId}-{i}`)
+- `data/german/verbs.json` (70 verbs, source `de_verbs.txt`): present[6], prateritum, aux (haben|sein|haben/sein), partizip; `—` = no form for that person
+- `GermanCasesPage` keeps its tables and 30 cloze items inline
 
 ### German vocab (`data/german/vocab/{a1,a2,b1}.json`)
 - 552 words: `{id, kind: noun|verb|adj|adv, word, zh, ex, exZh, article?, plural?, forms?}`; `article: null` = plural-only noun
