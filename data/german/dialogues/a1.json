@@ -1,0 +1,389 @@
+{
+ "level": "A1",
+ "dialogues": [
+  {
+   "id": "dd-a1-cafe",
+   "emoji": "☕",
+   "title": "在咖啡廳",
+   "scene": "Lena 和 Tom 在咖啡廳點餐",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Hallo! Was möchtest du trinken?",
+     "zh": "嗨！你想喝什麼？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ich nehme einen Cappuccino. Und du?",
+     "zh": "我要一杯卡布奇諾。你呢？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ich trinke lieber einen Tee.",
+     "zh": "我比較想喝茶。"
+    },
+    {
+     "speaker": "B",
+     "de": "Möchtest du auch etwas essen?",
+     "zh": "你也想吃點什麼嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ja, ein Stück Apfelkuchen, bitte.",
+     "zh": "好，請給我一塊蘋果蛋糕。"
+    },
+    {
+     "speaker": "B",
+     "de": "Entschuldigung, wir möchten bestellen!",
+     "zh": "不好意思，我們要點餐！"
+    },
+    {
+     "speaker": "C",
+     "de": "Gern. Was darf es sein?",
+     "zh": "好的，請問要什麼？"
+    },
+    {
+     "speaker": "B",
+     "de": "Einen Cappuccino, einen Tee und einen Apfelkuchen.",
+     "zh": "一杯卡布奇諾、一杯茶和一塊蘋果蛋糕。"
+    },
+    {
+     "speaker": "C",
+     "de": "Kommt sofort!",
+     "zh": "馬上來！"
+    }
+   ]
+  },
+  {
+   "id": "dd-a1-meet",
+   "emoji": "👋",
+   "title": "認識新朋友",
+   "scene": "語言課第一天，兩位同學自我介紹",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Hallo, ich bin Maria. Wie heißt du?",
+     "zh": "嗨，我是 Maria。你叫什麼名字？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ich heiße Ken. Freut mich!",
+     "zh": "我叫 Ken。很高興認識你！"
+    },
+    {
+     "speaker": "A",
+     "de": "Woher kommst du, Ken?",
+     "zh": "Ken，你來自哪裡？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ich komme aus Japan. Und du?",
+     "zh": "我來自日本。你呢？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ich komme aus Spanien, aus Madrid.",
+     "zh": "我來自西班牙，馬德里。"
+    },
+    {
+     "speaker": "B",
+     "de": "Was machst du hier in Berlin?",
+     "zh": "你在柏林做什麼？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ich arbeite hier als Krankenschwester.",
+     "zh": "我在這裡當護理師。"
+    },
+    {
+     "speaker": "B",
+     "de": "Toll! Ich studiere Informatik.",
+     "zh": "真棒！我讀資訊工程。"
+    }
+   ]
+  },
+  {
+   "id": "dd-a1-shop",
+   "emoji": "🛒",
+   "title": "在超市",
+   "scene": "在超市找東西、結帳",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Entschuldigung, wo finde ich die Milch?",
+     "zh": "不好意思，牛奶在哪裡？"
+    },
+    {
+     "speaker": "B",
+     "de": "Die Milch ist dort hinten, links.",
+     "zh": "牛奶在後面那邊，左手邊。"
+    },
+    {
+     "speaker": "A",
+     "de": "Danke! Und haben Sie auch Brötchen?",
+     "zh": "謝謝！你們也有小麵包嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ja, die Bäckerei ist am Eingang.",
+     "zh": "有，麵包區在入口處。"
+    },
+    {
+     "speaker": "C",
+     "de": "Das macht zwölf Euro fünfzig.",
+     "zh": "總共十二歐五十。"
+    },
+    {
+     "speaker": "A",
+     "de": "Kann ich mit Karte zahlen?",
+     "zh": "可以刷卡嗎？"
+    },
+    {
+     "speaker": "C",
+     "de": "Ja, natürlich. Brauchen Sie eine Tüte?",
+     "zh": "當然可以。需要袋子嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Nein, danke. Ich habe eine Tasche.",
+     "zh": "不用，謝謝。我有帶袋子。"
+    }
+   ]
+  },
+  {
+   "id": "dd-a1-way",
+   "emoji": "🗺️",
+   "title": "問路",
+   "scene": "在街上問怎麼去火車站",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Entschuldigung, wie komme ich zum Bahnhof?",
+     "zh": "不好意思，請問火車站怎麼走？"
+    },
+    {
+     "speaker": "B",
+     "de": "Gehen Sie geradeaus bis zur Ampel.",
+     "zh": "直走到紅綠燈。"
+    },
+    {
+     "speaker": "B",
+     "de": "Dann gehen Sie nach rechts.",
+     "zh": "然後往右走。"
+    },
+    {
+     "speaker": "A",
+     "de": "Ist das weit?",
+     "zh": "很遠嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Nein, nur fünf Minuten zu Fuß.",
+     "zh": "不遠，走路五分鐘而已。"
+    },
+    {
+     "speaker": "A",
+     "de": "Vielen Dank!",
+     "zh": "非常感謝！"
+    },
+    {
+     "speaker": "B",
+     "de": "Bitte schön. Schönen Tag noch!",
+     "zh": "不客氣，祝你有美好的一天！"
+    }
+   ]
+  },
+  {
+   "id": "dd-a1-weekend",
+   "emoji": "📅",
+   "title": "約週末",
+   "scene": "兩個朋友約週末活動",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Hast du am Samstag Zeit?",
+     "zh": "你星期六有空嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Am Vormittag nicht, aber am Nachmittag schon.",
+     "zh": "上午沒空，但下午可以。"
+    },
+    {
+     "speaker": "A",
+     "de": "Wollen wir ins Kino gehen?",
+     "zh": "我們要不要去看電影？"
+    },
+    {
+     "speaker": "B",
+     "de": "Gute Idee! Wann beginnt der Film?",
+     "zh": "好主意！電影幾點開始？"
+    },
+    {
+     "speaker": "A",
+     "de": "Um halb vier.",
+     "zh": "三點半。"
+    },
+    {
+     "speaker": "B",
+     "de": "Wo treffen wir uns?",
+     "zh": "我們在哪裡碰面？"
+    },
+    {
+     "speaker": "A",
+     "de": "Vor dem Kino, um Viertel nach drei.",
+     "zh": "三點十五分在電影院前面。"
+    },
+    {
+     "speaker": "B",
+     "de": "Super, bis Samstag!",
+     "zh": "太好了，星期六見！"
+    }
+   ]
+  },
+  {
+   "id": "dd-a1-family",
+   "emoji": "👨‍👩‍👧",
+   "title": "聊家人",
+   "scene": "看著照片聊家人",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Ist das deine Familie?",
+     "zh": "這是你的家人嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ja, das sind meine Eltern und meine Schwester.",
+     "zh": "對，這是我爸媽和我妹妹。"
+    },
+    {
+     "speaker": "A",
+     "de": "Wie alt ist deine Schwester?",
+     "zh": "你妹妹幾歲？"
+    },
+    {
+     "speaker": "B",
+     "de": "Sie ist zwanzig. Sie studiert in Hamburg.",
+     "zh": "她二十歲，在漢堡讀大學。"
+    },
+    {
+     "speaker": "A",
+     "de": "Hast du auch Geschwister?",
+     "zh": "你也有兄弟姊妹嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Nein, ich bin Einzelkind.",
+     "zh": "沒有，我是獨生子。"
+    },
+    {
+     "speaker": "A",
+     "de": "Und wo wohnen deine Eltern?",
+     "zh": "那你爸媽住哪裡？"
+    },
+    {
+     "speaker": "B",
+     "de": "Sie wohnen in Taipei.",
+     "zh": "他們住在台北。"
+    }
+   ]
+  },
+  {
+   "id": "dd-a1-hotel",
+   "emoji": "🏨",
+   "title": "飯店入住",
+   "scene": "在櫃台辦理入住",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Guten Abend! Ich habe ein Zimmer reserviert.",
+     "zh": "晚安！我有訂房。"
+    },
+    {
+     "speaker": "B",
+     "de": "Wie ist Ihr Name, bitte?",
+     "zh": "請問您的大名？"
+    },
+    {
+     "speaker": "A",
+     "de": "Mein Name ist Chen.",
+     "zh": "我姓陳。"
+    },
+    {
+     "speaker": "B",
+     "de": "Ah ja, ein Einzelzimmer für drei Nächte.",
+     "zh": "好的，單人房住三晚。"
+    },
+    {
+     "speaker": "A",
+     "de": "Ist das Frühstück inklusive?",
+     "zh": "有含早餐嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ja, das Frühstück ist von sieben bis zehn Uhr.",
+     "zh": "有，早餐是七點到十點。"
+    },
+    {
+     "speaker": "A",
+     "de": "Gibt es hier WLAN?",
+     "zh": "這裡有 Wi-Fi 嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ja, das Passwort steht auf der Karte. Hier ist Ihr Schlüssel.",
+     "zh": "有，密碼寫在卡片上。這是您的鑰匙。"
+    }
+   ]
+  },
+  {
+   "id": "dd-a1-doctor",
+   "emoji": "🤒",
+   "title": "打電話請病假",
+   "scene": "打電話給公司說生病",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Guten Morgen, hier ist Lisa Wagner.",
+     "zh": "早安，我是 Lisa Wagner。"
+    },
+    {
+     "speaker": "B",
+     "de": "Hallo Lisa, was ist los?",
+     "zh": "嗨 Lisa，怎麼了？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ich bin krank. Ich habe Fieber und Kopfschmerzen.",
+     "zh": "我生病了，發燒又頭痛。"
+    },
+    {
+     "speaker": "B",
+     "de": "Oh, das tut mir leid.",
+     "zh": "噢，真遺憾。"
+    },
+    {
+     "speaker": "A",
+     "de": "Ich kann heute nicht arbeiten.",
+     "zh": "我今天沒辦法上班。"
+    },
+    {
+     "speaker": "B",
+     "de": "Kein Problem. Geh zum Arzt und bleib im Bett.",
+     "zh": "沒問題。去看醫生，好好休息。"
+    },
+    {
+     "speaker": "A",
+     "de": "Danke. Ich rufe morgen wieder an.",
+     "zh": "謝謝，我明天再打來。"
+    },
+    {
+     "speaker": "B",
+     "de": "Gute Besserung!",
+     "zh": "早日康復！"
+    }
+   ]
+  }
+ ]
+}

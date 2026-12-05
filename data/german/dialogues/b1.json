@@ -1,0 +1,313 @@
+{
+ "level": "B1",
+ "dialogues": [
+  {
+   "id": "dd-b1-interview",
+   "emoji": "🧑‍💼",
+   "title": "求職面試",
+   "scene": "應徵行銷職位",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Erzählen Sie uns bitte etwas über sich.",
+     "zh": "請介紹一下您自己。"
+    },
+    {
+     "speaker": "B",
+     "de": "Ich habe Betriebswirtschaft studiert und arbeite seit drei Jahren im Marketing.",
+     "zh": "我讀企管，在行銷領域工作三年了。"
+    },
+    {
+     "speaker": "A",
+     "de": "Warum möchten Sie bei uns arbeiten?",
+     "zh": "您為什麼想在我們公司工作？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ihr Unternehmen ist international, und ich möchte mich weiterentwickeln.",
+     "zh": "貴公司很國際化，我想繼續成長。"
+    },
+    {
+     "speaker": "A",
+     "de": "Was sind Ihre Stärken?",
+     "zh": "您的優點是什麼？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ich bin zuverlässig und arbeite gern im Team.",
+     "zh": "我很可靠，也喜歡團隊合作。"
+    },
+    {
+     "speaker": "A",
+     "de": "Und Ihre Schwächen?",
+     "zh": "那缺點呢？"
+    },
+    {
+     "speaker": "B",
+     "de": "Manchmal bin ich zu perfektionistisch, aber ich arbeite daran.",
+     "zh": "有時太追求完美，但我正在改進。"
+    },
+    {
+     "speaker": "A",
+     "de": "Haben Sie noch Fragen an uns?",
+     "zh": "您有什麼問題想問我們嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ja, gibt es Möglichkeiten zur Weiterbildung?",
+     "zh": "有，公司有進修機會嗎？"
+    }
+   ]
+  },
+  {
+   "id": "dd-b1-complaint",
+   "emoji": "😤",
+   "title": "投訴",
+   "scene": "打電話投訴網購商品",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Ich rufe an, weil ich mit meiner Bestellung nicht zufrieden bin.",
+     "zh": "我打來是因為我對訂單不滿意。"
+    },
+    {
+     "speaker": "B",
+     "de": "Das tut mir leid. Was ist denn passiert?",
+     "zh": "很抱歉，發生了什麼事？"
+    },
+    {
+     "speaker": "A",
+     "de": "Der Fernseher kam beschädigt an. Der Bildschirm hat einen Riss.",
+     "zh": "電視送來時壞了，螢幕有裂痕。"
+    },
+    {
+     "speaker": "B",
+     "de": "Haben Sie Fotos davon gemacht?",
+     "zh": "您有拍照嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ja, ich kann sie Ihnen per E-Mail schicken.",
+     "zh": "有，我可以用電子郵件寄給您。"
+    },
+    {
+     "speaker": "B",
+     "de": "Wir schicken Ihnen ein neues Gerät oder erstatten den Preis.",
+     "zh": "我們會寄新的給您或退款。"
+    },
+    {
+     "speaker": "A",
+     "de": "Mir wäre ein neues Gerät lieber.",
+     "zh": "我比較希望換新的。"
+    },
+    {
+     "speaker": "B",
+     "de": "In Ordnung. Es wird in drei Tagen geliefert.",
+     "zh": "好的，三天內送達。"
+    }
+   ]
+  },
+  {
+   "id": "dd-b1-discussion",
+   "emoji": "🗣️",
+   "title": "討論：在家工作",
+   "scene": "朋友間討論居家辦公的優缺點",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Was hältst du eigentlich vom Homeoffice?",
+     "zh": "你覺得在家工作怎麼樣？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ich finde es praktisch, weil ich keine Zeit im Stau verliere.",
+     "zh": "我覺得很方便，因為不用浪費時間塞車。"
+    },
+    {
+     "speaker": "A",
+     "de": "Das stimmt, aber fehlt dir nicht der Kontakt zu den Kollegen?",
+     "zh": "沒錯，但你不會想念和同事的互動嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Doch, manchmal schon. Deshalb gehe ich zweimal pro Woche ins Büro.",
+     "zh": "會啊，有時候會。所以我每週進辦公室兩次。"
+    },
+    {
+     "speaker": "A",
+     "de": "Ich könnte zu Hause nicht so gut arbeiten.",
+     "zh": "我在家沒辦法好好工作。"
+    },
+    {
+     "speaker": "B",
+     "de": "Warum nicht?",
+     "zh": "為什麼？"
+    },
+    {
+     "speaker": "A",
+     "de": "Weil ich mich leicht ablenken lasse.",
+     "zh": "因為我很容易分心。"
+    },
+    {
+     "speaker": "B",
+     "de": "Da hast du recht, man braucht viel Disziplin.",
+     "zh": "你說得對，需要很強的自律。"
+    }
+   ]
+  },
+  {
+   "id": "dd-b1-office",
+   "emoji": "🏛️",
+   "title": "在外事局",
+   "scene": "延長居留許可",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Ich möchte meine Aufenthaltserlaubnis verlängern.",
+     "zh": "我想延長居留許可。"
+    },
+    {
+     "speaker": "B",
+     "de": "Haben Sie einen Termin?",
+     "zh": "您有預約嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ja, um zehn Uhr. Hier ist die Bestätigung.",
+     "zh": "有，十點，這是確認信。"
+    },
+    {
+     "speaker": "B",
+     "de": "Welche Unterlagen haben Sie mitgebracht?",
+     "zh": "您帶了哪些文件？"
+    },
+    {
+     "speaker": "A",
+     "de": "Meinen Pass, den Arbeitsvertrag und die Krankenversicherung.",
+     "zh": "護照、工作合約和健康保險證明。"
+    },
+    {
+     "speaker": "B",
+     "de": "Es fehlt noch ein aktuelles Foto.",
+     "zh": "還缺一張近照。"
+    },
+    {
+     "speaker": "A",
+     "de": "Oh, kann ich das nachreichen?",
+     "zh": "噢，可以之後補交嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ja, Sie haben zwei Wochen Zeit.",
+     "zh": "可以，您有兩週時間。"
+    },
+    {
+     "speaker": "A",
+     "de": "Wie lange dauert die Bearbeitung?",
+     "zh": "處理要多久？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ungefähr vier bis sechs Wochen.",
+     "zh": "大約四到六週。"
+    }
+   ]
+  },
+  {
+   "id": "dd-b1-environment",
+   "emoji": "🌍",
+   "title": "聊環保",
+   "scene": "朋友聊減少塑膠",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Ich versuche gerade, weniger Plastik zu benutzen.",
+     "zh": "我最近試著少用塑膠。"
+    },
+    {
+     "speaker": "B",
+     "de": "Wie machst du das?",
+     "zh": "你怎麼做？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ich nehme immer eine Stofftasche zum Einkaufen mit.",
+     "zh": "我買東西都帶布袋。"
+    },
+    {
+     "speaker": "B",
+     "de": "Das mache ich auch. Und Kaffee trinke ich nur noch aus meinem eigenen Becher.",
+     "zh": "我也是。我現在只用自己的杯子喝咖啡。"
+    },
+    {
+     "speaker": "A",
+     "de": "Gute Idee! Man könnte noch mehr machen, wenn die Supermärkte mitmachen würden.",
+     "zh": "好主意！如果超市也配合的話，還能做更多。"
+    },
+    {
+     "speaker": "B",
+     "de": "Viele Läden bieten schon unverpackte Produkte an.",
+     "zh": "很多店已經有無包裝商品了。"
+    },
+    {
+     "speaker": "A",
+     "de": "Aber die sind oft teurer.",
+     "zh": "但通常比較貴。"
+    },
+    {
+     "speaker": "B",
+     "de": "Stimmt, trotzdem lohnt es sich für die Umwelt.",
+     "zh": "沒錯，但為了環境還是值得。"
+    }
+   ]
+  },
+  {
+   "id": "dd-b1-plan",
+   "emoji": "🗓️",
+   "title": "計畫旅行",
+   "scene": "朋友一起規劃週末旅行",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Wollen wir am langen Wochenende wegfahren?",
+     "zh": "連假我們要不要出去玩？"
+    },
+    {
+     "speaker": "B",
+     "de": "Gern! Hast du schon eine Idee, wohin?",
+     "zh": "好啊！你有想法去哪嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Wie wäre es mit dem Schwarzwald?",
+     "zh": "黑森林如何？"
+    },
+    {
+     "speaker": "B",
+     "de": "Klingt gut. Sollen wir mit dem Zug oder mit dem Auto fahren?",
+     "zh": "聽起來不錯。我們搭火車還是開車？"
+    },
+    {
+     "speaker": "A",
+     "de": "Mit dem Zug ist es entspannter, aber mit dem Auto sind wir flexibler.",
+     "zh": "搭火車比較輕鬆，但開車比較彈性。"
+    },
+    {
+     "speaker": "B",
+     "de": "Dann mieten wir ein Auto, damit wir auch kleine Dörfer besuchen können.",
+     "zh": "那我們租車，這樣也能去小村莊。"
+    },
+    {
+     "speaker": "A",
+     "de": "Ich kümmere mich um die Unterkunft.",
+     "zh": "我負責住宿。"
+    },
+    {
+     "speaker": "B",
+     "de": "Und ich plane die Wanderungen.",
+     "zh": "那我規劃健行路線。"
+    }
+   ]
+  }
+ ]
+}

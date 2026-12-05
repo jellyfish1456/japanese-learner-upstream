@@ -1,6 +1,7 @@
 import type { Lang } from "../lib/language";
 import { SPEAKING_SCENARIOS } from "./speakingScenarios";
 import { SPEAKING_SCENARIOS_DE } from "./speakingScenariosDe";
+import { getGermanDialogues } from "./germanDialogues";
 import { getGermanLessons } from "./germanGrammar";
 import { getGermanVocab, KIND_LABEL, type GermanWord } from "./germanVocab";
 
@@ -164,6 +165,12 @@ function buildGerman(): DrillLevel[] {
           sentences: l.examples.map((e, i) => ({ id: `dgx-${l.id}-${i}`, text: e.de, zh: e.zh })),
         })),
         ...f.topics,
+        ...getGermanDialogues(f.level).map((d) => ({
+          id: d.id,
+          emoji: d.emoji,
+          title: `對話：${d.title}`,
+          sentences: d.lines.map((l, i) => ({ id: `${d.id}-${i}`, text: l.de, zh: l.zh })),
+        })),
         ...vocabTopics(f.level),
       ],
     }))

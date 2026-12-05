@@ -1,0 +1,439 @@
+{
+ "level": "A2",
+ "dialogues": [
+  {
+   "id": "dd-a2-flat",
+   "emoji": "🏠",
+   "title": "看房子",
+   "scene": "和房東約看公寓",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Guten Tag, ich komme wegen der Wohnung.",
+     "zh": "您好，我是來看房子的。"
+    },
+    {
+     "speaker": "B",
+     "de": "Kommen Sie herein. Hier ist das Wohnzimmer.",
+     "zh": "請進。這是客廳。"
+    },
+    {
+     "speaker": "A",
+     "de": "Das ist aber hell! Wie hoch ist die Miete?",
+     "zh": "好明亮！房租多少？"
+    },
+    {
+     "speaker": "B",
+     "de": "Die Kaltmiete ist 750 Euro, plus 150 Euro Nebenkosten.",
+     "zh": "基本租金 750 歐，另加 150 歐雜費。"
+    },
+    {
+     "speaker": "A",
+     "de": "Gibt es einen Balkon?",
+     "zh": "有陽台嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ja, vom Schlafzimmer aus.",
+     "zh": "有，從臥室出去。"
+    },
+    {
+     "speaker": "A",
+     "de": "Ab wann ist die Wohnung frei?",
+     "zh": "公寓什麼時候可以入住？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ab dem ersten März.",
+     "zh": "三月一日起。"
+    },
+    {
+     "speaker": "A",
+     "de": "Ich bin sehr interessiert. Was brauchen Sie von mir?",
+     "zh": "我很有興趣。您需要我提供什麼？"
+    },
+    {
+     "speaker": "B",
+     "de": "Eine Kopie Ihres Ausweises und Ihre Gehaltsnachweise.",
+     "zh": "您的證件影本和薪資證明。"
+    }
+   ]
+  },
+  {
+   "id": "dd-a2-doctor",
+   "emoji": "🏥",
+   "title": "看醫生",
+   "scene": "在診所跟醫生描述症狀",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Was fehlt Ihnen denn?",
+     "zh": "您哪裡不舒服？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ich habe seit drei Tagen Halsschmerzen.",
+     "zh": "我喉嚨痛三天了。"
+    },
+    {
+     "speaker": "A",
+     "de": "Haben Sie auch Fieber?",
+     "zh": "您也有發燒嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ja, gestern Abend hatte ich 38 Grad.",
+     "zh": "有，昨晚燒到 38 度。"
+    },
+    {
+     "speaker": "A",
+     "de": "Machen Sie bitte den Mund auf.",
+     "zh": "請張開嘴巴。"
+    },
+    {
+     "speaker": "A",
+     "de": "Ihr Hals ist sehr rot. Das ist eine Erkältung.",
+     "zh": "您的喉嚨很紅，是感冒。"
+    },
+    {
+     "speaker": "A",
+     "de": "Ich schreibe Ihnen ein Rezept.",
+     "zh": "我開處方給您。"
+    },
+    {
+     "speaker": "B",
+     "de": "Brauche ich auch eine Krankmeldung?",
+     "zh": "我也需要病假證明嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ja, ich schreibe Sie bis Freitag krank.",
+     "zh": "好，我開給您到星期五。"
+    }
+   ]
+  },
+  {
+   "id": "dd-a2-return",
+   "emoji": "🔁",
+   "title": "退換貨",
+   "scene": "買的鞋子太小要換",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Guten Tag, ich habe gestern diese Schuhe gekauft.",
+     "zh": "您好，我昨天買了這雙鞋。"
+    },
+    {
+     "speaker": "B",
+     "de": "Gibt es ein Problem?",
+     "zh": "有什麼問題嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Sie sind leider zu klein. Kann ich sie umtauschen?",
+     "zh": "可惜太小了。可以換嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Haben Sie den Kassenbon dabei?",
+     "zh": "您有帶收據嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ja, hier bitte.",
+     "zh": "有，在這裡。"
+    },
+    {
+     "speaker": "B",
+     "de": "Welche Größe brauchen Sie?",
+     "zh": "您需要幾號？"
+    },
+    {
+     "speaker": "A",
+     "de": "Größe 42, bitte.",
+     "zh": "請給我 42 號。"
+    },
+    {
+     "speaker": "B",
+     "de": "Moment, ich schaue im Lager nach.",
+     "zh": "請稍等，我去倉庫看看。"
+    },
+    {
+     "speaker": "B",
+     "de": "Hier sind sie. Probieren Sie sie an.",
+     "zh": "在這裡，您試穿看看。"
+    },
+    {
+     "speaker": "A",
+     "de": "Die passen perfekt. Vielen Dank!",
+     "zh": "剛剛好，非常感謝！"
+    }
+   ]
+  },
+  {
+   "id": "dd-a2-holiday",
+   "emoji": "🏖️",
+   "title": "聊假期",
+   "scene": "開學後聊暑假",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Wie war dein Urlaub?",
+     "zh": "你的假期怎麼樣？"
+    },
+    {
+     "speaker": "B",
+     "de": "Super! Ich war zwei Wochen in Italien.",
+     "zh": "超棒！我在義大利待了兩週。"
+    },
+    {
+     "speaker": "A",
+     "de": "Wo warst du genau?",
+     "zh": "你去了哪裡？"
+    },
+    {
+     "speaker": "B",
+     "de": "Zuerst in Rom, dann sind wir nach Florenz gefahren.",
+     "zh": "先去羅馬，然後去了佛羅倫斯。"
+    },
+    {
+     "speaker": "A",
+     "de": "Und wie war das Wetter?",
+     "zh": "天氣怎麼樣？"
+    },
+    {
+     "speaker": "B",
+     "de": "Es war sehr heiß, fast 35 Grad.",
+     "zh": "非常熱，快 35 度。"
+    },
+    {
+     "speaker": "A",
+     "de": "Was hat dir am besten gefallen?",
+     "zh": "你最喜歡什麼？"
+    },
+    {
+     "speaker": "B",
+     "de": "Das Essen! Ich habe jeden Tag Pizza gegessen.",
+     "zh": "食物！我每天都吃披薩。"
+    },
+    {
+     "speaker": "A",
+     "de": "Das klingt toll. Nächstes Jahr fahre ich auch hin.",
+     "zh": "聽起來好棒，我明年也要去。"
+    }
+   ]
+  },
+  {
+   "id": "dd-a2-phone",
+   "emoji": "📞",
+   "title": "預約時間",
+   "scene": "打電話到美髮店預約",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Friseursalon Schmidt, guten Tag.",
+     "zh": "Schmidt 美髮沙龍，您好。"
+    },
+    {
+     "speaker": "B",
+     "de": "Guten Tag, ich möchte einen Termin vereinbaren.",
+     "zh": "您好，我想預約。"
+    },
+    {
+     "speaker": "A",
+     "de": "Gern. Wann passt es Ihnen?",
+     "zh": "好的，您什麼時候方便？"
+    },
+    {
+     "speaker": "B",
+     "de": "Geht es am Donnerstag am Nachmittag?",
+     "zh": "星期四下午可以嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Am Donnerstag um 15 Uhr ist noch etwas frei.",
+     "zh": "星期四下午三點還有空檔。"
+    },
+    {
+     "speaker": "B",
+     "de": "Das passt mir gut.",
+     "zh": "這時間很好。"
+    },
+    {
+     "speaker": "A",
+     "de": "Was möchten Sie machen lassen?",
+     "zh": "您想做什麼？"
+    },
+    {
+     "speaker": "B",
+     "de": "Nur Haare schneiden, bitte.",
+     "zh": "只要剪頭髮。"
+    },
+    {
+     "speaker": "A",
+     "de": "Alles klar. Wie ist Ihr Name?",
+     "zh": "沒問題。請問大名？"
+    },
+    {
+     "speaker": "B",
+     "de": "Yamamoto. Vielen Dank, bis Donnerstag!",
+     "zh": "山本。謝謝，星期四見！"
+    }
+   ]
+  },
+  {
+   "id": "dd-a2-colleague",
+   "emoji": "💼",
+   "title": "和同事聊天",
+   "scene": "午休時間在茶水間",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Na, wie war dein Wochenende?",
+     "zh": "嘿，週末過得怎樣？"
+    },
+    {
+     "speaker": "B",
+     "de": "Ganz ruhig. Ich habe meine Eltern besucht.",
+     "zh": "很平靜，我去看了我爸媽。"
+    },
+    {
+     "speaker": "A",
+     "de": "Schön! Ich bin mit Freunden wandern gegangen.",
+     "zh": "不錯！我和朋友去健行了。"
+    },
+    {
+     "speaker": "B",
+     "de": "Bei dem Wetter? Es hat doch geregnet.",
+     "zh": "那種天氣？不是下雨嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ja, aber erst am Nachmittag.",
+     "zh": "是啊，但下午才下。"
+    },
+    {
+     "speaker": "B",
+     "de": "Sag mal, kommst du heute zur Besprechung?",
+     "zh": "對了，你今天會來開會嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ja, um zwei, oder?",
+     "zh": "會，兩點對吧？"
+    },
+    {
+     "speaker": "B",
+     "de": "Nein, sie wurde auf drei Uhr verschoben.",
+     "zh": "不是，延到三點了。"
+    },
+    {
+     "speaker": "A",
+     "de": "Gut, dass du es mir sagst!",
+     "zh": "還好你跟我說！"
+    }
+   ]
+  },
+  {
+   "id": "dd-a2-bank",
+   "emoji": "🏦",
+   "title": "開銀行帳戶",
+   "scene": "在銀行開戶",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Ich möchte ein Girokonto eröffnen.",
+     "zh": "我想開一個活期帳戶。"
+    },
+    {
+     "speaker": "B",
+     "de": "Gern. Haben Sie Ihren Pass und Ihre Meldebescheinigung dabei?",
+     "zh": "好的。您有帶護照和住址登記證明嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ja, hier sind sie.",
+     "zh": "有，在這裡。"
+    },
+    {
+     "speaker": "B",
+     "de": "Möchten Sie auch eine Kreditkarte?",
+     "zh": "您也需要信用卡嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Nein, eine Bankkarte reicht mir.",
+     "zh": "不用，金融卡就夠了。"
+    },
+    {
+     "speaker": "B",
+     "de": "Das Konto kostet fünf Euro im Monat.",
+     "zh": "帳戶每月五歐元。"
+    },
+    {
+     "speaker": "A",
+     "de": "Gibt es auch ein kostenloses Konto?",
+     "zh": "有沒有免費的帳戶？"
+    },
+    {
+     "speaker": "B",
+     "de": "Für Studenten ja. Sind Sie Student?",
+     "zh": "學生有。您是學生嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Ja, ich studiere an der Uni Köln.",
+     "zh": "是，我在科隆大學讀書。"
+    }
+   ]
+  },
+  {
+   "id": "dd-a2-party",
+   "emoji": "🎉",
+   "title": "生日派對邀請",
+   "scene": "邀請朋友來生日派對",
+   "lines": [
+    {
+     "speaker": "A",
+     "de": "Ich feiere am Freitag meinen Geburtstag. Hast du Lust zu kommen?",
+     "zh": "我星期五慶生，你想來嗎？"
+    },
+    {
+     "speaker": "B",
+     "de": "Gern! Wo feierst du?",
+     "zh": "好啊！在哪裡慶祝？"
+    },
+    {
+     "speaker": "A",
+     "de": "Bei mir zu Hause, ab acht Uhr.",
+     "zh": "在我家，八點開始。"
+    },
+    {
+     "speaker": "B",
+     "de": "Soll ich etwas mitbringen?",
+     "zh": "要我帶什麼嗎？"
+    },
+    {
+     "speaker": "A",
+     "de": "Vielleicht einen Salat oder Getränke.",
+     "zh": "也許帶個沙拉或飲料。"
+    },
+    {
+     "speaker": "B",
+     "de": "Kein Problem, ich mache einen Nudelsalat.",
+     "zh": "沒問題，我做義大利麵沙拉。"
+    },
+    {
+     "speaker": "A",
+     "de": "Prima! Du kannst auch deinen Freund mitbringen.",
+     "zh": "太好了！你也可以帶男朋友來。"
+    },
+    {
+     "speaker": "B",
+     "de": "Danke, ich frage ihn.",
+     "zh": "謝謝，我問問他。"
+    }
+   ]
+  }
+ ]
+}
