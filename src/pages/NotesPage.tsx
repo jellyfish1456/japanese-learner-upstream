@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import CopyButton from "../components/CopyButton";
 import Furigana from "../components/Furigana";
 import SpeakButton from "../components/SpeakButton";
-import { notesFor, type NoteItem, type NoteLang } from "../data/notes";
+import { loadNoteStars, notesFor, toggleNoteStar, type NoteItem, type NoteLang } from "../data/notes";
 
 const PER_PAGE = 20;
 
@@ -31,9 +31,9 @@ function Pager({ page, pages, go }: { page: number; pages: number; go: (p: numbe
   );
 }
 
-function ItemRow({ it, lang }: { it: NoteItem; lang: NoteLang }) {
+function ItemRow({ it, lang, starred, onStar }: { it: NoteItem; lang: NoteLang; starred: boolean; onStar: () => void }) {
   return (
-    <div className="px-4 py-3">
+    <div className={`px-4 py-3 ${starred ? "bg-amber-50/60 dark:bg-amber-900/10" : ""}`}>
       <div className="flex items-start gap-2">
         <div className="flex-1 min-w-0">
           {it.tag && <span className="inline-block mb-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">{it.tag}</span>}
@@ -44,6 +44,14 @@ function ItemRow({ it, lang }: { it: NoteItem; lang: NoteLang }) {
           <div className="text-base text-gray-700 dark:text-gray-200">{it.zh}</div>
           {it.note && <div className="mt-1 text-sm text-amber-700 dark:text-amber-300 whitespace-pre-line">💡 {it.note}</div>}
         </div>
+        <button
+          onClick={onStar}
+          aria-label={starred ? "取消星號" : "加星號"}
+          title={starred ? "取消星號" : "還不熟，加星號多複習"}
+          className={`p-1.5 text-xl leading-none tap-active ${starred ? "text-amber-400" : "text-gray-300 dark:text-gray-600"}`}
+        >
+          {starred ? "★" : "☆"}
+        </button>
         <SpeakButton text={it.text} lang={lang} />
         {lang === "ja" && <CopyButton text={it.text} />}
       </div>
@@ -70,6 +78,9 @@ export default function NotesPage() {
   const total = batches.reduce((n, b) => n + b.items.length, 0);
 
   const [page, setPage] = useState(0);
+  const [stars, setStars] = useState(() => loadNoteStars());
+  const [onlyStar, setOnlyStar] = useState(false);
+  const starCount = useMemo(() => batches.reduce((n, b) => n + b.items.filter((it) => stars.has(it.id)).length, 0), [batches, stars]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -77,11 +88,16 @@ export default function NotesPage() {
 
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
-    if (!s) return batches;
+    if (!s && !onlyStar) return batches;
     return batches
-      .map((b) => ({ ...b, items: b.items.filter((it) => [it.text, it.reading, it.zh, it.note, it.ex, it.exZh, it.tag].some((x) => x?.toLowerCase().includes(s))) }))
+      .map((b) => ({
+        ...b,
+        items: b.items.filter(
+          (it) => (!onlyStar || stars.has(it.id)) && (!s || [it.text, it.reading, it.zh, it.note, it.ex, it.exZh, it.tag].some((x) => x?.toLowerCase().includes(s))),
+        ),
+      }))
       .filter((b) => b.items.length > 0);
-  }, [batches, q]);
+  }, [batches, q, onlyStar, stars]);
 
   // Flatten to (batch, item) so pages hold exactly PER_PAGE items, then regroup by batch for display.
   const flat = useMemo(() => shown.flatMap((b) => b.items.map((it, i) => ({ b, it, n: i + 1 }))), [shown]);
@@ -142,7 +158,27 @@ export default function NotesPage() {
               🗣️ 特訓
             </button>
           </div>
-          {flat.length === 0 && <p className="mt-8 text-center text-gray-400">找不到符合的筆記</p>}
+          <div className="mt-2 flex items-center gap-2">
+            <button
+              onClick={() => {
+                setOnlyStar((v) => !v);
+                setPage(0);
+              }}
+              className={`px-3 py-1.5 rounded-full text-sm font-bold tap-active border ${onlyStar ? "bg-amber-400 border-amber-400 text-white" : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"}`}
+            >
+              ★ 只看星號 {starCount}
+            </button>
+            {starCount > 0 && (
+              <button
+                onClick={() => navigate(`/drill/session?lang=${lang}&level=${lang === "ja" ? "N5" : "A1"}&topic=note-star-${lang}&mode=speak`)}
+                className="px-3 py-1.5 rounded-full text-sm font-bold tap-active bg-gradient-to-r from-amber-400 to-orange-500 text-white"
+              >
+                ⭐ 複習星號
+              </button>
+            )}
+            {starCount === 0 && <span className="text-xs text-gray-400">還不熟的按 ☆ 加星號，就能集中複習</span>}
+          </div>
+          {flat.length === 0 && <p className="mt-8 text-center text-gray-400">{onlyStar && !q.trim() ? "還沒有星號筆記，按 ☆ 加入" : "找不到符合的筆記"}</p>}
           {pages > 1 && (
             <p className="mt-3 text-xs text-center text-gray-400 tabular-nums">
               第 {cur + 1} / {pages} 頁・第 {cur * PER_PAGE + 1}–{Math.min((cur + 1) * PER_PAGE, flat.length)} 條（共 {flat.length} 條）
@@ -158,7 +194,7 @@ export default function NotesPage() {
               </div>
               <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 divide-y divide-gray-100 dark:divide-gray-700">
                 {rows.map(({ it }) => (
-                  <ItemRow key={it.id} it={it} lang={lang} />
+                  <ItemRow key={it.id} it={it} lang={lang} starred={stars.has(it.id)} onStar={() => setStars(toggleNoteStar(it.id))} />
                 ))}
               </div>
             </div>

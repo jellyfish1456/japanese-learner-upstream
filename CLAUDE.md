@@ -179,6 +179,7 @@ data/
 - One file per batch: `data/notes/{YYYYMMDD}-{n}.json` = `{ id, date, lang: "ja"|"de", title, source?, items: [{ id, text, reading?, zh, note?, ex?, exZh?, tag? }] }` (`src/data/notes.ts`). Item ids `{batchId}-{n}`, permanent. Keep the user's own wording; fix obvious typos, add 繁中 `zh`, a short `note` if the notebook has an explanation, and an example sentence when helpful. `tag`: 單字 / 文法 / 句型 / 片語 / 發音…
 - A notebook organised by week → one batch per week (`20261205-1` 第1週 … `-4` 第4週); numbering continues from the user's notebook. Done so far: IMG_3970 (Japanese, weeks 1–4, 156 items; week 1 item 19 was hidden by a hand — ask the user if they resend it).
 - `/notes` is paginated: 20 items per page across batches (`PER_PAGE` in NotesPage.tsx), batch header repeats with the item range when a batch spans pages; page resets on search / language switch and scrolls to top.
+- ⭐ stars: ☆/★ per item, stored as item ids in localStorage `jp-learner:note-stars` (`loadNoteStars`/`toggleNoteStar` in notes.ts). 「★ 只看星號」 filter; 「⭐ 複習星號」 → drill `topic=note-star-{lang}` (buildQueue in DrillSessionPage filters the note topic to starred items + their examples).
 - Notes automatically become drill topic `note-{lang}` (📒 我的筆記, first level, group "speak").
 - After adding: German → `npm run audio:collect && npm run audio:generate`. Japanese → `npm run furigana`.
 

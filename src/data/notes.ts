@@ -40,3 +40,26 @@ export const NOTE_BATCHES: NoteBatch[] = Object.values(files).sort((a, b) => b.d
 export function notesFor(lang: NoteLang): NoteBatch[] {
   return NOTE_BATCHES.filter((b) => b.lang === lang);
 }
+
+// ── ⭐ stars: items the user still finds hard, for extra review ───────────────
+const STAR_KEY = "jp-learner:note-stars";
+
+export function loadNoteStars(): Set<string> {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(STAR_KEY) ?? "[]"));
+  } catch {
+    return new Set();
+  }
+}
+
+export function toggleNoteStar(id: string): Set<string> {
+  const s = loadNoteStars();
+  if (s.has(id)) s.delete(id);
+  else s.add(id);
+  try {
+    localStorage.setItem(STAR_KEY, JSON.stringify([...s]));
+  } catch {
+    /* ignore */
+  }
+  return s;
+}
