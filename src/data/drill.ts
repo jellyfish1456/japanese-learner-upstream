@@ -5,6 +5,7 @@ import { getGermanDialogues } from "./germanDialogues";
 import { getGermanLessons } from "./germanGrammar";
 import { GOETHE } from "./germanGoethe";
 import { TRAVEL } from "./germanTravel";
+import { notesFor } from "./notes";
 import { getGermanVocab, KIND_LABEL, type GermanWord } from "./germanVocab";
 
 export interface DrillSentence {
@@ -199,7 +200,7 @@ export const TOPIC_GROUPS: { id: TopicGroup; label: string }[] = [
 ];
 
 export function topicGroup(topicId: string): TopicGroup {
-  if (topicId.startsWith("sp-") || topicId.startsWith("gt-")) return "speak";
+  if (topicId.startsWith("sp-") || topicId.startsWith("gt-") || topicId.startsWith("note-")) return "speak";
   if (topicId.startsWith("gx-") || topicId.startsWith("dgx-")) return "grammar";
   if (topicId.startsWith("vx-") || topicId.startsWith("dvx-")) return "vocab";
   if (topicId.startsWith("de-") || topicId.startsWith("trv-")) return "life";
@@ -208,8 +209,24 @@ export function topicGroup(topicId: string): TopicGroup {
 
 const CACHE: Partial<Record<Lang, DrillLevel[]>> = {};
 
+/** The user's own notes (data/notes) as one topic at the first level. IDs: note-{itemId}[-ex]. */
+function notesTopic(lang: Lang): DrillTopic {
+  const sentences: DrillSentence[] = [];
+  for (const b of [...notesFor(lang)].reverse())
+    for (const it of b.items) {
+      sentences.push({ id: `note-${it.id}`, text: it.text, zh: it.zh });
+      if (it.ex && it.exZh) sentences.push({ id: `note-${it.id}-ex`, text: it.ex, zh: it.exZh });
+    }
+  return { id: `note-${lang}`, emoji: "📒", title: "我的筆記", sentences };
+}
+
 export function getDrillLevels(lang: Lang): DrillLevel[] {
-  if (!CACHE[lang]) CACHE[lang] = lang === "ja" ? buildJapanese() : buildGerman();
+  if (!CACHE[lang]) {
+    const levels = lang === "ja" ? buildJapanese() : buildGerman();
+    const notes = notesTopic(lang);
+    if (notes.sentences.length > 0 && levels[0]) levels[0].topics.unshift(notes);
+    CACHE[lang] = levels;
+  }
   return CACHE[lang]!;
 }
 

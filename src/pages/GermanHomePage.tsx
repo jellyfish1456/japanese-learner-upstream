@@ -92,6 +92,7 @@ function ExamBlock() {
 }
 
 export default function GermanHomePage() {
+  const navigate = useNavigate();
   return (
     <div className="pb-8">
       <StreakBar />
@@ -107,6 +108,20 @@ export default function GermanHomePage() {
       </div>
 
       <ExamBlock />
+
+      <div className="mt-4">
+      <button
+        onClick={() => navigate("/notes?lang=de")}
+        className="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-4 flex items-center gap-3 tap-active shadow-sm"
+      >
+        <span className="text-3xl">📒</span>
+        <span className="text-left flex-1 min-w-0">
+          <span className="block font-bold text-gray-900 dark:text-gray-50">我的筆記</span>
+          <span className="block text-xs text-gray-500 dark:text-gray-400">手寫筆記整理成一條一條，可聽、可複製、可特訓</span>
+        </span>
+        <span className="text-gray-400">›</span>
+      </button>
+      </div>
 
       {GERMAN_GROUPS.map((g) => (
         <div key={g.title} className="mt-8">

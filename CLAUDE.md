@@ -25,7 +25,7 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-15`
+- **Current version**: `CH20261205-16`
 - Do this automatically — user will never need to ask.
 
 ---
@@ -172,6 +172,13 @@ data/
 - **After adding or changing any German text, regenerate audio before pushing:** `npm run audio:collect && npm run audio:generate` (needs `pip install edge-tts` + ffmpeg; skips existing files, deletes stale ones). `scripts/de-audio/collect.ts` walks all German data modules + dynamic strings (gender "der Tisch", verb quiz "du gehst / ich bin gegangen", cloze full sentences, script lines per speaker). If you add a new German data module or a new dynamically built spoken string, add it to the collector.
 - Workbox caches `/audio/de/` CacheFirst at runtime (not precached).
 - German `SpeakButton` also renders a `CopyButton` (tap to copy, ✓ feedback). `CopyButton` is used in drill, listening, Goethe transcripts.
+
+### 筆記整理專區 (user's own notes) — `/notes?lang=ja|de`
+- The user sends photos/videos of handwritten notes; Claude turns them into items and **appends** a new batch file. Never rewrite or renumber old batches.
+- Video → frames: `ffmpeg -i note.mov -vf "fps=1/2,scale=1280:-1" frames/%03d.jpg`, read frames, dedupe items that appear in several frames.
+- One file per batch: `data/notes/{YYYYMMDD}-{n}.json` = `{ id, date, lang: "ja"|"de", title, source?, items: [{ id, text, reading?, zh, note?, ex?, exZh?, tag? }] }` (`src/data/notes.ts`). Item ids `{batchId}-{n}`, permanent. Keep the user's own wording; fix obvious typos, add 繁中 `zh`, a short `note` if the notebook has an explanation, and an example sentence when helpful. `tag`: 單字 / 文法 / 句型 / 片語 / 發音…
+- Notes automatically become drill topic `note-{lang}` (📒 我的筆記, first level, group "speak").
+- After adding: German → `npm run audio:collect && npm run audio:generate`. Japanese → `npm run furigana`.
 
 ### Japanese learner experience
 - `/kana` (`KanaPage`, data `src/data/kana.ts`): 五十音 chart (清音/濁音/拗音, hiragana/katakana), tap to hear, 10-question quiz; progress per character in `jp-learner:kana` (≥2 correct in a row = learned, green).

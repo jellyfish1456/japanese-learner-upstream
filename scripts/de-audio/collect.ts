@@ -12,6 +12,7 @@ import { GRAMMAR_TABLES } from "../../src/data/germanTables";
 import { TRAVEL } from "../../src/data/germanTravel";
 import { getGermanVocab } from "../../src/data/germanVocab";
 import { EXAMS } from "../../src/data/goethe";
+import { notesFor } from "../../src/data/notes";
 import { audioName, DE_DEFAULT_VOICE, normalizeDe, voiceForSpeaker } from "../../src/lib/deAudio";
 
 interface Verb {
@@ -57,6 +58,7 @@ walk(GRAMMAR_TABLES);
 walk(TRAVEL);
 walk(GOETHE);
 walk(getDrillLevels("de"));
+walk(notesFor("de").map((b) => b.items.map((i) => ({ text: i.text, ex: i.ex }))));
 walk(EXAMS.map((e) => ({ teile: e.teile.map((t) => ({ shared: t.shared, items: t.items.map((i) => ({ q: i.q, text: i.text })) })), writing: e.writing, speaking: e.speaking })));
 
 // Gender trainer: "der Tisch"

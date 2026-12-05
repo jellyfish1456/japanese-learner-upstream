@@ -4,12 +4,18 @@
  */
 import { writeFileSync } from "node:fs";
 import { getDrillLevels } from "../../src/data/drill";
+import { notesFor } from "../../src/data/notes";
 
 const lessons = import.meta.glob<{ examples: { ja: string }[] }[]>("../../data/grammar-lessons/*.json", { eager: true, import: "default" });
 
 const texts = new Set<string>();
 for (const l of getDrillLevels("ja")) for (const t of l.topics) for (const s of t.sentences) texts.add(s.text);
 for (const f of Object.values(lessons)) for (const g of f) for (const e of g.examples) texts.add(e.ja);
+
+for (const b of notesFor("ja")) for (const it of b.items) {
+  texts.add(it.text);
+  if (it.ex) texts.add(it.ex);
+}
 
 writeFileSync("scripts/furigana/texts.json", JSON.stringify([...texts]));
 console.log(`${texts.size} Japanese sentences`);
