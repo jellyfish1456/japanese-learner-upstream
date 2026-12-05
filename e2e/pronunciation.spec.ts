@@ -137,6 +137,8 @@ test.describe("Pronunciation – card state before/after flip", () => {
 
 test.describe("Pronunciation – speech synthesis integration", () => {
   test.beforeEach(async ({ page }) => {
+    // Fixture words have no pre-generated MP3 → speak() falls back to browser TTS.
+    await page.route("**/audio/ja/**", (route) => route.abort());
     await mockSpeechSynthesis(page);
     await startVocabSession(page);
   });
@@ -145,14 +147,17 @@ test.describe("Pronunciation – speech synthesis integration", () => {
     await flipCard(page);
     await backSpeakBtn(page).click();
 
-    const spoken = await page.evaluate(
-      () =>
-        (window as unknown as Record<string, unknown>).__spokenTexts as Array<{
-          text: string;
-          lang: string;
-        }>,
-    );
-    expect(spoken).toHaveLength(1);
+    // The fallback runs asynchronously after the MP3 fails to load.
+    const getSpoken = () =>
+      page.evaluate(
+        () =>
+          (window as unknown as Record<string, unknown>).__spokenTexts as Array<{
+            text: string;
+            lang: string;
+          }>,
+      );
+    await expect.poll(async () => (await getSpoken()).length).toBe(1);
+    const spoken = await getSpoken();
     expect(spoken[0].lang).toBe("ja-JP");
   });
 
@@ -160,14 +165,17 @@ test.describe("Pronunciation – speech synthesis integration", () => {
     await flipCard(page);
     await backSpeakBtn(page).click();
 
-    const spoken = await page.evaluate(
-      () =>
-        (window as unknown as Record<string, unknown>).__spokenTexts as Array<{
-          text: string;
-          lang: string;
-        }>,
-    );
-    expect(spoken).toHaveLength(1);
+    // The fallback runs asynchronously after the MP3 fails to load.
+    const getSpoken = () =>
+      page.evaluate(
+        () =>
+          (window as unknown as Record<string, unknown>).__spokenTexts as Array<{
+            text: string;
+            lang: string;
+          }>,
+      );
+    await expect.poll(async () => (await getSpoken()).length).toBe(1);
+    const spoken = await getSpoken();
     expect(FIXTURE_JAPANESE).toContain(spoken[0].text);
   });
 
