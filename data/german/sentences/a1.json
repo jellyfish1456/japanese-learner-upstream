@@ -1,0 +1,704 @@
+{
+ "level": "A1",
+ "topics": [
+  {
+   "id": "de-a1-greet",
+   "emoji": "👋",
+   "title": "打招呼・自我介紹",
+   "sentences": [
+    {
+     "id": "de-a1-greet-01",
+     "text": "Hallo, ich heiße Chris.",
+     "zh": "你好，我叫 Chris。"
+    },
+    {
+     "id": "de-a1-greet-02",
+     "text": "Wie heißen Sie?",
+     "zh": "請問您叫什麼名字？"
+    },
+    {
+     "id": "de-a1-greet-03",
+     "text": "Woher kommst du?",
+     "zh": "你從哪裡來？"
+    },
+    {
+     "id": "de-a1-greet-04",
+     "text": "Ich komme aus Taiwan.",
+     "zh": "我來自台灣。"
+    },
+    {
+     "id": "de-a1-greet-05",
+     "text": "Ich wohne in Taipeh.",
+     "zh": "我住在台北。"
+    },
+    {
+     "id": "de-a1-greet-06",
+     "text": "Was sind Sie von Beruf?",
+     "zh": "您的職業是什麼？"
+    },
+    {
+     "id": "de-a1-greet-07",
+     "text": "Ich bin Ingenieur.",
+     "zh": "我是工程師。"
+    },
+    {
+     "id": "de-a1-greet-08",
+     "text": "Ich lerne seit drei Monaten Deutsch.",
+     "zh": "我學德文三個月了。"
+    },
+    {
+     "id": "de-a1-greet-09",
+     "text": "Wie geht es Ihnen?",
+     "zh": "您好嗎？"
+    },
+    {
+     "id": "de-a1-greet-10",
+     "text": "Danke, gut. Und Ihnen?",
+     "zh": "謝謝，很好。您呢？"
+    },
+    {
+     "id": "de-a1-greet-11",
+     "text": "Freut mich!",
+     "zh": "很高興認識你！"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-family",
+   "emoji": "👨‍👩‍👧",
+   "title": "家人",
+   "sentences": [
+    {
+     "id": "de-a1-family-01",
+     "text": "Ich habe einen Bruder und eine Schwester.",
+     "zh": "我有一個兄弟和一個姊妹。"
+    },
+    {
+     "id": "de-a1-family-02",
+     "text": "Meine Mutter ist Lehrerin.",
+     "zh": "我媽媽是老師。"
+    },
+    {
+     "id": "de-a1-family-03",
+     "text": "Mein Vater arbeitet bei einer Bank.",
+     "zh": "我爸爸在銀行工作。"
+    },
+    {
+     "id": "de-a1-family-04",
+     "text": "Hast du Kinder?",
+     "zh": "你有小孩嗎？"
+    },
+    {
+     "id": "de-a1-family-05",
+     "text": "Ja, ich habe eine Tochter.",
+     "zh": "有，我有一個女兒。"
+    },
+    {
+     "id": "de-a1-family-06",
+     "text": "Sie ist fünf Jahre alt.",
+     "zh": "她五歲。"
+    },
+    {
+     "id": "de-a1-family-07",
+     "text": "Ich bin verheiratet.",
+     "zh": "我已婚。"
+    },
+    {
+     "id": "de-a1-family-08",
+     "text": "Mein Freund wohnt in Berlin.",
+     "zh": "我的朋友住在柏林。"
+    },
+    {
+     "id": "de-a1-family-09",
+     "text": "Wie alt bist du?",
+     "zh": "你幾歲？"
+    },
+    {
+     "id": "de-a1-family-10",
+     "text": "Ich bin dreißig Jahre alt.",
+     "zh": "我三十歲。"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-time",
+   "emoji": "🕐",
+   "title": "時間・日期",
+   "sentences": [
+    {
+     "id": "de-a1-time-01",
+     "text": "Wie spät ist es?",
+     "zh": "現在幾點？"
+    },
+    {
+     "id": "de-a1-time-02",
+     "text": "Es ist halb acht.",
+     "zh": "現在七點半。"
+    },
+    {
+     "id": "de-a1-time-03",
+     "text": "Wann beginnt der Kurs?",
+     "zh": "課程什麼時候開始？"
+    },
+    {
+     "id": "de-a1-time-04",
+     "text": "Der Kurs beginnt um neun Uhr.",
+     "zh": "課程九點開始。"
+    },
+    {
+     "id": "de-a1-time-05",
+     "text": "Heute ist Montag.",
+     "zh": "今天星期一。"
+    },
+    {
+     "id": "de-a1-time-06",
+     "text": "Am Wochenende habe ich Zeit.",
+     "zh": "我週末有空。"
+    },
+    {
+     "id": "de-a1-time-07",
+     "text": "Mein Geburtstag ist im Mai.",
+     "zh": "我的生日在五月。"
+    },
+    {
+     "id": "de-a1-time-08",
+     "text": "Ich stehe um sieben Uhr auf.",
+     "zh": "我七點起床。"
+    },
+    {
+     "id": "de-a1-time-09",
+     "text": "Haben Sie am Freitag Zeit?",
+     "zh": "您星期五有空嗎？"
+    },
+    {
+     "id": "de-a1-time-10",
+     "text": "Bis morgen!",
+     "zh": "明天見！"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-cafe",
+   "emoji": "☕",
+   "title": "咖啡廳・餐廳",
+   "sentences": [
+    {
+     "id": "de-a1-cafe-01",
+     "text": "Ich hätte gern einen Kaffee.",
+     "zh": "我想要一杯咖啡。"
+    },
+    {
+     "id": "de-a1-cafe-02",
+     "text": "Einen Tisch für zwei Personen, bitte.",
+     "zh": "麻煩兩位。"
+    },
+    {
+     "id": "de-a1-cafe-03",
+     "text": "Was möchten Sie trinken?",
+     "zh": "您想喝什麼？"
+    },
+    {
+     "id": "de-a1-cafe-04",
+     "text": "Ich nehme die Suppe.",
+     "zh": "我要湯。"
+    },
+    {
+     "id": "de-a1-cafe-05",
+     "text": "Ohne Zucker, bitte.",
+     "zh": "請不要加糖。"
+    },
+    {
+     "id": "de-a1-cafe-06",
+     "text": "Das schmeckt sehr gut!",
+     "zh": "這很好吃！"
+    },
+    {
+     "id": "de-a1-cafe-07",
+     "text": "Ist hier noch frei?",
+     "zh": "這裡有人坐嗎？"
+    },
+    {
+     "id": "de-a1-cafe-08",
+     "text": "Können wir bitte bezahlen?",
+     "zh": "我們可以結帳嗎？"
+    },
+    {
+     "id": "de-a1-cafe-09",
+     "text": "Zusammen oder getrennt?",
+     "zh": "一起付還是分開付？"
+    },
+    {
+     "id": "de-a1-cafe-10",
+     "text": "Getrennt, bitte.",
+     "zh": "麻煩分開付。"
+    },
+    {
+     "id": "de-a1-cafe-11",
+     "text": "Stimmt so.",
+     "zh": "不用找了。"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-shopping",
+   "emoji": "🛒",
+   "title": "購物",
+   "sentences": [
+    {
+     "id": "de-a1-shopping-01",
+     "text": "Was kostet das?",
+     "zh": "這個多少錢？"
+    },
+    {
+     "id": "de-a1-shopping-02",
+     "text": "Das ist zu teuer.",
+     "zh": "這太貴了。"
+    },
+    {
+     "id": "de-a1-shopping-03",
+     "text": "Ich suche eine Jacke.",
+     "zh": "我在找一件外套。"
+    },
+    {
+     "id": "de-a1-shopping-04",
+     "text": "Haben Sie das in Größe M?",
+     "zh": "這個有 M 號嗎？"
+    },
+    {
+     "id": "de-a1-shopping-05",
+     "text": "Kann ich das anprobieren?",
+     "zh": "我可以試穿嗎？"
+    },
+    {
+     "id": "de-a1-shopping-06",
+     "text": "Ich nehme das.",
+     "zh": "我要這個。"
+    },
+    {
+     "id": "de-a1-shopping-07",
+     "text": "Ich brauche ein Kilo Äpfel.",
+     "zh": "我需要一公斤蘋果。"
+    },
+    {
+     "id": "de-a1-shopping-08",
+     "text": "Wo finde ich Milch?",
+     "zh": "牛奶在哪裡？"
+    },
+    {
+     "id": "de-a1-shopping-09",
+     "text": "Kann ich mit Karte zahlen?",
+     "zh": "可以刷卡嗎？"
+    },
+    {
+     "id": "de-a1-shopping-10",
+     "text": "Brauchen Sie eine Tüte?",
+     "zh": "您需要袋子嗎？"
+    },
+    {
+     "id": "de-a1-shopping-11",
+     "text": "Nein danke, ich habe eine Tasche.",
+     "zh": "不用了，謝謝，我有帶袋子。"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-transport",
+   "emoji": "🚆",
+   "title": "問路・交通",
+   "sentences": [
+    {
+     "id": "de-a1-transport-01",
+     "text": "Entschuldigung, wo ist der Bahnhof?",
+     "zh": "不好意思，火車站在哪裡？"
+    },
+    {
+     "id": "de-a1-transport-02",
+     "text": "Gehen Sie geradeaus und dann links.",
+     "zh": "請直走然後左轉。"
+    },
+    {
+     "id": "de-a1-transport-03",
+     "text": "Ist das weit von hier?",
+     "zh": "離這裡遠嗎？"
+    },
+    {
+     "id": "de-a1-transport-04",
+     "text": "Nein, nur fünf Minuten zu Fuß.",
+     "zh": "不遠，走路只要五分鐘。"
+    },
+    {
+     "id": "de-a1-transport-05",
+     "text": "Ich möchte eine Fahrkarte nach München.",
+     "zh": "我想買一張到慕尼黑的車票。"
+    },
+    {
+     "id": "de-a1-transport-06",
+     "text": "Einfach oder hin und zurück?",
+     "zh": "單程還是來回？"
+    },
+    {
+     "id": "de-a1-transport-07",
+     "text": "Von welchem Gleis fährt der Zug?",
+     "zh": "火車從幾號月台出發？"
+    },
+    {
+     "id": "de-a1-transport-08",
+     "text": "Wann kommt der nächste Bus?",
+     "zh": "下一班公車什麼時候來？"
+    },
+    {
+     "id": "de-a1-transport-09",
+     "text": "Ich fahre mit der U-Bahn.",
+     "zh": "我搭地鐵。"
+    },
+    {
+     "id": "de-a1-transport-10",
+     "text": "Wo muss ich umsteigen?",
+     "zh": "我要在哪裡轉車？"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-hotel",
+   "emoji": "🏨",
+   "title": "住宿・飯店",
+   "sentences": [
+    {
+     "id": "de-a1-hotel-01",
+     "text": "Ich habe ein Zimmer reserviert.",
+     "zh": "我有訂房間。"
+    },
+    {
+     "id": "de-a1-hotel-02",
+     "text": "Mein Name ist Chen.",
+     "zh": "我姓陳。"
+    },
+    {
+     "id": "de-a1-hotel-03",
+     "text": "Ist das Frühstück inklusive?",
+     "zh": "有含早餐嗎？"
+    },
+    {
+     "id": "de-a1-hotel-04",
+     "text": "Wann gibt es Frühstück?",
+     "zh": "早餐是什麼時候？"
+    },
+    {
+     "id": "de-a1-hotel-05",
+     "text": "Wie ist das WLAN-Passwort?",
+     "zh": "Wi-Fi 密碼是什麼？"
+    },
+    {
+     "id": "de-a1-hotel-06",
+     "text": "Das WLAN funktioniert nicht.",
+     "zh": "Wi-Fi 不能用。"
+    },
+    {
+     "id": "de-a1-hotel-07",
+     "text": "Kann ich hier mein Gepäck lassen?",
+     "zh": "我可以把行李寄放在這裡嗎？"
+    },
+    {
+     "id": "de-a1-hotel-08",
+     "text": "Das Zimmer ist sehr schön.",
+     "zh": "房間很漂亮。"
+    },
+    {
+     "id": "de-a1-hotel-09",
+     "text": "Gibt es hier in der Nähe einen Supermarkt?",
+     "zh": "這附近有超市嗎？"
+    },
+    {
+     "id": "de-a1-hotel-10",
+     "text": "Ich möchte auschecken.",
+     "zh": "我要退房。"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-hobby",
+   "emoji": "🎾",
+   "title": "興趣・休閒",
+   "sentences": [
+    {
+     "id": "de-a1-hobby-01",
+     "text": "Was machst du gern?",
+     "zh": "你喜歡做什麼？"
+    },
+    {
+     "id": "de-a1-hobby-02",
+     "text": "Ich spiele gern Fußball.",
+     "zh": "我喜歡踢足球。"
+    },
+    {
+     "id": "de-a1-hobby-03",
+     "text": "Ich lese gern Bücher.",
+     "zh": "我喜歡看書。"
+    },
+    {
+     "id": "de-a1-hobby-04",
+     "text": "Ich höre oft Musik.",
+     "zh": "我常聽音樂。"
+    },
+    {
+     "id": "de-a1-hobby-05",
+     "text": "Ich koche nicht gern.",
+     "zh": "我不喜歡煮飯。"
+    },
+    {
+     "id": "de-a1-hobby-06",
+     "text": "Mein Hobby ist Fotografieren.",
+     "zh": "我的興趣是攝影。"
+    },
+    {
+     "id": "de-a1-hobby-07",
+     "text": "Spielst du ein Instrument?",
+     "zh": "你會演奏樂器嗎？"
+    },
+    {
+     "id": "de-a1-hobby-08",
+     "text": "Am Samstag gehe ich ins Kino.",
+     "zh": "星期六我要去看電影。"
+    },
+    {
+     "id": "de-a1-hobby-09",
+     "text": "Kommst du mit?",
+     "zh": "你要一起來嗎？"
+    },
+    {
+     "id": "de-a1-hobby-10",
+     "text": "Ja, gern!",
+     "zh": "好啊，樂意！"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-weather",
+   "emoji": "☀️",
+   "title": "天氣",
+   "sentences": [
+    {
+     "id": "de-a1-weather-01",
+     "text": "Wie ist das Wetter heute?",
+     "zh": "今天天氣如何？"
+    },
+    {
+     "id": "de-a1-weather-02",
+     "text": "Es ist sonnig und warm.",
+     "zh": "晴天而且很溫暖。"
+    },
+    {
+     "id": "de-a1-weather-03",
+     "text": "Es regnet.",
+     "zh": "在下雨。"
+    },
+    {
+     "id": "de-a1-weather-04",
+     "text": "Es ist sehr kalt.",
+     "zh": "很冷。"
+    },
+    {
+     "id": "de-a1-weather-05",
+     "text": "Morgen schneit es vielleicht.",
+     "zh": "明天也許會下雪。"
+    },
+    {
+     "id": "de-a1-weather-06",
+     "text": "Der Wind ist stark.",
+     "zh": "風很大。"
+    },
+    {
+     "id": "de-a1-weather-07",
+     "text": "Wie viel Grad sind es?",
+     "zh": "現在幾度？"
+    },
+    {
+     "id": "de-a1-weather-08",
+     "text": "Es sind zwanzig Grad.",
+     "zh": "二十度。"
+    },
+    {
+     "id": "de-a1-weather-09",
+     "text": "Im Sommer ist es in Taiwan sehr heiß.",
+     "zh": "台灣夏天很熱。"
+    },
+    {
+     "id": "de-a1-weather-10",
+     "text": "Nimm einen Regenschirm mit!",
+     "zh": "帶把傘吧！"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-daily",
+   "emoji": "🏠",
+   "title": "日常作息",
+   "sentences": [
+    {
+     "id": "de-a1-daily-01",
+     "text": "Ich dusche jeden Morgen.",
+     "zh": "我每天早上淋浴。"
+    },
+    {
+     "id": "de-a1-daily-02",
+     "text": "Ich frühstücke um halb acht.",
+     "zh": "我七點半吃早餐。"
+    },
+    {
+     "id": "de-a1-daily-03",
+     "text": "Ich fahre mit dem Fahrrad zur Arbeit.",
+     "zh": "我騎腳踏車上班。"
+    },
+    {
+     "id": "de-a1-daily-04",
+     "text": "Ich arbeite von neun bis fünf.",
+     "zh": "我從九點工作到五點。"
+    },
+    {
+     "id": "de-a1-daily-05",
+     "text": "Mittags esse ich in der Kantine.",
+     "zh": "中午我在員工餐廳吃飯。"
+    },
+    {
+     "id": "de-a1-daily-06",
+     "text": "Ich muss heute einkaufen.",
+     "zh": "我今天得去買東西。"
+    },
+    {
+     "id": "de-a1-daily-07",
+     "text": "Ich räume die Wohnung auf.",
+     "zh": "我在整理公寓。"
+    },
+    {
+     "id": "de-a1-daily-08",
+     "text": "Am Abend sehe ich fern.",
+     "zh": "晚上我看電視。"
+    },
+    {
+     "id": "de-a1-daily-09",
+     "text": "Ich gehe um elf Uhr ins Bett.",
+     "zh": "我十一點上床睡覺。"
+    },
+    {
+     "id": "de-a1-daily-10",
+     "text": "Sonntags schlafe ich lange.",
+     "zh": "星期天我會睡很晚。"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-health",
+   "emoji": "🤒",
+   "title": "身體不舒服",
+   "sentences": [
+    {
+     "id": "de-a1-health-01",
+     "text": "Ich bin krank.",
+     "zh": "我生病了。"
+    },
+    {
+     "id": "de-a1-health-02",
+     "text": "Mir geht es nicht gut.",
+     "zh": "我不太舒服。"
+    },
+    {
+     "id": "de-a1-health-03",
+     "text": "Ich habe Kopfschmerzen.",
+     "zh": "我頭痛。"
+    },
+    {
+     "id": "de-a1-health-04",
+     "text": "Mein Bauch tut weh.",
+     "zh": "我肚子痛。"
+    },
+    {
+     "id": "de-a1-health-05",
+     "text": "Ich habe Fieber.",
+     "zh": "我發燒了。"
+    },
+    {
+     "id": "de-a1-health-06",
+     "text": "Ich brauche einen Termin beim Arzt.",
+     "zh": "我需要預約看醫生。"
+    },
+    {
+     "id": "de-a1-health-07",
+     "text": "Wo ist die nächste Apotheke?",
+     "zh": "最近的藥局在哪裡？"
+    },
+    {
+     "id": "de-a1-health-08",
+     "text": "Ich bleibe heute zu Hause.",
+     "zh": "我今天待在家。"
+    },
+    {
+     "id": "de-a1-health-09",
+     "text": "Trink viel Wasser!",
+     "zh": "多喝水！"
+    },
+    {
+     "id": "de-a1-health-10",
+     "text": "Gute Besserung!",
+     "zh": "祝你早日康復！"
+    }
+   ]
+  },
+  {
+   "id": "de-a1-meet",
+   "emoji": "📅",
+   "title": "約見面",
+   "sentences": [
+    {
+     "id": "de-a1-meet-01",
+     "text": "Hast du heute Abend Zeit?",
+     "zh": "你今晚有空嗎？"
+    },
+    {
+     "id": "de-a1-meet-02",
+     "text": "Wollen wir zusammen essen gehen?",
+     "zh": "我們要不要一起去吃飯？"
+    },
+    {
+     "id": "de-a1-meet-03",
+     "text": "Gute Idee!",
+     "zh": "好主意！"
+    },
+    {
+     "id": "de-a1-meet-04",
+     "text": "Wann treffen wir uns?",
+     "zh": "我們幾點見？"
+    },
+    {
+     "id": "de-a1-meet-05",
+     "text": "Um sieben vor dem Kino.",
+     "zh": "七點在電影院前面。"
+    },
+    {
+     "id": "de-a1-meet-06",
+     "text": "Tut mir leid, ich habe keine Zeit.",
+     "zh": "抱歉，我沒空。"
+    },
+    {
+     "id": "de-a1-meet-07",
+     "text": "Vielleicht am Sonntag?",
+     "zh": "也許星期天？"
+    },
+    {
+     "id": "de-a1-meet-08",
+     "text": "Ich komme etwas später.",
+     "zh": "我會晚一點到。"
+    },
+    {
+     "id": "de-a1-meet-09",
+     "text": "Ich warte auf dich.",
+     "zh": "我等你。"
+    },
+    {
+     "id": "de-a1-meet-10",
+     "text": "Bis später!",
+     "zh": "待會見！"
+    }
+   ]
+  }
+ ]
+}

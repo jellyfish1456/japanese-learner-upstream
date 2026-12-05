@@ -31,6 +31,8 @@ import QuickQuizPage from "./pages/QuickQuizPage";
 import JlptPracticePage from "./pages/JlptPracticePage";
 import SpeakingPracticePage from "./pages/SpeakingPracticePage";
 import GermanComingSoonPage from "./pages/GermanComingSoonPage";
+import DrillHomePage from "./pages/DrillHomePage";
+import DrillSessionPage from "./pages/DrillSessionPage";
 
 export default function App() {
   return (
@@ -57,6 +59,8 @@ export default function App() {
           <Route path="/daily-practice" element={<DailyPracticePage />} />
           <Route path="/phrase-search" element={<PhraseSearchPage />} />
           <Route path="/quick-quiz" element={<QuickQuizPage />} />
+          <Route path="/drill" element={<DrillHomePage />} />
+          <Route path="/drill/session" element={<DrillSessionPage />} />
           <Route path="/speaking" element={<SpeakingPracticePage />} />
           <Route path="/speaking/:scenarioId" element={<SpeakingPracticePage />} />
           <Route path="/jlpt" element={<JlptPracticePage />} />

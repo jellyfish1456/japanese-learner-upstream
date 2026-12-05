@@ -284,6 +284,13 @@ function ScenarioDetail({
         ))}
       </div>
 
+      <button
+        onClick={() => navigate(`/drill/session?lang=ja&level=N4&topic=sp-${s.id}&mode=speak`)}
+        className="mt-3 w-full py-3 rounded-xl font-bold bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-300 border border-orange-200 dark:border-orange-800 tap-active"
+      >
+        🗣️ 先用短句特訓把這幾句練熟
+      </button>
+
       {/* Grammar */}
       <h3 className="mt-6 mb-2 text-sm font-semibold text-gray-500 dark:text-gray-400">📐 這個情境會用到的 N4 文法</h3>
       <div className="flex flex-wrap gap-2">

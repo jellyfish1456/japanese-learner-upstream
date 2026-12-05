@@ -1,0 +1,575 @@
+{
+ "level": "B1",
+ "topics": [
+  {
+   "id": "de-b1-opinion",
+   "emoji": "💭",
+   "title": "表達意見",
+   "sentences": [
+    {
+     "id": "de-b1-opinion-01",
+     "text": "Meiner Meinung nach sollten wir mehr Rad fahren.",
+     "zh": "我認為我們應該多騎腳踏車。"
+    },
+    {
+     "id": "de-b1-opinion-02",
+     "text": "Ich bin der Ansicht, dass Homeoffice viele Vorteile hat.",
+     "zh": "我的看法是在家工作有很多好處。"
+    },
+    {
+     "id": "de-b1-opinion-03",
+     "text": "Einerseits ist es praktisch, andererseits ist es teuer.",
+     "zh": "一方面很方便，另一方面很貴。"
+    },
+    {
+     "id": "de-b1-opinion-04",
+     "text": "Da stimme ich dir zu.",
+     "zh": "這點我同意你。"
+    },
+    {
+     "id": "de-b1-opinion-05",
+     "text": "Da bin ich anderer Meinung.",
+     "zh": "這點我有不同看法。"
+    },
+    {
+     "id": "de-b1-opinion-06",
+     "text": "Was hältst du davon?",
+     "zh": "你覺得這個怎麼樣？"
+    },
+    {
+     "id": "de-b1-opinion-07",
+     "text": "Das hängt davon ab, wie viel Zeit wir haben.",
+     "zh": "這要看我們有多少時間。"
+    },
+    {
+     "id": "de-b1-opinion-08",
+     "text": "Ich bin mir nicht sicher, ob das funktioniert.",
+     "zh": "我不確定這是否行得通。"
+    },
+    {
+     "id": "de-b1-opinion-09",
+     "text": "Das Problem ist, dass niemand Verantwortung übernehmen will.",
+     "zh": "問題是沒有人想承擔責任。"
+    },
+    {
+     "id": "de-b1-opinion-10",
+     "text": "Zusammenfassend kann man sagen, dass beide Seiten recht haben.",
+     "zh": "總結來說，雙方都有道理。"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-job",
+   "emoji": "🧑‍💼",
+   "title": "求職面試",
+   "sentences": [
+    {
+     "id": "de-b1-job-01",
+     "text": "Ich bewerbe mich um die Stelle als Softwareentwickler.",
+     "zh": "我應徵軟體工程師的職位。"
+    },
+    {
+     "id": "de-b1-job-02",
+     "text": "Ich habe drei Jahre Erfahrung in diesem Bereich.",
+     "zh": "我在這個領域有三年經驗。"
+    },
+    {
+     "id": "de-b1-job-03",
+     "text": "Meine Stärken sind Teamfähigkeit und Geduld.",
+     "zh": "我的優點是團隊合作能力和耐心。"
+    },
+    {
+     "id": "de-b1-job-04",
+     "text": "Warum möchten Sie bei uns arbeiten?",
+     "zh": "您為什麼想在我們公司工作？"
+    },
+    {
+     "id": "de-b1-job-05",
+     "text": "Ich interessiere mich besonders für internationale Projekte.",
+     "zh": "我對國際專案特別有興趣。"
+    },
+    {
+     "id": "de-b1-job-06",
+     "text": "Ich könnte ab dem ersten März anfangen.",
+     "zh": "我可以從三月一日開始上班。"
+    },
+    {
+     "id": "de-b1-job-07",
+     "text": "Wie sieht ein typischer Arbeitstag aus?",
+     "zh": "一般的工作日是什麼樣子？"
+    },
+    {
+     "id": "de-b1-job-08",
+     "text": "Gibt es Möglichkeiten zur Weiterbildung?",
+     "zh": "有進修的機會嗎？"
+    },
+    {
+     "id": "de-b1-job-09",
+     "text": "Ich freue mich auf Ihre Antwort.",
+     "zh": "期待您的回覆。"
+    },
+    {
+     "id": "de-b1-job-10",
+     "text": "Vielen Dank, dass Sie sich Zeit genommen haben.",
+     "zh": "謝謝您撥冗。"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-meeting",
+   "emoji": "📊",
+   "title": "職場會議",
+   "sentences": [
+    {
+     "id": "de-b1-meeting-01",
+     "text": "Lassen Sie uns mit dem ersten Punkt anfangen.",
+     "zh": "我們從第一點開始吧。"
+    },
+    {
+     "id": "de-b1-meeting-02",
+     "text": "Könnten Sie das kurz zusammenfassen?",
+     "zh": "您可以簡單總結一下嗎？"
+    },
+    {
+     "id": "de-b1-meeting-03",
+     "text": "Ich hätte dazu eine Frage.",
+     "zh": "關於這點我有個問題。"
+    },
+    {
+     "id": "de-b1-meeting-04",
+     "text": "Darf ich kurz etwas ergänzen?",
+     "zh": "我可以補充一下嗎？"
+    },
+    {
+     "id": "de-b1-meeting-05",
+     "text": "Wer ist dafür verantwortlich?",
+     "zh": "這由誰負責？"
+    },
+    {
+     "id": "de-b1-meeting-06",
+     "text": "Ich kümmere mich um die Präsentation.",
+     "zh": "簡報由我來負責。"
+    },
+    {
+     "id": "de-b1-meeting-07",
+     "text": "Leider haben wir das Budget überschritten.",
+     "zh": "可惜我們超出預算了。"
+    },
+    {
+     "id": "de-b1-meeting-08",
+     "text": "Wir sollten das Projekt bis Ende des Monats abschließen.",
+     "zh": "我們應該在月底前完成這個專案。"
+    },
+    {
+     "id": "de-b1-meeting-09",
+     "text": "Wir müssen eine Lösung finden, mit der alle zufrieden sind.",
+     "zh": "我們得找出一個讓大家都滿意的解決方案。"
+    },
+    {
+     "id": "de-b1-meeting-10",
+     "text": "Gut, dann machen wir es so.",
+     "zh": "好，那就這麼辦。"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-wish",
+   "emoji": "🌈",
+   "title": "假設與願望（虛擬式）",
+   "sentences": [
+    {
+     "id": "de-b1-wish-01",
+     "text": "Ich würde gern im Ausland studieren.",
+     "zh": "我很想出國留學。"
+    },
+    {
+     "id": "de-b1-wish-02",
+     "text": "Wenn ich mehr Zeit hätte, würde ich eine Weltreise machen.",
+     "zh": "如果我有更多時間，我會去環遊世界。"
+    },
+    {
+     "id": "de-b1-wish-03",
+     "text": "An deiner Stelle würde ich zum Arzt gehen.",
+     "zh": "如果我是你，我會去看醫生。"
+    },
+    {
+     "id": "de-b1-wish-04",
+     "text": "Wenn ich du wäre, würde ich das Angebot annehmen.",
+     "zh": "如果我是你，我會接受這個提議。"
+    },
+    {
+     "id": "de-b1-wish-05",
+     "text": "Hätten Sie vielleicht einen Moment Zeit?",
+     "zh": "您能撥一點時間嗎？"
+    },
+    {
+     "id": "de-b1-wish-06",
+     "text": "Könnten Sie mir einen Tipp geben?",
+     "zh": "您可以給我一些建議嗎？"
+    },
+    {
+     "id": "de-b1-wish-07",
+     "text": "Es wäre schön, wenn du mitkommen könntest.",
+     "zh": "如果你能一起來就太好了。"
+    },
+    {
+     "id": "de-b1-wish-08",
+     "text": "Ich hätte das früher machen sollen.",
+     "zh": "我應該早點做的。"
+    },
+    {
+     "id": "de-b1-wish-09",
+     "text": "Ich wünschte, ich könnte besser Deutsch sprechen.",
+     "zh": "真希望我德文能說得更好。"
+    },
+    {
+     "id": "de-b1-wish-10",
+     "text": "Das wäre eine gute Lösung.",
+     "zh": "這會是個好辦法。"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-complaint",
+   "emoji": "📢",
+   "title": "投訴與處理",
+   "sentences": [
+    {
+     "id": "de-b1-complaint-01",
+     "text": "Ich möchte mich über den Service beschweren.",
+     "zh": "我想投訴服務品質。"
+    },
+    {
+     "id": "de-b1-complaint-02",
+     "text": "Ich habe die Ware vor zwei Wochen bestellt, aber sie ist noch nicht angekommen.",
+     "zh": "我兩週前訂的貨到現在還沒到。"
+    },
+    {
+     "id": "de-b1-complaint-03",
+     "text": "Das Gerät funktioniert seit dem ersten Tag nicht richtig.",
+     "zh": "這台機器從第一天就不正常。"
+    },
+    {
+     "id": "de-b1-complaint-04",
+     "text": "Das ist schon das dritte Mal, dass das passiert.",
+     "zh": "這已經是第三次發生了。"
+    },
+    {
+     "id": "de-b1-complaint-05",
+     "text": "Könnten Sie das bitte so schnell wie möglich klären?",
+     "zh": "可以請您盡快處理嗎？"
+    },
+    {
+     "id": "de-b1-complaint-06",
+     "text": "Ich erwarte eine Rückerstattung.",
+     "zh": "我希望退款。"
+    },
+    {
+     "id": "de-b1-complaint-07",
+     "text": "Ich verstehe Ihren Ärger.",
+     "zh": "我理解您的不滿。"
+    },
+    {
+     "id": "de-b1-complaint-08",
+     "text": "Wir werden uns sofort darum kümmern.",
+     "zh": "我們會立刻處理。"
+    },
+    {
+     "id": "de-b1-complaint-09",
+     "text": "Als Entschädigung bekommen Sie einen Gutschein.",
+     "zh": "作為補償，您會得到一張禮券。"
+    },
+    {
+     "id": "de-b1-complaint-10",
+     "text": "Ich hoffe, dass so etwas nicht wieder vorkommt.",
+     "zh": "希望這種事不會再發生。"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-environment",
+   "emoji": "🌍",
+   "title": "環境",
+   "sentences": [
+    {
+     "id": "de-b1-environment-01",
+     "text": "Wir sollten weniger Plastik benutzen.",
+     "zh": "我們應該少用塑膠。"
+    },
+    {
+     "id": "de-b1-environment-02",
+     "text": "In Deutschland trennt man den Müll sehr genau.",
+     "zh": "在德國垃圾分類分得很細。"
+    },
+    {
+     "id": "de-b1-environment-03",
+     "text": "Ich fahre lieber mit dem Fahrrad, weil es umweltfreundlicher ist.",
+     "zh": "我比較喜歡騎腳踏車，因為比較環保。"
+    },
+    {
+     "id": "de-b1-environment-04",
+     "text": "Der Klimawandel ist ein großes Problem.",
+     "zh": "氣候變遷是個大問題。"
+    },
+    {
+     "id": "de-b1-environment-05",
+     "text": "Jeder kann etwas für die Umwelt tun.",
+     "zh": "每個人都可以為環境做點什麼。"
+    },
+    {
+     "id": "de-b1-environment-06",
+     "text": "Man sollte das Licht ausmachen, wenn man den Raum verlässt.",
+     "zh": "離開房間時應該關燈。"
+    },
+    {
+     "id": "de-b1-environment-07",
+     "text": "Immer mehr Menschen essen kein Fleisch mehr.",
+     "zh": "越來越多人不再吃肉。"
+    },
+    {
+     "id": "de-b1-environment-08",
+     "text": "Obwohl das Bio-Gemüse teurer ist, kaufe ich es.",
+     "zh": "雖然有機蔬菜比較貴，我還是會買。"
+    },
+    {
+     "id": "de-b1-environment-09",
+     "text": "Öffentliche Verkehrsmittel sollten günstiger werden.",
+     "zh": "大眾運輸應該變得更便宜。"
+    },
+    {
+     "id": "de-b1-environment-10",
+     "text": "Pfandflaschen bringt man in den Supermarkt zurück.",
+     "zh": "押金瓶要拿回超市退。"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-media",
+   "emoji": "📱",
+   "title": "媒體與科技",
+   "sentences": [
+    {
+     "id": "de-b1-media-01",
+     "text": "Ich verbringe zu viel Zeit am Handy.",
+     "zh": "我花太多時間在手機上。"
+    },
+    {
+     "id": "de-b1-media-02",
+     "text": "Ohne Internet könnte ich nicht arbeiten.",
+     "zh": "沒有網路我就無法工作。"
+    },
+    {
+     "id": "de-b1-media-03",
+     "text": "Soziale Medien haben Vor- und Nachteile.",
+     "zh": "社群媒體有優點也有缺點。"
+    },
+    {
+     "id": "de-b1-media-04",
+     "text": "Nachrichten lese ich meistens online.",
+     "zh": "我大多在網路上看新聞。"
+    },
+    {
+     "id": "de-b1-media-05",
+     "text": "Man sollte nicht alles glauben, was im Internet steht.",
+     "zh": "不應該相信網路上的一切。"
+    },
+    {
+     "id": "de-b1-media-06",
+     "text": "Kinder sollten nicht zu früh ein Smartphone bekommen.",
+     "zh": "小孩不應該太早拿到智慧型手機。"
+    },
+    {
+     "id": "de-b1-media-07",
+     "text": "Ich habe eine App heruntergeladen, mit der ich Vokabeln lerne.",
+     "zh": "我下載了一個用來背單字的 App。"
+    },
+    {
+     "id": "de-b1-media-08",
+     "text": "Seitdem ich das Handy abends weglege, schlafe ich besser.",
+     "zh": "自從晚上把手機放一邊之後，我睡得比較好。"
+    },
+    {
+     "id": "de-b1-media-09",
+     "text": "Künstliche Intelligenz wird unseren Alltag verändern.",
+     "zh": "人工智慧將改變我們的日常生活。"
+    },
+    {
+     "id": "de-b1-media-10",
+     "text": "Datenschutz ist mir sehr wichtig.",
+     "zh": "資料保護對我來說很重要。"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-healthy",
+   "emoji": "🥗",
+   "title": "健康生活",
+   "sentences": [
+    {
+     "id": "de-b1-healthy-01",
+     "text": "Ich versuche, mich gesund zu ernähren.",
+     "zh": "我試著吃得健康。"
+    },
+    {
+     "id": "de-b1-healthy-02",
+     "text": "Ich gehe zweimal pro Woche joggen, um fit zu bleiben.",
+     "zh": "我一週慢跑兩次以保持健康。"
+    },
+    {
+     "id": "de-b1-healthy-03",
+     "text": "Seit ich weniger Kaffee trinke, schlafe ich besser.",
+     "zh": "自從少喝咖啡後，我睡得比較好。"
+    },
+    {
+     "id": "de-b1-healthy-04",
+     "text": "Stress ist oft der Grund für Kopfschmerzen.",
+     "zh": "壓力常常是頭痛的原因。"
+    },
+    {
+     "id": "de-b1-healthy-05",
+     "text": "Man sollte regelmäßig Pausen machen.",
+     "zh": "應該定時休息。"
+    },
+    {
+     "id": "de-b1-healthy-06",
+     "text": "Ich habe mir vorgenommen, mehr Wasser zu trinken.",
+     "zh": "我下定決心要多喝水。"
+    },
+    {
+     "id": "de-b1-healthy-07",
+     "text": "Es fällt mir schwer, früh ins Bett zu gehen.",
+     "zh": "我很難早睡。"
+    },
+    {
+     "id": "de-b1-healthy-08",
+     "text": "Nach der Arbeit brauche ich Zeit, um mich zu entspannen.",
+     "zh": "下班後我需要時間放鬆。"
+    },
+    {
+     "id": "de-b1-healthy-09",
+     "text": "Mein Arzt hat mir geraten, mehr Sport zu treiben.",
+     "zh": "我的醫生建議我多運動。"
+    },
+    {
+     "id": "de-b1-healthy-10",
+     "text": "Gesundheit ist wichtiger als Geld.",
+     "zh": "健康比金錢重要。"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-culture",
+   "emoji": "🎭",
+   "title": "文化差異",
+   "sentences": [
+    {
+     "id": "de-b1-culture-01",
+     "text": "In Deutschland ist Pünktlichkeit sehr wichtig.",
+     "zh": "在德國準時非常重要。"
+    },
+    {
+     "id": "de-b1-culture-02",
+     "text": "Am Sonntag haben die meisten Geschäfte geschlossen.",
+     "zh": "星期天大部分的商店都不營業。"
+    },
+    {
+     "id": "de-b1-culture-03",
+     "text": "Man siezt Kollegen am Anfang meistens.",
+     "zh": "一開始對同事通常用敬稱 Sie。"
+    },
+    {
+     "id": "de-b1-culture-04",
+     "text": "Was mich überrascht hat, ist, dass man hier Leitungswasser trinken kann.",
+     "zh": "讓我驚訝的是這裡的自來水可以直接喝。"
+    },
+    {
+     "id": "de-b1-culture-05",
+     "text": "In Taiwan isst man oft im Restaurant oder auf dem Nachtmarkt.",
+     "zh": "在台灣大家常在餐廳或夜市吃飯。"
+    },
+    {
+     "id": "de-b1-culture-06",
+     "text": "Es ist üblich, beim Anstoßen in die Augen zu schauen.",
+     "zh": "乾杯時看著對方的眼睛是一種習慣。"
+    },
+    {
+     "id": "de-b1-culture-07",
+     "text": "Ich habe mich langsam an das Leben hier gewöhnt.",
+     "zh": "我慢慢習慣了這裡的生活。"
+    },
+    {
+     "id": "de-b1-culture-08",
+     "text": "Am meisten vermisse ich das Essen aus meiner Heimat.",
+     "zh": "我最想念家鄉的食物。"
+    },
+    {
+     "id": "de-b1-culture-09",
+     "text": "In Deutschland feiert man Weihnachten mit der Familie.",
+     "zh": "在德國聖誕節是和家人一起過的。"
+    },
+    {
+     "id": "de-b1-culture-10",
+     "text": "Andere Länder, andere Sitten.",
+     "zh": "入境隨俗。（不同國家，不同習俗）"
+    }
+   ]
+  },
+  {
+   "id": "de-b1-plans",
+   "emoji": "🎯",
+   "title": "計畫與目標",
+   "sentences": [
+    {
+     "id": "de-b1-plans-01",
+     "text": "Nächstes Jahr habe ich vor, in Deutschland zu arbeiten.",
+     "zh": "我打算明年去德國工作。"
+    },
+    {
+     "id": "de-b1-plans-02",
+     "text": "Mein Ziel ist es, die B1-Prüfung zu bestehen.",
+     "zh": "我的目標是通過 B1 考試。"
+    },
+    {
+     "id": "de-b1-plans-03",
+     "text": "Ich spare Geld, damit ich eine Reise machen kann.",
+     "zh": "我在存錢，好讓我可以去旅行。"
+    },
+    {
+     "id": "de-b1-plans-04",
+     "text": "Ich habe mich entschieden, den Job zu wechseln.",
+     "zh": "我決定換工作了。"
+    },
+    {
+     "id": "de-b1-plans-05",
+     "text": "Sobald ich mehr Zeit habe, fange ich mit dem Klavierspielen an.",
+     "zh": "等我有更多時間，就開始學鋼琴。"
+    },
+    {
+     "id": "de-b1-plans-06",
+     "text": "Bevor ich umziehe, muss ich eine Wohnung finden.",
+     "zh": "搬家之前我得先找到房子。"
+    },
+    {
+     "id": "de-b1-plans-07",
+     "text": "Es kommt darauf an, ob ich ein Visum bekomme.",
+     "zh": "這要看我能不能拿到簽證。"
+    },
+    {
+     "id": "de-b1-plans-08",
+     "text": "Wenn alles klappt, ziehe ich im Herbst nach Hamburg.",
+     "zh": "如果一切順利，我秋天會搬到漢堡。"
+    },
+    {
+     "id": "de-b1-plans-09",
+     "text": "Ich lerne jeden Tag, statt nur am Wochenende zu lernen.",
+     "zh": "我每天學習，而不是只在週末學。"
+    },
+    {
+     "id": "de-b1-plans-10",
+     "text": "Ich bin gespannt, was die Zukunft bringt.",
+     "zh": "我很期待未來會帶來什麼。"
+    }
+   ]
+  }
+ ]
+}

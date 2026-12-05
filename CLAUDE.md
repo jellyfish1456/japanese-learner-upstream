@@ -25,7 +25,7 @@ If lint or build fails → fix immediately before pushing.
 - **Increment rule**: Each commit that touches any source file must bump the version.
   - Same date → increment trailing number (`CH20260501-4` → `CH20260501-5`)
   - New date → reset to `-1`
-- **Current version**: `CH20261205-2`
+- **Current version**: `CH20261205-3`
 - Do this automatically — user will never need to ask.
 
 ---
@@ -36,6 +36,17 @@ If lint or build fails → fix immediately before pushing.
 - `src/pages/HomePage.tsx` = switcher + `JapaneseHomePage` or `GermanHomePage`; header title follows `LANG_META[lang].title`
 - Japanese routes are unchanged (no prefix). German lives under `/de/...`
 - German content NOT built yet: `src/data/germanSections.ts` defines the framework (sections, planned items, A1/A2/B1); every tile goes to `GermanComingSoonPage`. When building a German feature, replace its `/de/<id>` route with the real page.
+
+---
+
+## 🗣️ 短句特訓 (Phrase Drill) — user's top priority
+
+- `src/data/drill.ts` `getDrillLevels(lang)` unifies sentence sources → levels → topics → sentences `{id,text,zh}`
+- Modes: speak (中→外 + mic), listen (TTS → repeat), order (word chunks; ja via `Intl.Segmenter` + hiragana merge)
+- `src/lib/speech.ts`: `speak(text, lang)`, `listenOnce(lang)` (Web Speech recognition), `scoreSpeech`, `chunkSentence`
+- `src/lib/drillProgress.ts`: Leitner boxes (intervals 0/1/2/4/7/15/30 days), key `jp-learner:drill`
+- **Sentence IDs are progress keys — never renumber/reorder existing German sentences; append new ones.**
+- `DrillHero` sits right under the language switcher on both homes.
 
 ---
 
@@ -67,6 +78,7 @@ See `src/hooks/useDialogues.ts` and `src/hooks/useGrammarQuiz.ts` for reference.
 | 動詞變化 | `/verb-conjugation` | `src/data/verbConjugation.ts` |
 | **克漏字測驗** | `/grammar/:level` | `data/grammar-quiz/grammar-quiz-n{5,4,3}.json` |
 | 速測五題 | `/quick-quiz` | random vocab+grammar, history in localStorage |
+| **短句特訓 (both langs, top of home)** | `/drill`, `/drill/session?lang&level&topic&mode` | ja: dialogues (≤30 chars) + speaking phrases; de: `data/german/sentences/{a1,a2,b1}.json` |
 | AI 口說陪練 | `/speaking`, `/speaking/:scenarioId` | `src/data/speakingScenarios.ts` (24 scenarios + ChatGPT prompt builder) |
 | JLPT 模擬練習 | `/jlpt`, `/jlpt/:level`, `/jlpt/:level/:section` | `data/jlpt-questions/{n5,n4,n3}/*.json` (Open-JLPT) |
 | Settings | `/settings` | — |

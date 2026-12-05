@@ -1,6 +1,7 @@
 import { LANG_META, setLanguage, useLanguage, type Lang } from "../lib/language";
 import JapaneseHomePage from "./JapaneseHomePage";
 import GermanHomePage from "./GermanHomePage";
+import DrillHero from "../components/DrillHero";
 
 function LanguageSwitcher({ lang }: { lang: Lang }) {
   return (
@@ -29,6 +30,7 @@ export default function HomePage() {
   return (
     <div>
       <LanguageSwitcher lang={lang} />
+      <DrillHero key={lang} lang={lang} />
       {lang === "de" ? <GermanHomePage /> : <JapaneseHomePage />}
     </div>
   );

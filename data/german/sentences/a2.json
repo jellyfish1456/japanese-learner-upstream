@@ -1,0 +1,575 @@
+{
+ "level": "A2",
+ "topics": [
+  {
+   "id": "de-a2-work",
+   "emoji": "💼",
+   "title": "工作",
+   "sentences": [
+    {
+     "id": "de-a2-work-01",
+     "text": "Ich arbeite seit zwei Jahren bei einer IT-Firma.",
+     "zh": "我在一家 IT 公司工作兩年了。"
+    },
+    {
+     "id": "de-a2-work-02",
+     "text": "Ich bin für den Kundenservice zuständig.",
+     "zh": "我負責客服。"
+    },
+    {
+     "id": "de-a2-work-03",
+     "text": "Heute muss ich Überstunden machen.",
+     "zh": "今天我得加班。"
+    },
+    {
+     "id": "de-a2-work-04",
+     "text": "Mein Chef ist sehr nett.",
+     "zh": "我的主管人很好。"
+    },
+    {
+     "id": "de-a2-work-05",
+     "text": "Die Besprechung beginnt um zehn.",
+     "zh": "會議十點開始。"
+    },
+    {
+     "id": "de-a2-work-06",
+     "text": "Ich schicke Ihnen die Datei per E-Mail.",
+     "zh": "我用電子郵件把檔案寄給您。"
+    },
+    {
+     "id": "de-a2-work-07",
+     "text": "Bis wann muss das fertig sein?",
+     "zh": "這個要在什麼時候之前完成？"
+    },
+    {
+     "id": "de-a2-work-08",
+     "text": "Könnten Sie mir bitte helfen?",
+     "zh": "可以請您幫我一下嗎？"
+    },
+    {
+     "id": "de-a2-work-09",
+     "text": "Ich arbeite heute im Homeoffice.",
+     "zh": "我今天在家工作。"
+    },
+    {
+     "id": "de-a2-work-10",
+     "text": "Ich habe nächste Woche Urlaub.",
+     "zh": "我下週休假。"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-phone",
+   "emoji": "📞",
+   "title": "打電話",
+   "sentences": [
+    {
+     "id": "de-a2-phone-01",
+     "text": "Guten Tag, hier spricht Chen.",
+     "zh": "您好，我是陳。"
+    },
+    {
+     "id": "de-a2-phone-02",
+     "text": "Kann ich bitte mit Frau Müller sprechen?",
+     "zh": "請問可以找穆勒女士嗎？"
+    },
+    {
+     "id": "de-a2-phone-03",
+     "text": "Sie ist gerade nicht da.",
+     "zh": "她現在不在。"
+    },
+    {
+     "id": "de-a2-phone-04",
+     "text": "Kann ich eine Nachricht hinterlassen?",
+     "zh": "我可以留言嗎？"
+    },
+    {
+     "id": "de-a2-phone-05",
+     "text": "Können Sie bitte langsamer sprechen?",
+     "zh": "可以請您說慢一點嗎？"
+    },
+    {
+     "id": "de-a2-phone-06",
+     "text": "Können Sie das bitte wiederholen?",
+     "zh": "可以請您再說一次嗎？"
+    },
+    {
+     "id": "de-a2-phone-07",
+     "text": "Ich möchte einen Termin vereinbaren.",
+     "zh": "我想約個時間。"
+    },
+    {
+     "id": "de-a2-phone-08",
+     "text": "Passt Ihnen Dienstag um 14 Uhr?",
+     "zh": "星期二下午兩點您方便嗎？"
+    },
+    {
+     "id": "de-a2-phone-09",
+     "text": "Ich rufe später noch einmal an.",
+     "zh": "我晚點再打來。"
+    },
+    {
+     "id": "de-a2-phone-10",
+     "text": "Vielen Dank für Ihren Anruf.",
+     "zh": "謝謝您的來電。"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-doctor",
+   "emoji": "🏥",
+   "title": "看醫生",
+   "sentences": [
+    {
+     "id": "de-a2-doctor-01",
+     "text": "Seit wann haben Sie die Beschwerden?",
+     "zh": "您從什麼時候開始不舒服？"
+    },
+    {
+     "id": "de-a2-doctor-02",
+     "text": "Seit gestern habe ich Halsschmerzen.",
+     "zh": "我從昨天開始喉嚨痛。"
+    },
+    {
+     "id": "de-a2-doctor-03",
+     "text": "Ich huste die ganze Nacht.",
+     "zh": "我整晚都在咳嗽。"
+    },
+    {
+     "id": "de-a2-doctor-04",
+     "text": "Ich bin gegen Penicillin allergisch.",
+     "zh": "我對盤尼西林過敏。"
+    },
+    {
+     "id": "de-a2-doctor-05",
+     "text": "Wie oft muss ich die Tabletten nehmen?",
+     "zh": "這藥一天要吃幾次？"
+    },
+    {
+     "id": "de-a2-doctor-06",
+     "text": "Dreimal täglich nach dem Essen.",
+     "zh": "一天三次，飯後吃。"
+    },
+    {
+     "id": "de-a2-doctor-07",
+     "text": "Sie sollten sich ein paar Tage ausruhen.",
+     "zh": "您應該休息幾天。"
+    },
+    {
+     "id": "de-a2-doctor-08",
+     "text": "Darf ich Sport machen?",
+     "zh": "我可以運動嗎？"
+    },
+    {
+     "id": "de-a2-doctor-09",
+     "text": "Ich brauche eine Krankmeldung für meinen Arbeitgeber.",
+     "zh": "我需要一張病假證明給雇主。"
+    },
+    {
+     "id": "de-a2-doctor-10",
+     "text": "Muss ich wiederkommen?",
+     "zh": "我需要回診嗎？"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-flat",
+   "emoji": "🔑",
+   "title": "租房・住家",
+   "sentences": [
+    {
+     "id": "de-a2-flat-01",
+     "text": "Ich suche eine Zweizimmerwohnung.",
+     "zh": "我在找兩房的公寓。"
+    },
+    {
+     "id": "de-a2-flat-02",
+     "text": "Wie hoch ist die Miete?",
+     "zh": "房租多少？"
+    },
+    {
+     "id": "de-a2-flat-03",
+     "text": "Sind die Nebenkosten inklusive?",
+     "zh": "有含水電暖氣等額外費用嗎？"
+    },
+    {
+     "id": "de-a2-flat-04",
+     "text": "Die Wohnung liegt zentral.",
+     "zh": "公寓的位置在市中心。"
+    },
+    {
+     "id": "de-a2-flat-05",
+     "text": "Darf man hier Haustiere halten?",
+     "zh": "這裡可以養寵物嗎？"
+    },
+    {
+     "id": "de-a2-flat-06",
+     "text": "Wann kann ich die Wohnung besichtigen?",
+     "zh": "我什麼時候可以看房？"
+    },
+    {
+     "id": "de-a2-flat-07",
+     "text": "Die Heizung ist kaputt.",
+     "zh": "暖氣壞了。"
+    },
+    {
+     "id": "de-a2-flat-08",
+     "text": "Meine Nachbarn sind sehr laut.",
+     "zh": "我的鄰居很吵。"
+    },
+    {
+     "id": "de-a2-flat-09",
+     "text": "Ich ziehe nächsten Monat um.",
+     "zh": "我下個月搬家。"
+    },
+    {
+     "id": "de-a2-flat-10",
+     "text": "Kannst du mir beim Umzug helfen?",
+     "zh": "你可以幫我搬家嗎？"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-travel",
+   "emoji": "✈️",
+   "title": "旅行經驗（完成式）",
+   "sentences": [
+    {
+     "id": "de-a2-travel-01",
+     "text": "Ich bin letztes Jahr nach Österreich gefahren.",
+     "zh": "我去年去了奧地利。"
+    },
+    {
+     "id": "de-a2-travel-02",
+     "text": "Wir haben in Wien viele Museen besucht.",
+     "zh": "我們在維也納參觀了很多博物館。"
+    },
+    {
+     "id": "de-a2-travel-03",
+     "text": "Das Essen hat mir sehr gut geschmeckt.",
+     "zh": "那裡的食物我很喜歡。"
+    },
+    {
+     "id": "de-a2-travel-04",
+     "text": "Ich habe viele Fotos gemacht.",
+     "zh": "我拍了很多照片。"
+    },
+    {
+     "id": "de-a2-travel-05",
+     "text": "Der Flug hat zwölf Stunden gedauert.",
+     "zh": "飛行花了十二個小時。"
+    },
+    {
+     "id": "de-a2-travel-06",
+     "text": "Leider hat es die ganze Zeit geregnet.",
+     "zh": "可惜一直在下雨。"
+    },
+    {
+     "id": "de-a2-travel-07",
+     "text": "Wir sind mit dem Zug nach Salzburg gefahren.",
+     "zh": "我們搭火車去了薩爾斯堡。"
+    },
+    {
+     "id": "de-a2-travel-08",
+     "text": "Bist du schon mal in Deutschland gewesen?",
+     "zh": "你去過德國嗎？"
+    },
+    {
+     "id": "de-a2-travel-09",
+     "text": "Ich habe meinen Pass verloren.",
+     "zh": "我把護照弄丟了。"
+    },
+    {
+     "id": "de-a2-travel-10",
+     "text": "Nächstes Jahr möchte ich in die Schweiz fahren.",
+     "zh": "明年我想去瑞士。"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-bank",
+   "emoji": "🏦",
+   "title": "銀行・郵局",
+   "sentences": [
+    {
+     "id": "de-a2-bank-01",
+     "text": "Ich möchte ein Konto eröffnen.",
+     "zh": "我想開一個帳戶。"
+    },
+    {
+     "id": "de-a2-bank-02",
+     "text": "Ich möchte Geld abheben.",
+     "zh": "我想領錢。"
+    },
+    {
+     "id": "de-a2-bank-03",
+     "text": "Wo ist der nächste Geldautomat?",
+     "zh": "最近的提款機在哪裡？"
+    },
+    {
+     "id": "de-a2-bank-04",
+     "text": "Meine Karte funktioniert nicht.",
+     "zh": "我的卡不能用。"
+    },
+    {
+     "id": "de-a2-bank-05",
+     "text": "Muss ich ein Formular ausfüllen?",
+     "zh": "我要填表格嗎？"
+    },
+    {
+     "id": "de-a2-bank-06",
+     "text": "Hier ist mein Ausweis.",
+     "zh": "這是我的證件。"
+    },
+    {
+     "id": "de-a2-bank-07",
+     "text": "Wo muss ich unterschreiben?",
+     "zh": "我要在哪裡簽名？"
+    },
+    {
+     "id": "de-a2-bank-08",
+     "text": "Ich möchte dieses Paket nach Taiwan schicken.",
+     "zh": "我想把這個包裹寄到台灣。"
+    },
+    {
+     "id": "de-a2-bank-09",
+     "text": "Wie lange dauert das?",
+     "zh": "要多久？"
+    },
+    {
+     "id": "de-a2-bank-10",
+     "text": "Ich brauche eine Briefmarke für eine Postkarte.",
+     "zh": "我需要一張寄明信片的郵票。"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-invite",
+   "emoji": "🎉",
+   "title": "邀請與回覆",
+   "sentences": [
+    {
+     "id": "de-a2-invite-01",
+     "text": "Ich lade dich zu meiner Geburtstagsparty ein.",
+     "zh": "我邀請你來我的生日派對。"
+    },
+    {
+     "id": "de-a2-invite-02",
+     "text": "Die Party ist am Samstag bei mir.",
+     "zh": "派對星期六在我家。"
+    },
+    {
+     "id": "de-a2-invite-03",
+     "text": "Danke für die Einladung!",
+     "zh": "謝謝你的邀請！"
+    },
+    {
+     "id": "de-a2-invite-04",
+     "text": "Ich komme gern.",
+     "zh": "我很樂意去。"
+    },
+    {
+     "id": "de-a2-invite-05",
+     "text": "Soll ich etwas mitbringen?",
+     "zh": "需要我帶什麼東西嗎？"
+    },
+    {
+     "id": "de-a2-invite-06",
+     "text": "Bring einfach gute Laune mit!",
+     "zh": "帶著好心情來就好！"
+    },
+    {
+     "id": "de-a2-invite-07",
+     "text": "Leider kann ich nicht kommen, weil ich arbeiten muss.",
+     "zh": "可惜我不能去，因為我得工作。"
+    },
+    {
+     "id": "de-a2-invite-08",
+     "text": "Schade, vielleicht nächstes Mal.",
+     "zh": "可惜，也許下次吧。"
+    },
+    {
+     "id": "de-a2-invite-09",
+     "text": "Herzlichen Glückwunsch zum Geburtstag!",
+     "zh": "生日快樂！"
+    },
+    {
+     "id": "de-a2-invite-10",
+     "text": "Ich habe ein kleines Geschenk für dich.",
+     "zh": "我有個小禮物要給你。"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-compare",
+   "emoji": "⚖️",
+   "title": "比較與喜好",
+   "sentences": [
+    {
+     "id": "de-a2-compare-01",
+     "text": "Der Zug ist schneller als der Bus.",
+     "zh": "火車比公車快。"
+    },
+    {
+     "id": "de-a2-compare-02",
+     "text": "Ich finde Berlin interessanter als München.",
+     "zh": "我覺得柏林比慕尼黑有趣。"
+    },
+    {
+     "id": "de-a2-compare-03",
+     "text": "Ich trinke lieber Tee als Kaffee.",
+     "zh": "比起咖啡，我比較喜歡喝茶。"
+    },
+    {
+     "id": "de-a2-compare-04",
+     "text": "Am liebsten esse ich Pizza.",
+     "zh": "我最喜歡吃披薩。"
+    },
+    {
+     "id": "de-a2-compare-05",
+     "text": "Das ist das beste Restaurant in der Stadt.",
+     "zh": "這是城裡最好的餐廳。"
+    },
+    {
+     "id": "de-a2-compare-06",
+     "text": "Mir gefällt die blaue Jacke besser.",
+     "zh": "我比較喜歡藍色那件外套。"
+    },
+    {
+     "id": "de-a2-compare-07",
+     "text": "Was findest du besser?",
+     "zh": "你覺得哪個比較好？"
+    },
+    {
+     "id": "de-a2-compare-08",
+     "text": "Ich glaube, das ist eine gute Idee.",
+     "zh": "我想這是個好主意。"
+    },
+    {
+     "id": "de-a2-compare-09",
+     "text": "Da hast du recht.",
+     "zh": "你說得對。"
+    },
+    {
+     "id": "de-a2-compare-10",
+     "text": "Das sehe ich anders.",
+     "zh": "我不這麼認為。"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-problem",
+   "emoji": "😓",
+   "title": "遇到問題",
+   "sentences": [
+    {
+     "id": "de-a2-problem-01",
+     "text": "Entschuldigung, das habe ich nicht bestellt.",
+     "zh": "不好意思，我沒有點這個。"
+    },
+    {
+     "id": "de-a2-problem-02",
+     "text": "Die Suppe ist kalt.",
+     "zh": "湯是冷的。"
+    },
+    {
+     "id": "de-a2-problem-03",
+     "text": "Mein Zug hat Verspätung.",
+     "zh": "我的火車誤點了。"
+    },
+    {
+     "id": "de-a2-problem-04",
+     "text": "Ich habe den Bus verpasst.",
+     "zh": "我錯過公車了。"
+    },
+    {
+     "id": "de-a2-problem-05",
+     "text": "Ich habe meinen Schlüssel vergessen.",
+     "zh": "我忘了帶鑰匙。"
+    },
+    {
+     "id": "de-a2-problem-06",
+     "text": "Das Handy ist schon nach einer Woche kaputtgegangen.",
+     "zh": "手機才一週就壞了。"
+    },
+    {
+     "id": "de-a2-problem-07",
+     "text": "Können Sie mir das umtauschen?",
+     "zh": "可以幫我換貨嗎？"
+    },
+    {
+     "id": "de-a2-problem-08",
+     "text": "Ich möchte mich beschweren.",
+     "zh": "我想投訴。"
+    },
+    {
+     "id": "de-a2-problem-09",
+     "text": "Es tut mir wirklich leid.",
+     "zh": "我真的很抱歉。"
+    },
+    {
+     "id": "de-a2-problem-10",
+     "text": "Kein Problem, das kann passieren.",
+     "zh": "沒關係，這種事難免。"
+    }
+   ]
+  },
+  {
+   "id": "de-a2-study",
+   "emoji": "📚",
+   "title": "學習・課程",
+   "sentences": [
+    {
+     "id": "de-a2-study-01",
+     "text": "Ich mache einen Deutschkurs an der Volkshochschule.",
+     "zh": "我在社區大學上德文課。"
+    },
+    {
+     "id": "de-a2-study-02",
+     "text": "Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.",
+     "zh": "我學德文是因為想在德國工作。"
+    },
+    {
+     "id": "de-a2-study-03",
+     "text": "Grammatik finde ich schwierig.",
+     "zh": "我覺得文法很難。"
+    },
+    {
+     "id": "de-a2-study-04",
+     "text": "Was bedeutet dieses Wort?",
+     "zh": "這個字是什麼意思？"
+    },
+    {
+     "id": "de-a2-study-05",
+     "text": "Wie sagt man das auf Deutsch?",
+     "zh": "這個用德文怎麼說？"
+    },
+    {
+     "id": "de-a2-study-06",
+     "text": "Ich verstehe das nicht ganz.",
+     "zh": "我不太懂。"
+    },
+    {
+     "id": "de-a2-study-07",
+     "text": "Ich übe jeden Tag zwanzig Minuten.",
+     "zh": "我每天練習二十分鐘。"
+    },
+    {
+     "id": "de-a2-study-08",
+     "text": "Im Juni mache ich die A2-Prüfung.",
+     "zh": "我六月要考 A2。"
+    },
+    {
+     "id": "de-a2-study-09",
+     "text": "Kannst du mir bei den Hausaufgaben helfen?",
+     "zh": "你可以幫我寫作業嗎？"
+    },
+    {
+     "id": "de-a2-study-10",
+     "text": "Mein Deutsch wird langsam besser.",
+     "zh": "我的德文慢慢進步了。"
+    }
+   ]
+  }
+ ]
+}
