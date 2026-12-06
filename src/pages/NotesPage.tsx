@@ -3,9 +3,20 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import CopyButton from "../components/CopyButton";
 import Furigana from "../components/Furigana";
 import SpeakButton from "../components/SpeakButton";
-import { loadNoteStars, notesFor, toggleNoteStar, type NoteItem, type NoteLang } from "../data/notes";
+import { loadNoteStars, noteGroups, toggleNoteStar, type NoteItem, type NoteLang } from "../data/notes";
 
 const PER_PAGE = 20;
+
+/** First 3 pages, the current page, and the last page; -1 marks a gap ("…"). */
+function pageList(page: number, pages: number): number[] {
+  const keep = [...new Set([0, 1, 2, page, pages - 1])].filter((p) => p >= 0 && p < pages).sort((a, b) => a - b);
+  const out: number[] = [];
+  keep.forEach((p, i) => {
+    if (i > 0 && p - keep[i - 1] > 1) out.push(-1);
+    out.push(p);
+  });
+  return out;
+}
 
 function Pager({ page, pages, go }: { page: number; pages: number; go: (p: number) => void }) {
   if (pages <= 1) return null;
@@ -15,15 +26,21 @@ function Pager({ page, pages, go }: { page: number; pages: number; go: (p: numbe
       <button disabled={page === 0} onClick={() => go(page - 1)} className={`${btn} bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 disabled:opacity-30`}>
         ‹
       </button>
-      {Array.from({ length: pages }, (_, i) => (
-        <button
-          key={i}
-          onClick={() => go(i)}
-          className={`${btn} ${i === page ? "bg-blue-500 text-white" : "bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200"}`}
-        >
-          {i + 1}
-        </button>
-      ))}
+      {pageList(page, pages).map((p, i) =>
+        p < 0 ? (
+          <span key={`gap${i}`} className="px-1 text-gray-400">
+            …
+          </span>
+        ) : (
+          <button
+            key={p}
+            onClick={() => go(p)}
+            className={`${btn} ${p === page ? "bg-blue-500 text-white" : "bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200"}`}
+          >
+            {p + 1}
+          </button>
+        ),
+      )}
       <button disabled={page === pages - 1} onClick={() => go(page + 1)} className={`${btn} bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 disabled:opacity-30`}>
         ›
       </button>
@@ -74,8 +91,12 @@ export default function NotesPage() {
   const navigate = useNavigate();
   const lang: NoteLang = params.get("lang") === "de" ? "de" : "ja";
   const [q, setQ] = useState("");
-  const batches = notesFor(lang);
-  const total = batches.reduce((n, b) => n + b.items.length, 0);
+  // Each upload (one photo set / video / playlist) is its own section — never mixed.
+  const groups = useMemo(() => noteGroups(lang), [lang]);
+  const gKey = params.get("g");
+  const group = useMemo(() => groups.find((g) => g.key === gKey) ?? groups[0], [groups, gKey]);
+  const batches = useMemo(() => group?.batches ?? [], [group]);
+  const total = group?.count ?? 0;
 
   const [page, setPage] = useState(0);
   const [stars, setStars] = useState(() => loadNoteStars());
@@ -84,7 +105,7 @@ export default function NotesPage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [lang, page]);
+  }, [lang, page, group?.key]);
 
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -103,7 +124,7 @@ export default function NotesPage() {
   const flat = useMemo(() => shown.flatMap((b) => b.items.map((it, i) => ({ b, it, n: i + 1 }))), [shown]);
   const pages = Math.max(1, Math.ceil(flat.length / PER_PAGE));
   const cur = Math.min(page, pages - 1);
-  const groups = useMemo(() => {
+  const pageGroups = useMemo(() => {
     const out: { b: (typeof shown)[number]; rows: { it: NoteItem; n: number }[] }[] = [];
     for (const r of flat.slice(cur * PER_PAGE, (cur + 1) * PER_PAGE)) {
       const last = out[out.length - 1];
@@ -124,6 +145,7 @@ export default function NotesPage() {
             key={l}
             onClick={() => {
               setParams({ lang: l }, { replace: true });
+              setQ("");
               setPage(0);
             }}
             className={`py-2 rounded-xl text-base font-bold tap-active ${l === lang ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm" : "text-gray-500 dark:text-gray-400"}`}
@@ -132,6 +154,28 @@ export default function NotesPage() {
           </button>
         ))}
       </div>
+
+      {groups.length > 1 && (
+        <div className="mt-3 space-y-1.5">
+          {groups.map((g) => (
+            <button
+              key={g.key}
+              onClick={() => {
+                setParams({ lang, g: g.key }, { replace: true });
+                setPage(0);
+                setQ("");
+              }}
+              className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left tap-active border ${g.key === group?.key ? "bg-blue-500 border-blue-500 text-white" : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100"}`}
+            >
+              <span className="text-lg">{g.label.startsWith("YouTube") ? "📺" : "📝"}</span>
+              <span className="flex-1 min-w-0 font-bold text-sm truncate">{g.label}</span>
+              <span className={`text-xs tabular-nums whitespace-nowrap ${g.key === group?.key ? "text-blue-100" : "text-gray-400"}`}>
+                {g.uploaded.slice(5, 10).replace("-", "/")} 上傳・{g.count} 條
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
 
       {total === 0 ? (
         <div className="mt-10 text-center text-gray-400">
@@ -184,7 +228,7 @@ export default function NotesPage() {
               第 {cur + 1} / {pages} 頁・第 {cur * PER_PAGE + 1}–{Math.min((cur + 1) * PER_PAGE, flat.length)} 條（共 {flat.length} 條）
             </p>
           )}
-          {groups.map(({ b, rows }) => (
+          {pageGroups.map(({ b, rows }) => (
             <div key={b.id} className="mt-4">
               <div className="flex items-baseline gap-2 mb-2">
                 <span className="font-bold text-gray-900 dark:text-gray-50">{b.title}</span>

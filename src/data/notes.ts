@@ -32,6 +32,11 @@ export interface NoteBatch {
   /** optional position among batches of the same date (lower = higher on the page),
    *  e.g. episodes of a YouTube playlist so 第1集 comes first */
   order?: number;
+  /** upload this batch belongs to (one photo/video/playlist the user sent). Batches with the
+   *  same group are shown together on /notes; different uploads are never mixed. */
+  group?: string;
+  /** "YYYY-MM-DD HH:mm" when the upload was added; newest upload is listed first */
+  uploaded?: string;
   items: NoteItem[];
 }
 
@@ -44,6 +49,28 @@ export const NOTE_BATCHES: NoteBatch[] = Object.values(files).sort(
 
 export function notesFor(lang: NoteLang): NoteBatch[] {
   return NOTE_BATCHES.filter((b) => b.lang === lang);
+}
+
+export interface NoteGroup {
+  key: string;
+  label: string;
+  uploaded: string;
+  batches: NoteBatch[];
+  count: number;
+}
+
+/** Batches grouped by upload, newest upload first. */
+export function noteGroups(lang: NoteLang): NoteGroup[] {
+  const map = new Map<string, NoteGroup>();
+  for (const b of notesFor(lang)) {
+    const key = b.group ?? b.id;
+    const g = map.get(key) ?? { key, label: b.group ?? b.title, uploaded: b.uploaded ?? b.date, batches: [], count: 0 };
+    g.batches.push(b);
+    g.count += b.items.length;
+    if ((b.uploaded ?? b.date) > g.uploaded) g.uploaded = b.uploaded ?? b.date;
+    map.set(key, g);
+  }
+  return [...map.values()].sort((a, b) => b.uploaded.localeCompare(a.uploaded));
 }
 
 // ── ⭐ stars: items the user still finds hard, for extra review ───────────────
