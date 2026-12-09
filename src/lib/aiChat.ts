@@ -249,8 +249,8 @@ async function geminiChat(s: AiSettings, msgs: Msg[], onText: (t: string) => voi
       }
       return out;
     } catch (e) {
-      // quota 0 / gone / hanging → next model
-      if (!(e instanceof GeminiError) || (e.status !== 429 && e.status !== 404 && e.status !== 408)) throw e;
+      // quota 0 / gone / hanging / overloaded ("high demand" = 503) → next model
+      if (!(e instanceof GeminiError) || ![429, 404, 408, 500, 502, 503, 504].includes(e.status)) throw e;
       last = e;
     }
   }

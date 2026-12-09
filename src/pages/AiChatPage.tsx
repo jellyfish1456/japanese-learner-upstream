@@ -380,7 +380,9 @@ export default function AiChatPage() {
       }
     } catch (e) {
       setErr(
-        e instanceof GeminiError && e.status === 408
+        e instanceof GeminiError && e.status >= 500
+          ? "Google 的 Gemini 現在太多人在用（伺服器忙碌，不是你的問題）。已自動換了幾個模型都在忙，請等 1 分鐘再按送出。"
+          : e instanceof GeminiError && e.status === 408
           ? "Gemini 這幾個模型目前都沒有回應（Google 免費版有時會塞車）。請等一下再按送出，或在設定裡換一個 Lite 模型。"
           : e instanceof GeminiError && e.status === 429
           ? `這把金鑰的 Gemini 免費額度目前都用完了（已自動換了幾個模型都不行）。通常是每分鐘次數太多，等 1 分鐘再試；如果一直出現，就是今天的額度用完，明天會恢復。`
