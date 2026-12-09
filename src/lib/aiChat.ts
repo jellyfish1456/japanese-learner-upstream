@@ -171,11 +171,10 @@ export async function chat(s: AiSettings, messages: Msg[], onText: (t: string) =
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
 
 export class GeminiError extends Error {
-  constructor(
-    msg: string,
-    public status: number,
-  ) {
+  status: number;
+  constructor(msg: string, status: number) {
     super(msg);
+    this.status = status;
   }
 }
 
