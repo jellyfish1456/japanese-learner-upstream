@@ -185,7 +185,7 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
 }
 
 // ── one AI message ───────────────────────────────────────────────────────────
-function AiBubble({ raw, done, lang }: { raw: string; done: boolean; lang: "ja" | "de" }) {
+function AiBubble({ raw, done, lang, rate }: { raw: string; done: boolean; lang: "ja" | "de"; rate: number }) {
   const p = parseReply(raw, lang);
   const [showZh, setShowZh] = useState(false);
   const [saved, setSaved] = useState(() => hasChatNote(lang, p.text));
@@ -196,7 +196,7 @@ function AiBubble({ raw, done, lang }: { raw: string; done: boolean; lang: "ja" 
         {done && p.zh && (showZh ? <div className="mt-1 text-sm text-gray-500 dark:text-gray-400">{p.zh}</div> : null)}
         {done && p.text && (
           <div className="mt-1.5 flex items-center gap-1 -ml-1.5">
-            <SpeakButton text={p.text} lang={lang} />
+            <SpeakButton text={p.text} lang={lang} rateOverride={rate} />
             {p.zh && (
               <button onClick={() => setShowZh((v) => !v)} className="px-2 py-1 text-xs font-bold rounded-lg text-blue-600 dark:text-blue-400 tap-active">
                 {showZh ? "隱藏中文" : "中文"}
@@ -219,7 +219,7 @@ function AiBubble({ raw, done, lang }: { raw: string; done: boolean; lang: "ja" 
   );
 }
 
-function FixBox({ fix, lang }: { fix: string; lang: "ja" | "de" }) {
+function FixBox({ fix, lang, rate }: { fix: string; lang: "ja" | "de"; rate: number }) {
   const sentence = fix.replace(/[（(][\s\S]*$/, "").trim();
   const why = fix.slice(sentence.length).trim();
   const [saved, setSaved] = useState(() => hasChatNote(lang, sentence));
@@ -229,7 +229,7 @@ function FixBox({ fix, lang }: { fix: string; lang: "ja" | "de" }) {
       <div className="text-base text-gray-900 dark:text-gray-50">{sentence}</div>
       {why && <div className="text-xs text-amber-800 dark:text-amber-200">{why}</div>}
       <div className="mt-1 flex items-center gap-1 -ml-1.5">
-        <SpeakButton text={sentence} lang={lang} />
+        <SpeakButton text={sentence} lang={lang} rateOverride={rate} />
         <button
           disabled={saved}
           onClick={() => {
@@ -297,7 +297,7 @@ export default function AiChatPage() {
       const out = await chat(settings, msgs, (t) => setTurns([...base, { role: "assistant", raw: t, done: false }]));
       setTurns([...base, { role: "assistant", raw: out, done: true }]);
       const p = parseReply(out, lang);
-      if (settings.autoSpeak && p.text) speak(p.text, lang, 0.9);
+      if (settings.autoSpeak && p.text) speak(p.text, lang, settings.rate);
       if (text) recordAction();
       if (text && canCorrect(settings)) {
         // grammar check of what the user said, shown under their bubble
@@ -385,11 +385,11 @@ export default function AiChatPage() {
                   <div className="max-w-[85%] bg-blue-500 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-lg">{t.raw}</div>
                   {t.fix === undefined && i === turns.length - 2 && busy && <div className="mt-1 text-xs text-gray-400">檢查文法中⋯</div>}
                   {t.fix === "" && <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">✓ 說得很好</div>}
-                  {t.fix && <FixBox fix={t.fix} lang={lang} />}
+                  {t.fix && <FixBox fix={t.fix} lang={lang} rate={settings.rate} />}
                 </div>
               ) : (
                 <div key={i} className="flex">
-                  <AiBubble raw={t.raw} done={t.done} lang={lang} />
+                  <AiBubble raw={t.raw} done={t.done} lang={lang} rate={settings.rate} />
                 </div>
               ),
             )}
@@ -418,6 +418,22 @@ export default function AiChatPage() {
                   <input type="checkbox" checked={settings.autoSpeak} onChange={(e) => setSettings({ ...settings, autoSpeak: e.target.checked })} />
                   自動朗讀
                 </label>
+                <div className="flex items-center gap-0.5 text-gray-500 dark:text-gray-400">
+                  語速
+                  {([
+                    [0.6, "慢"],
+                    [0.8, "中"],
+                    [1.0, "正常"],
+                  ] as const).map(([r, label]) => (
+                    <button
+                      key={r}
+                      onClick={() => setSettings({ ...settings, rate: r })}
+                      className={`px-2 py-1 rounded-full font-bold tap-active ${settings.rate === r ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-800"}`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
                 <button
                   onClick={() => {
                     stopSpeaking();

@@ -33,6 +33,8 @@ export interface AiSettings {
   ollamaUrl: string;
   ollamaModel: string;
   autoSpeak: boolean;
+  /** speaking speed of the AI voice (browser TTS rate) */
+  rate: number;
 }
 
 const KEY = "jp-learner:ai-chat";
@@ -44,6 +46,7 @@ export function loadAiSettings(): AiSettings {
     ollamaUrl: "http://localhost:11434",
     ollamaModel: "qwen2.5:7b",
     autoSpeak: true,
+    rate: 0.8,
   };
   try {
     const s: AiSettings = { ...def, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
@@ -216,12 +219,13 @@ export function correctionMessages(lang: "ja" | "de", sentence: string): Msg[] {
   const L = lang === "ja" ? "Japanese" : "German";
   const ex =
     lang === "ja"
-      ? "Input: 昨日は友達と映画を見ます。\nOutput: 昨日は友達と映画を見ました。（過去的事要用過去式 ました）\nInput: カードで払えますか。\nOutput: OK"
-      : "Input: Ich habe gestern ins Kino gegangen.\nOutput: Ich bin gestern ins Kino gegangen.（gehen 的完成式用 sein）\nInput: Kann ich mit Karte zahlen?\nOutput: OK";
+      ? "Input: 昨日は友達と映画を見ます。\nOutput: 昨日は友達と映画を見ました。（過去的事要用過去式 ました）\nInput: カードで払えますか。\nOutput: OK\nInput: ラーメンを一つ\nOutput: OK\nInput: ビールを二つをください。\nOutput: ビールを二つください。（數量詞前面不用再加を）"
+      : "Input: Ich habe gestern ins Kino gegangen.\nOutput: Ich bin gestern ins Kino gegangen.（gehen 的完成式用 sein）\nInput: Kann ich mit Karte zahlen?\nOutput: OK\nInput: Ein Bier, bitte.\nOutput: OK";
   return [
     {
       role: "system",
       content: `You are a strict ${L} teacher. Check ONE sentence written by a learner. If it is correct and natural, output exactly: OK
+Short spoken answers and fragments that are natural in a conversation (like ordering "ラーメンを一つ" or "Ein Bier, bitte") are correct — do NOT turn them into longer sentences. Only fix real grammar or word mistakes.
 Otherwise output one line: the corrected natural ${L} sentence, then a short explanation in Traditional Chinese in full-width brackets（）. No other text.
 ${ex}`,
     },
