@@ -179,6 +179,10 @@ data/
 - **After adding or changing Japanese text, regenerate before pushing:** `npm run audio:ja:collect && npm run audio:ja:generate` (skips existing files, deletes stale ones). `scripts/ja-audio/collect.ts` gathers drill, grammar lessons, notes, kana, vocab (word, reading, 例： example), grammar cards, dialogues, shadowing/news, speaking scenarios, verb forms. If a new screen speaks a new data field, add it to the collector. The voice reads `ttsText()` (drops ～, V/N placeholders, ＋→ etc.) while the filename hashes the displayed text.
 - Workbox caches `/audio/ja/` CacheFirst at runtime (cache `ja-audio`). Pushing needs `git config http.postBuffer 524288000`.
 
+### 🎙️ AI 口說陪練 page (`/speaking`) is the hub for speaking
+- Contains: 自由聊天 (AI chat), ⭐ 星號短句, 💬 日常對話 level buttons (ja N5/N4/N3 → `/dialogue/:level`; de A1/A2/B1 → `/de/dialogue/:level`), then the scenarios. 日常對話 was moved here from the Japanese home page and the German home groups (user request 2026-12-09) — don't add it back to the homes.
+- ⭐ scenario phrases: ☆/★ per 必背短句, stored as drill sentence ids `sp-{scenario}-{i}` in localStorage `jp-learner:speaking-stars` (`loadPhraseStars`/`togglePhraseStar` in speakingProgress.ts). 「🗣️ 複習」 → drill `topic=sp-star` (buildQueue collects all `sp-*` topics of the language and filters by stars).
+
 ### 💬 AI 口說聊天 (free on-device LLM) — `/speaking/chat/:scenarioId` (`free?lang=&topic=` for free topics)
 - No paid API. `src/lib/aiChat.ts`: backend `webllm` = `@mlc-ai/web-llm` in the browser via WebGPU (lazy `import()`, own chunk `web-llm-*.js`, excluded from Workbox precache via `globIgnores` + `manualChunks` in vite.config.ts); weights download once from Hugging Face and are cached by the browser. Optional backend `ollama` = user's own Ollama on the Mac (OpenAI-compatible `/v1/chat/completions`, needs `OLLAMA_ORIGINS`).
 - Models (`WEBLLM_MODELS`): Qwen3-4B (default, `canCorrect`) and Qwen3-1.7B (phone trial, no correction). Tested 2026-12-09 in the preview: Qwen2.5-3B and Qwen3-1.7B gave wrong corrections; gemma-2-2b-jpn download stalled — don't re-add without testing.

@@ -12,9 +12,13 @@ import {
 } from "../data/speakingScenarios";
 import { findSpeakingScenario, getSpeakingScenarios } from "../data/speakingIndex";
 import { useLanguage, type Lang } from "../lib/language";
+import { useDialogueDatasets } from "../hooks/useDialogues";
+import { GERMAN_LEVELS } from "../data/germanSections";
 import {
+  loadPhraseStars,
   loadSpeakingOpts,
   loadSpeakingProgress,
+  togglePhraseStar,
   markSpeakingDone,
   saveSpeakingOpts,
   type SpeakingRecord,
@@ -85,6 +89,98 @@ function FreeTopic({ lang }: { lang: Lang }) {
   );
 }
 
+// ── ⭐ starred phrases across all scenarios ───────────────────────────────────
+
+function StarredPhrases({ lang }: { lang: Lang }) {
+  const navigate = useNavigate();
+  const [stars, setStars] = useState(() => loadPhraseStars());
+  const [open, setOpen] = useState(false);
+  const list = getSpeakingScenarios(lang).flatMap((sc) =>
+    sc.phrases.map((p, i) => ({ sid: `sp-${sc.id}-${i}`, p, sc })).filter((x) => stars.has(x.sid)),
+  );
+  return (
+    <div className="mt-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-4">
+      <div className="flex items-center gap-2">
+        <div className="flex-1">
+          <div className="font-bold text-gray-900 dark:text-gray-50">⭐ 星號短句 {list.length}</div>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            {list.length ? "還不熟的短句集中在這裡複習" : "在情境裡的短句按 ☆ 加星號，就會集中到這裡"}
+          </p>
+        </div>
+        {list.length > 0 && (
+          <>
+            <button onClick={() => setOpen((v) => !v)} className="px-3 py-1.5 rounded-full text-sm font-bold bg-white dark:bg-gray-800 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 tap-active">
+              {open ? "收起" : "看清單"}
+            </button>
+            <button
+              onClick={() => navigate(`/drill/session?lang=${lang}&level=${lang === "ja" ? "N4" : "A1"}&topic=sp-star&mode=speak`)}
+              className="px-3 py-1.5 rounded-full text-sm font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-white tap-active"
+            >
+              🗣️ 複習
+            </button>
+          </>
+        )}
+      </div>
+      {open && (
+        <div className="mt-3 bg-white dark:bg-gray-800 rounded-xl divide-y divide-gray-100 dark:divide-gray-700">
+          {list.map(({ sid, p, sc }) => (
+            <div key={sid} className="flex items-center gap-2 px-3 py-2.5">
+              <div className="flex-1 min-w-0">
+                <p className="text-base text-gray-900 dark:text-gray-50">{p.text}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  {p.zh}・{sc.emoji} {sc.title}
+                </p>
+              </div>
+              <button onClick={() => setStars(togglePhraseStar(sid))} aria-label="取消星號" className="p-1.5 text-xl leading-none text-amber-400 tap-active">
+                ★
+              </button>
+              <SpeakButton text={p.text} lang={lang} />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── 日常對話 (moved here from the home page) ──────────────────────────────────
+
+function DailyDialogues({ lang }: { lang: Lang }) {
+  const navigate = useNavigate();
+  const datasets = useDialogueDatasets();
+  const colors: Record<string, { bg: string; icon: string }> = {
+    N5: { bg: "bg-green-500", icon: "🌱" },
+    N4: { bg: "bg-blue-500", icon: "📗" },
+    N3: { bg: "bg-purple-500", icon: "📘" },
+  };
+  const items =
+    lang === "de"
+      ? GERMAN_LEVELS.map((l) => ({ key: l.level, bg: l.color, icon: l.emoji, sub: "", to: `/de/dialogue/${l.level.toLowerCase()}` }))
+      : datasets.map((ds) => ({
+          key: ds.level,
+          bg: colors[ds.level]?.bg ?? "bg-gray-500",
+          icon: colors[ds.level]?.icon ?? "💬",
+          sub: `${ds.dialogues.length} 個對話`,
+          to: `/dialogue/${ds.level.toLowerCase()}`,
+        }));
+  if (items.length === 0) return null;
+  return (
+    <div className="mt-4">
+      <div className="font-bold text-gray-900 dark:text-gray-50">💬 日常對話</div>
+      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 mb-2">情境會話練習，每句附{lang === "de" ? "德文" : "日文"}發音，可全部播放或跟讀</p>
+      <div className="grid grid-cols-3 gap-3">
+        {items.map((it) => (
+          <button key={it.key} onClick={() => navigate(it.to)} className={`${it.bg} text-white rounded-2xl p-3 text-center tap-active shadow-sm`}>
+            <div className="text-2xl">{it.icon}</div>
+            <div className="text-lg font-bold">{it.key}</div>
+            {it.sub && <div className="text-xs opacity-80">{it.sub}</div>}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ── List view ────────────────────────────────────────────────────────────────
 
 function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRecord>; lang: Lang }) {
@@ -137,6 +233,8 @@ function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRec
       </div>
 
       <FreeTopic lang={lang} />
+      <StarredPhrases lang={lang} />
+      <DailyDialogues lang={lang} />
 
       {/* How to */}
       <div className="mt-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4">
@@ -231,6 +329,7 @@ function ScenarioDetail({
   const lang = scenarioLang(s);
   const SPEAKING_SCENARIOS = getSpeakingScenarios(lang);
   const prompt = buildChatGptPrompt(s, opts);
+  const [stars, setStars] = useState(() => loadPhraseStars());
   const rec = progress[s.id];
   const idx = SPEAKING_SCENARIOS.findIndex((x) => x.id === s.id);
   const next = SPEAKING_SCENARIOS[(idx + 1) % SPEAKING_SCENARIOS.length];
@@ -314,15 +413,27 @@ function ScenarioDetail({
       {/* Phrases */}
       <h3 className="mt-6 mb-2 text-sm font-semibold text-gray-500 dark:text-gray-400">🗣️ 必背短句（先跟著念再去聊）</h3>
       <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 divide-y divide-gray-100 dark:divide-gray-700">
-        {s.phrases.map((p, i) => (
-          <div key={i} className="flex items-center gap-2 px-4 py-3">
-            <div className="flex-1 min-w-0">
-              <p className="text-base font-medium text-gray-900 dark:text-gray-50 leading-relaxed">{p.text}</p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">{p.zh}</p>
+        {s.phrases.map((p, i) => {
+          const sid = `sp-${s.id}-${i}`;
+          const on = stars.has(sid);
+          return (
+            <div key={i} className={`flex items-center gap-2 px-4 py-3 ${on ? "bg-amber-50/60 dark:bg-amber-900/10" : ""}`}>
+              <div className="flex-1 min-w-0">
+                <p className="text-base font-medium text-gray-900 dark:text-gray-50 leading-relaxed">{p.text}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">{p.zh}</p>
+              </div>
+              <button
+                onClick={() => setStars(togglePhraseStar(sid))}
+                aria-label={on ? "取消星號" : "加星號"}
+                title={on ? "取消星號" : "還不熟，加星號多複習"}
+                className={`p-1.5 text-xl leading-none tap-active ${on ? "text-amber-400" : "text-gray-300 dark:text-gray-600"}`}
+              >
+                {on ? "★" : "☆"}
+              </button>
+              <SpeakButton text={p.text} lang={lang} />
             </div>
-            <SpeakButton text={p.text} lang={lang} />
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <button

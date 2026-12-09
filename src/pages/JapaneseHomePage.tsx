@@ -202,40 +202,11 @@ export default function JapaneseHomePage() {
       {/* Daily Dialogue + Listening sections */}
       {dialogueDatasets.length > 0 && (
         <>
-          {/* 日常對話 */}
-          <div className="mt-10">
-            <div className="mb-4">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-gray-50 mb-1">日常對話</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">情境會話練習，每句附日文發音</p>
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              {dialogueDatasets.map((ds) => {
-                const dialogueColors: Record<string, { bg: string; icon: string }> = {
-                  N5: { bg: "bg-green-500 hover:bg-green-600", icon: "🌱" },
-                  N4: { bg: "bg-blue-500 hover:bg-blue-600", icon: "📗" },
-                  N3: { bg: "bg-purple-500 hover:bg-purple-600", icon: "📘" },
-                };
-                const s = dialogueColors[ds.level] ?? { bg: "bg-gray-500 hover:bg-gray-600", icon: "💬" };
-                return (
-                  <button
-                    key={ds.level}
-                    onClick={() => navigate(`/dialogue/${ds.level.toLowerCase()}`)}
-                    className={`${s.bg} text-white rounded-2xl p-4 text-center transition-colors tap-active shadow-sm`}
-                  >
-                    <div className="text-3xl mb-2">{s.icon}</div>
-                    <div className="text-lg font-bold">{ds.level}</div>
-                    <div className="text-xs opacity-80 mt-0.5">{ds.dialogues.length} 個對話</div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {/* AI 口說陪練 */}
           <div className="mt-8">
             <div className="mb-4">
               <h2 className="text-xl font-bold text-gray-900 dark:text-gray-50 mb-1">AI 口說陪練</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">24 個 N4 生活情境＋自由主題，直接跟免費 AI 用日文聊天</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">跟免費 AI 用日文聊天・24 個 N4 情境短句・日常對話（N5／N4／N3）</p>
             </div>
             <button
               onClick={() => navigate("/speaking")}
@@ -244,7 +215,7 @@ export default function JapaneseHomePage() {
               <div className="text-4xl">🎙️</div>
               <div className="text-left">
                 <div className="text-lg font-bold">情境口說練習</div>
-                <div className="text-xs opacity-80 mt-0.5">點餐・問路・看醫生・面試・聊天⋯⋯</div>
+                <div className="text-xs opacity-80 mt-0.5">AI 聊天・⭐ 星號短句・日常對話跟讀</div>
               </div>
               <svg className="w-5 h-5 ml-auto opacity-60" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />

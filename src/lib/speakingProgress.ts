@@ -41,3 +41,26 @@ export function saveSpeakingOpts<T>(opts: T): void {
     localStorage.setItem(OPTS_KEY, JSON.stringify(opts));
   } catch { /* ignore */ }
 }
+
+// ── ⭐ starred scenario phrases (ids = drill sentence ids `sp-{scenario}-{i}`) ──
+const STAR_KEY = "jp-learner:speaking-stars";
+
+export function loadPhraseStars(): Set<string> {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(STAR_KEY) ?? "[]"));
+  } catch {
+    return new Set();
+  }
+}
+
+export function togglePhraseStar(id: string): Set<string> {
+  const s = loadPhraseStars();
+  if (s.has(id)) s.delete(id);
+  else s.add(id);
+  try {
+    localStorage.setItem(STAR_KEY, JSON.stringify([...s]));
+  } catch {
+    /* ignore */
+  }
+  return s;
+}

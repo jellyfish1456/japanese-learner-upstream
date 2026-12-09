@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { findTopic, getDrillLevels, TOPIC_GROUPS, topicGroup, type DrillSentence, type TopicGroup } from "../data/drill";
 import CopyButton from "../components/CopyButton";
 import Furigana from "../components/Furigana";
+import { loadPhraseStars } from "../lib/speakingProgress";
 import { loadNoteStars } from "../data/notes";
 import type { Lang } from "../lib/language";
 import { addDailyCount, gradeCard, isDue, loadDrill, today, type DrillMode } from "../lib/drillProgress";
@@ -24,8 +25,11 @@ function buildQueue(lang: Lang, level: string, topicId: string | null, group: To
   const cards = loadDrill();
   const day = today();
   const stars = topicId?.startsWith("note-star-") ? loadNoteStars() : null;
+  const spStars = topicId === "sp-star" ? loadPhraseStars() : null;
   const pool = stars
     ? (findTopic(lang, `note-${lang}`)?.topic.sentences ?? []).filter((s) => stars.has(s.id.replace(/^note-/, "").replace(/-ex$/, "")))
+    : spStars
+    ? getDrillLevels(lang).flatMap((l) => l.topics).filter((t) => t.id.startsWith("sp-")).flatMap((t) => t.sentences).filter((s) => spStars.has(s.id))
     : topicId?.endsWith("*")
     ? getDrillLevels(lang).flatMap((l) => l.topics).filter((t) => t.id.startsWith(topicId.slice(0, -1))).flatMap((t) => t.sentences)
     : topicId
@@ -329,6 +333,8 @@ function Session({ lang, level, topicId, group, mode }: { lang: Lang; level: str
 
   const topicTitle = topicId?.startsWith("note-star-")
     ? "⭐ 星號筆記"
+    : topicId === "sp-star"
+    ? "⭐ 星號短句"
     : topicId?.startsWith("dvx-") && topicId.endsWith("*")
     ? `${level} 單字例句`
     : topicId
