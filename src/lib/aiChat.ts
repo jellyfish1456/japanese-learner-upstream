@@ -3,11 +3,13 @@
  *  - "webllm": model runs in the browser via WebGPU (@mlc-ai/web-llm, lazy-loaded; weights
  *    are downloaded once from Hugging Face and cached by the browser).
  *  - "ollama": optional, the user's own Ollama on this computer (OpenAI-compatible API).
+ *  - "gemini": Google Gemini API free tier with the user's own key (stored only in this
+ *    browser's localStorage, sent only to generativelanguage.googleapis.com).
  * Nothing is sent to a paid service.
  */
 import type { MLCEngineInterface } from "@mlc-ai/web-llm";
 
-export type Backend = "webllm" | "ollama";
+export type Backend = "webllm" | "ollama" | "gemini";
 
 export interface ChatModel {
   id: string;
@@ -24,7 +26,7 @@ export const WEBLLM_MODELS: ChatModel[] = [
 ];
 
 export function canCorrect(s: AiSettings): boolean {
-  return s.backend === "ollama" || (WEBLLM_MODELS.find((m) => m.id === s.model)?.canCorrect ?? false);
+  return s.backend !== "webllm" || (WEBLLM_MODELS.find((m) => m.id === s.model)?.canCorrect ?? false);
 }
 
 export interface AiSettings {
@@ -32,6 +34,8 @@ export interface AiSettings {
   model: string;
   ollamaUrl: string;
   ollamaModel: string;
+  geminiKey: string;
+  geminiModel: string;
   autoSpeak: boolean;
   /** speaking speed of the AI voice (browser TTS rate) */
   rate: number;
@@ -41,10 +45,12 @@ const KEY = "jp-learner:ai-chat";
 
 export function loadAiSettings(): AiSettings {
   const def: AiSettings = {
-    backend: "webllm",
+    backend: "gemini",
     model: WEBLLM_MODELS[0].id,
     ollamaUrl: "http://localhost:11434",
     ollamaModel: "qwen2.5:7b",
+    geminiKey: "",
+    geminiModel: "",
     autoSpeak: true,
     rate: 0.8,
   };
@@ -130,6 +136,7 @@ export async function chat(s: AiSettings, messages: Msg[], onText: (t: string) =
     }
     return stripThink(out);
   }
+  if (s.backend === "gemini") return geminiChat(s, msgs, onText, temperature);
   // Ollama (OpenAI-compatible streaming)
   const res = await fetch(`${s.ollamaUrl.replace(/\/$/, "")}/v1/chat/completions`, {
     method: "POST",
@@ -160,6 +167,88 @@ export async function chat(s: AiSettings, messages: Msg[], onText: (t: string) =
   return stripThink(out);
 }
 
+// ── Gemini (native REST, streaming SSE) ──────────────────────────────────────
+const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
+
+export class GeminiError extends Error {
+  constructor(
+    msg: string,
+    public status: number,
+  ) {
+    super(msg);
+  }
+}
+
+async function geminiFetch(url: string, key: string, init?: RequestInit): Promise<Response> {
+  const res = await fetch(url, { ...init, headers: { "Content-Type": "application/json", "x-goog-api-key": key, ...(init?.headers ?? {}) } });
+  if (!res.ok) {
+    let msg = `${res.status}`;
+    try {
+      msg = (await res.json())?.error?.message ?? msg;
+    } catch {
+      /* ignore */
+    }
+    throw new GeminiError(msg, res.status);
+  }
+  return res;
+}
+
+/** Text chat models usable with this key (newest first). */
+export async function listGeminiModels(key: string): Promise<string[]> {
+  const res = await geminiFetch(`${GEMINI}/models?pageSize=200`, key);
+  const j = (await res.json()) as { models?: { name: string; supportedGenerationMethods?: string[] }[] };
+  return (j.models ?? [])
+    .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
+    .map((m) => m.name.replace(/^models\//, ""))
+    .filter((n) => /^gemini-.*flash/.test(n) && !/(image|tts|audio|live|embed|robotics|computer|exp-)/.test(n))
+    .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+}
+
+/** Prefer a full Flash model (smarter) over Flash-Lite; stable over preview. */
+export function pickGeminiModel(models: string[]): string {
+  const score = (n: string) => (n.includes("lite") ? 0 : 2) + (n.includes("preview") ? 0 : 1);
+  return [...models].sort((a, b) => score(b) - score(a) || b.localeCompare(a, undefined, { numeric: true }))[0] ?? "";
+}
+
+async function geminiChat(s: AiSettings, msgs: Msg[], onText: (t: string) => void, temperature: number): Promise<string> {
+  const system = msgs.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
+  const contents = msgs
+    .filter((m) => m.role !== "system")
+    .map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
+  const res = await geminiFetch(`${GEMINI}/models/${s.geminiModel}:streamGenerateContent?alt=sse`, s.geminiKey, {
+    method: "POST",
+    body: JSON.stringify({
+      ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
+      contents,
+      generationConfig: { temperature, maxOutputTokens: 2048 },
+    }),
+  });
+  if (!res.body) throw new Error("no response");
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  let out = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split("\n");
+    buf = lines.pop() ?? "";
+    for (const line of lines) {
+      const d = line.replace(/^data:\s*/, "").trim();
+      if (!d.startsWith("{")) continue;
+      try {
+        const parts = JSON.parse(d).candidates?.[0]?.content?.parts as { text?: string; thought?: boolean }[] | undefined;
+        for (const p of parts ?? []) if (p.text && !p.thought) out += p.text;
+        onText(stripThink(out));
+      } catch {
+        /* partial */
+      }
+    }
+  }
+  return stripThink(out);
+}
+
 export async function pingOllama(url: string): Promise<string[]> {
   const res = await fetch(`${url.replace(/\/$/, "")}/api/tags`);
   if (!res.ok) throw new Error(String(res.status));
@@ -178,7 +267,7 @@ export interface ChatTopic {
   casual?: boolean;
 }
 
-export function systemPrompt(t: ChatTopic): string {
+export function systemPrompt(t: ChatTopic, withFix = false): string {
   const ja = t.lang === "ja";
   const L = ja ? "Japanese" : "German";
   const level = ja ? "JLPT N4 (simple words, short sentences)" : "CEFR A2 (simple words, short sentences)";
@@ -190,14 +279,21 @@ The LEARNER is: ${t.myRole}. Never speak the learner's lines.
 ${t.tasks.length ? `The learner wants to practise: ${t.tasks.join("; ")}` : ""}
 Rules: level ${level}, ${style}. Say only 1-2 short sentences per turn and ask one question at a time. Stay in the scene.
 
-ALWAYS answer in exactly this format (2 lines):
+ALWAYS answer in exactly this format (${withFix ? 3 : 2} lines):
 ${ja ? "JA" : "DE"}: <your reply in ${L}>
-ZH: <the same reply translated into Traditional Chinese>`;
+ZH: <the same reply translated into Traditional Chinese>${
+    withFix
+      ? `
+FIX: <check the learner's LAST message only. If it has a real ${L} grammar/word mistake, write: corrected natural sentence（short explanation in Traditional Chinese）. Natural short answers like "ラーメンを一つ" are fine. If it is fine, or there is no learner message yet, write: OK>`
+      : ""
+  }`;
 }
 
 export interface Parsed {
   text: string;
   zh: string;
+  /** only with systemPrompt(…, true): "" = fine / absent */
+  fix: string;
 }
 
 /** Parses the 3-line format; tolerant of partial (streaming) and off-format output. */
@@ -211,7 +307,9 @@ export function parseReply(raw: string, lang: "ja" | "de"): Parsed {
   const zh = get("ZH", ["FIX", tag]);
   if (!text && !/^\s*(ZH|FIX)\s*[:：]/i.test(raw)) text = raw.replace(/\n\s*(ZH|FIX)\s*[:：][\s\S]*$/i, "").trim();
   text = text.replace(/^["「]|["」]$/g, "");
-  return { text, zh };
+  let fix = get("FIX", [tag, "ZH"]);
+  if (/^(OK|NONE|なし|無|没有|沒有)\b/i.test(fix) || fix === "-") fix = "";
+  return { text, zh, fix };
 }
 
 /** Separate single-task call: small models correct far better when that is the only job. */

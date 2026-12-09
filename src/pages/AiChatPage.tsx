@@ -9,7 +9,10 @@ import {
   chat,
   cleanCorrection,
   correctionMessages,
+  GeminiError,
   hasWebGPU,
+  listGeminiModels,
+  pickGeminiModel,
   hintPrompt,
   startMessage,
   isModelCached,
@@ -71,6 +74,8 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
     Promise.all(WEBLLM_MODELS.map(async (m) => [m.id, await isModelCached(m.id)] as const)).then((r) => setCached(Object.fromEntries(r)));
   }, []);
 
+  const [geminiModels, setGeminiModels] = useState<string[]>([]);
+
   const start = async () => {
     setErr("");
     setLoading(true);
@@ -80,6 +85,13 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
           setProgress(p);
           setPtext(t);
         });
+      } else if (settings.backend === "gemini") {
+        if (!settings.geminiKey) throw new Error("請先貼上金鑰");
+        const models = await listGeminiModels(settings.geminiKey);
+        setGeminiModels(models);
+        const model = models.includes(settings.geminiModel) ? settings.geminiModel : pickGeminiModel(models);
+        if (!model) throw new Error("這把金鑰找不到可用的 Gemini Flash 模型");
+        setSettings({ ...settings, geminiModel: model });
       } else {
         const models = await pingOllama(settings.ollamaUrl);
         if (!models.some((m) => m === settings.ollamaModel || m.startsWith(`${settings.ollamaModel}:`)))
@@ -88,7 +100,9 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
       onReady();
     } catch (e) {
       setErr(
-        settings.backend === "ollama"
+        settings.backend === "gemini"
+          ? `Gemini 金鑰不能用：${(e as Error).message}`
+          : settings.backend === "ollama"
           ? `連不到 Ollama：${(e as Error).message}。請確認 Ollama 有開，並用 OLLAMA_ORIGINS="*" 啟動。`
           : `載入失敗：${(e as Error).message}。可以改用「輕量」模型再試一次。`,
       );
@@ -108,12 +122,53 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
 
   return (
     <div className="mt-4">
-      <div className="grid grid-cols-2 gap-1 p-1 bg-gray-200/70 dark:bg-gray-800 rounded-2xl">
-        {tab("webllm", "📱 瀏覽器內建模型")}
-        {tab("ollama", "💻 Mac 的 Ollama")}
+      <div className="grid grid-cols-3 gap-1 p-1 bg-gray-200/70 dark:bg-gray-800 rounded-2xl">
+        {tab("gemini", "✨ Gemini（推薦）")}
+        {tab("webllm", "📱 內建小模型")}
+        {tab("ollama", "💻 Mac Ollama")}
       </div>
 
-      {settings.backend === "webllm" ? (
+      {settings.backend === "gemini" ? (
+        <div className="mt-3 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+          <p>用 Google Gemini 的免費額度，對話品質接近 ChatGPT，手機也能用。只要申請一次免費金鑰：</p>
+          <ol className="ml-5 list-decimal space-y-0.5">
+            <li>
+              打開{" "}
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" className="text-blue-600 dark:text-blue-400 underline">
+                Google AI Studio 金鑰頁
+              </a>
+              ，用你的 Google 帳號登入
+            </li>
+            <li>按「Create API key（建立 API 金鑰）」，不用綁信用卡</li>
+            <li>複製金鑰，貼到下面</li>
+          </ol>
+          <input
+            value={settings.geminiKey}
+            onChange={(e) => setSettings({ ...settings, geminiKey: e.target.value.trim() })}
+            placeholder="貼上金鑰（AIza…）"
+            type="password"
+            autoComplete="off"
+            className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono"
+          />
+          {geminiModels.length > 0 && (
+            <label className="block">
+              模型
+              <select
+                value={settings.geminiModel}
+                onChange={(e) => setSettings({ ...settings, geminiModel: e.target.value })}
+                className="mt-1 w-full px-3 py-2 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+              >
+                {geminiModels.map((m) => (
+                  <option key={m}>{m}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <p className="text-xs text-gray-400">
+            金鑰只存在這個瀏覽器裡，只會傳給 Google。免費額度每天有次數上限；Google 可能用免費版的對話內容改進產品，請不要聊個人隱私。
+          </p>
+        </div>
+      ) : settings.backend === "webllm" ? (
         <>
           <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
             免費、在你的裝置上執行，對話不會傳出去。第一次要下載模型（建議連 Wi-Fi），之後就不用再下載。小模型的日文偶爾會怪怪的，糾正內容請當參考。
@@ -280,7 +335,7 @@ export default function AiChatPage() {
     // keep the prompt small for 4k-context models: system + opening + last 10 turns
     const msgs: Msg[] = ts.map((t) => ({ role: t.role, content: t.raw }));
     const tail = msgs.length > 10 ? msgs.slice(-10) : msgs;
-    return [{ role: "system", content: systemPrompt(topic) }, ...(tail[0]?.role === "assistant" ? [{ role: "user" as const, content: startMessage(topic) }] : []), ...tail];
+    return [{ role: "system", content: systemPrompt(topic, settings.backend === "gemini") }, ...(tail[0]?.role === "assistant" ? [{ role: "user" as const, content: startMessage(topic) }] : []), ...tail];
   };
 
   const send = async (text: string | null) => {
@@ -289,7 +344,7 @@ export default function AiChatPage() {
     setHints([]);
     stopSpeaking();
     const base: Turn[] = text ? [...turns, { role: "user", raw: text, done: true }] : turns;
-    const msgs = text ? history(base) : [{ role: "system" as const, content: systemPrompt(topic) }, { role: "user" as const, content: startMessage(topic) }];
+    const msgs = text ? history(base) : [{ role: "system" as const, content: systemPrompt(topic, settings.backend === "gemini") }, { role: "user" as const, content: startMessage(topic) }];
     setTurns([...base, { role: "assistant", raw: "", done: false }]);
     setInput("");
     setBusy(true);
@@ -299,14 +354,23 @@ export default function AiChatPage() {
       const p = parseReply(out, lang);
       if (settings.autoSpeak && p.text) speak(p.text, lang, settings.rate);
       if (text) recordAction();
-      if (text && canCorrect(settings)) {
+      if (text && settings.backend === "gemini") {
+        // strong model: the correction came in the same reply (FIX line) — one request per turn
+        const fix = cleanCorrection(p.fix || "OK", text);
+        const ui = base.length - 1;
+        setTurns((cur) => cur.map((t, k) => (k === ui ? { ...t, fix } : t)));
+      } else if (text && canCorrect(settings)) {
         // grammar check of what the user said, shown under their bubble
         const fix = cleanCorrection(await chat(settings, correctionMessages(lang, text), () => {}, 100, 0), text);
         const ui = base.length - 1;
         setTurns((cur) => cur.map((t, k) => (k === ui ? { ...t, fix } : t)));
       }
     } catch (e) {
-      setErr(`AI 沒有回應：${(e as Error).message}`);
+      setErr(
+        e instanceof GeminiError && e.status === 429
+          ? `今天的 Gemini 免費額度用完了或太頻繁（${e.message.slice(0, 120)}）。稍等一下再試，或在設定裡換另一個模型。`
+          : `AI 沒有回應：${(e as Error).message}`,
+      );
       setTurns(base);
     } finally {
       setBusy(false);

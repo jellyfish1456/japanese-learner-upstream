@@ -109,6 +109,16 @@ export const GERMAN_GROUPS: GermanGroup[] = [
     subtitle: "短句練習比背單字更重要",
     sections: [
       {
+        id: "dialogue",
+        emoji: "💬",
+        title: "日常對話",
+        desc: "22 段情境會話，可全部播放或跟讀",
+        gradient: "",
+        byLevel: true,
+        ready: true,
+        planned: ["點餐、購物、問路、看醫生等情境", "每句附中文翻譯與發音", "可當聽力練習題庫"],
+      },
+      {
         id: "listening",
         emoji: "🎧",
         title: "聽力練習",
@@ -122,7 +132,7 @@ export const GERMAN_GROUPS: GermanGroup[] = [
         id: "speaking",
         emoji: "🎙️",
         title: "AI 口說陪練",
-        desc: "AI 聊天・16 個 A1～B1 情境・日常對話（22 段）",
+        desc: "跟 AI 用德文聊天・16 個 A1～B1 情境",
         gradient: "from-emerald-500 to-teal-500",
         route: "/speaking",
         planned: ["A1～B1 生活情境", "任務、必背短句、文法點", "一鍵複製 ChatGPT 指令（和日文版同樣的機制）"],

@@ -12,8 +12,6 @@ import {
 } from "../data/speakingScenarios";
 import { findSpeakingScenario, getSpeakingScenarios } from "../data/speakingIndex";
 import { useLanguage, type Lang } from "../lib/language";
-import { useDialogueDatasets } from "../hooks/useDialogues";
-import { GERMAN_LEVELS } from "../data/germanSections";
 import {
   loadPhraseStars,
   loadSpeakingOpts,
@@ -143,44 +141,6 @@ function StarredPhrases({ lang }: { lang: Lang }) {
   );
 }
 
-// ── 日常對話 (moved here from the home page) ──────────────────────────────────
-
-function DailyDialogues({ lang }: { lang: Lang }) {
-  const navigate = useNavigate();
-  const datasets = useDialogueDatasets();
-  const colors: Record<string, { bg: string; icon: string }> = {
-    N5: { bg: "bg-green-500", icon: "🌱" },
-    N4: { bg: "bg-blue-500", icon: "📗" },
-    N3: { bg: "bg-purple-500", icon: "📘" },
-  };
-  const items =
-    lang === "de"
-      ? GERMAN_LEVELS.map((l) => ({ key: l.level, bg: l.color, icon: l.emoji, sub: "", to: `/de/dialogue/${l.level.toLowerCase()}` }))
-      : datasets.map((ds) => ({
-          key: ds.level,
-          bg: colors[ds.level]?.bg ?? "bg-gray-500",
-          icon: colors[ds.level]?.icon ?? "💬",
-          sub: `${ds.dialogues.length} 個對話`,
-          to: `/dialogue/${ds.level.toLowerCase()}`,
-        }));
-  if (items.length === 0) return null;
-  return (
-    <div className="mt-4">
-      <div className="font-bold text-gray-900 dark:text-gray-50">💬 日常對話</div>
-      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 mb-2">情境會話練習，每句附{lang === "de" ? "德文" : "日文"}發音，可全部播放或跟讀</p>
-      <div className="grid grid-cols-3 gap-3">
-        {items.map((it) => (
-          <button key={it.key} onClick={() => navigate(it.to)} className={`${it.bg} text-white rounded-2xl p-3 text-center tap-active shadow-sm`}>
-            <div className="text-2xl">{it.icon}</div>
-            <div className="text-lg font-bold">{it.key}</div>
-            {it.sub && <div className="text-xs opacity-80">{it.sub}</div>}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // ── List view ────────────────────────────────────────────────────────────────
 
 function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRecord>; lang: Lang }) {
@@ -234,7 +194,6 @@ function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRec
 
       <FreeTopic lang={lang} />
       <StarredPhrases lang={lang} />
-      <DailyDialogues lang={lang} />
 
       {/* How to */}
       <div className="mt-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4">
