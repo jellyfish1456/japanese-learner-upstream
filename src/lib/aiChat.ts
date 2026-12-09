@@ -1,0 +1,277 @@
+/**
+ * AI 口說聊天：free, on-device LLM.
+ *  - "webllm": model runs in the browser via WebGPU (@mlc-ai/web-llm, lazy-loaded; weights
+ *    are downloaded once from Hugging Face and cached by the browser).
+ *  - "ollama": optional, the user's own Ollama on this computer (OpenAI-compatible API).
+ * Nothing is sent to a paid service.
+ */
+import type { MLCEngineInterface } from "@mlc-ai/web-llm";
+
+export type Backend = "webllm" | "ollama";
+
+export interface ChatModel {
+  id: string;
+  label: string;
+  size: string;
+  desc: string;
+  /** small models give wrong corrections → skip the grammar check for them */
+  canCorrect: boolean;
+}
+
+export const WEBLLM_MODELS: ChatModel[] = [
+  { id: "Qwen3-4B-q4f16_1-MLC", label: "標準（推薦）", size: "約 2.3 GB", desc: "Qwen3 4B：會糾正你的日文（約 7～8 成準），Mac／電腦最順", canCorrect: true },
+  { id: "Qwen3-1.7B-q4f16_1-MLC", label: "手機試用版", size: "約 1.1 GB", desc: "Qwen3 1.7B：較舊手機也許跑得動，但日文常出錯，不做糾正", canCorrect: false },
+];
+
+export function canCorrect(s: AiSettings): boolean {
+  return s.backend === "ollama" || (WEBLLM_MODELS.find((m) => m.id === s.model)?.canCorrect ?? false);
+}
+
+export interface AiSettings {
+  backend: Backend;
+  model: string;
+  ollamaUrl: string;
+  ollamaModel: string;
+  autoSpeak: boolean;
+}
+
+const KEY = "jp-learner:ai-chat";
+
+export function loadAiSettings(): AiSettings {
+  const def: AiSettings = {
+    backend: "webllm",
+    model: WEBLLM_MODELS[0].id,
+    ollamaUrl: "http://localhost:11434",
+    ollamaModel: "qwen2.5:7b",
+    autoSpeak: true,
+  };
+  try {
+    const s: AiSettings = { ...def, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
+    if (!WEBLLM_MODELS.some((m) => m.id === s.model)) s.model = def.model;
+    return s;
+  } catch {
+    return def;
+  }
+}
+
+export function saveAiSettings(s: AiSettings): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(s));
+  } catch {
+    /* ignore */
+  }
+}
+
+export async function hasWebGPU(): Promise<boolean> {
+  const gpu = (navigator as unknown as { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu;
+  if (!gpu) return false;
+  try {
+    return (await gpu.requestAdapter()) != null;
+  } catch {
+    return false;
+  }
+}
+
+export async function isModelCached(model: string): Promise<boolean> {
+  try {
+    const webllm = await import("@mlc-ai/web-llm");
+    return await webllm.hasModelInCache(model);
+  } catch {
+    return false;
+  }
+}
+
+// ── engine (one per page session, kept across chats) ─────────────────────────
+let engine: MLCEngineInterface | null = null;
+let engineModel = "";
+
+export async function loadWebLLM(model: string, onProgress: (p: number, text: string) => void): Promise<void> {
+  if (engine && engineModel === model) return;
+  const webllm = await import("@mlc-ai/web-llm");
+  if (engine) {
+    engine.setInitProgressCallback((r) => onProgress(r.progress, r.text));
+    await engine.reload(model);
+  } else {
+    engine = await webllm.CreateMLCEngine(model, {
+      initProgressCallback: (r) => onProgress(r.progress, r.text),
+    });
+  }
+  engineModel = model;
+}
+
+export interface Msg {
+  role: "system" | "user" | "assistant";
+  content: string;
+}
+
+function stripThink(s: string): string {
+  return s.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trimStart();
+}
+
+/** Streams a reply; onText gets the full text so far. Resolves with the final text. */
+export async function chat(s: AiSettings, messages: Msg[], onText: (t: string) => void, maxTokens = 220, temperature = 0.4): Promise<string> {
+  const msgs = messages;
+  let out = "";
+  if (s.backend === "webllm") {
+    if (!engine) throw new Error("model not loaded");
+    const stream = await engine.chat.completions.create({
+      messages: msgs,
+      stream: true,
+      temperature,
+      max_tokens: maxTokens,
+      extra_body: { enable_thinking: false },
+    });
+    for await (const chunk of stream) {
+      out += chunk.choices[0]?.delta?.content ?? "";
+      onText(stripThink(out));
+    }
+    return stripThink(out);
+  }
+  // Ollama (OpenAI-compatible streaming)
+  const res = await fetch(`${s.ollamaUrl.replace(/\/$/, "")}/v1/chat/completions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ model: s.ollamaModel, messages: msgs, stream: true, temperature, max_tokens: maxTokens }),
+  });
+  if (!res.ok || !res.body) throw new Error(`Ollama ${res.status}`);
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split("\n");
+    buf = lines.pop() ?? "";
+    for (const line of lines) {
+      const d = line.replace(/^data:\s*/, "").trim();
+      if (!d || d === "[DONE]") continue;
+      try {
+        out += JSON.parse(d).choices?.[0]?.delta?.content ?? "";
+        onText(stripThink(out));
+      } catch {
+        /* partial line */
+      }
+    }
+  }
+  return stripThink(out);
+}
+
+export async function pingOllama(url: string): Promise<string[]> {
+  const res = await fetch(`${url.replace(/\/$/, "")}/api/tags`);
+  if (!res.ok) throw new Error(String(res.status));
+  const j = (await res.json()) as { models?: { name: string }[] };
+  return (j.models ?? []).map((m) => m.name);
+}
+
+// ── prompt + reply format ────────────────────────────────────────────────────
+export interface ChatTopic {
+  lang: "ja" | "de";
+  title: string;
+  situation: string;
+  aiRole: string;
+  myRole: string;
+  tasks: string[];
+  casual?: boolean;
+}
+
+export function systemPrompt(t: ChatTopic): string {
+  const ja = t.lang === "ja";
+  const L = ja ? "Japanese" : "German";
+  const level = ja ? "JLPT N4 (simple words, short sentences)" : "CEFR A2 (simple words, short sentences)";
+  const style = ja ? (t.casual ? "casual speech (タメ口)" : "polite です・ます form") : t.casual ? "du" : "Sie";
+  return `You are a friendly ${L} conversation partner for a Taiwanese learner. Role-play this scene and speak ONLY ${L} in the conversation.
+Scene: ${t.situation}
+YOU are: ${t.aiRole}. Speak only as this person.
+The LEARNER is: ${t.myRole}. Never speak the learner's lines.
+${t.tasks.length ? `The learner wants to practise: ${t.tasks.join("; ")}` : ""}
+Rules: level ${level}, ${style}. Say only 1-2 short sentences per turn and ask one question at a time. Stay in the scene.
+
+ALWAYS answer in exactly this format (2 lines):
+${ja ? "JA" : "DE"}: <your reply in ${L}>
+ZH: <the same reply translated into Traditional Chinese>`;
+}
+
+export interface Parsed {
+  text: string;
+  zh: string;
+}
+
+/** Parses the 3-line format; tolerant of partial (streaming) and off-format output. */
+export function parseReply(raw: string, lang: "ja" | "de"): Parsed {
+  const tag = lang === "ja" ? "JA" : "DE";
+  const get = (k: string, next: string[]) => {
+    const m = raw.match(new RegExp(`${k}\\s*[:：]\\s*([\\s\\S]*?)(?=\\n\\s*(?:${next.join("|")})\\s*[:：]|$)`, "i"));
+    return m ? m[1].trim() : "";
+  };
+  let text = get(tag, ["ZH", "FIX"]);
+  const zh = get("ZH", ["FIX", tag]);
+  if (!text && !/^\s*(ZH|FIX)\s*[:：]/i.test(raw)) text = raw.replace(/\n\s*(ZH|FIX)\s*[:：][\s\S]*$/i, "").trim();
+  text = text.replace(/^["「]|["」]$/g, "");
+  return { text, zh };
+}
+
+/** Separate single-task call: small models correct far better when that is the only job. */
+export function correctionMessages(lang: "ja" | "de", sentence: string): Msg[] {
+  const L = lang === "ja" ? "Japanese" : "German";
+  const ex =
+    lang === "ja"
+      ? "Input: 昨日は友達と映画を見ます。\nOutput: 昨日は友達と映画を見ました。（過去的事要用過去式 ました）\nInput: カードで払えますか。\nOutput: OK"
+      : "Input: Ich habe gestern ins Kino gegangen.\nOutput: Ich bin gestern ins Kino gegangen.（gehen 的完成式用 sein）\nInput: Kann ich mit Karte zahlen?\nOutput: OK";
+  return [
+    {
+      role: "system",
+      content: `You are a strict ${L} teacher. Check ONE sentence written by a learner. If it is correct and natural, output exactly: OK
+Otherwise output one line: the corrected natural ${L} sentence, then a short explanation in Traditional Chinese in full-width brackets（）. No other text.
+${ex}`,
+    },
+    { role: "user", content: `Input: ${sentence}\nOutput:` },
+  ];
+}
+
+/** Returns "" when the sentence is fine. */
+export function cleanCorrection(raw: string, sentence: string): string {
+  const t = raw
+    .replace(/<[^>]+>/g, "")
+    .replace(/^\s*Output\s*[:：]\s*/i, "")
+    .split("\n")[0]
+    .trim();
+  if (!t || /^(OK|correct|正確|なし|NONE)\b/i.test(t)) return "";
+  const corrected = t.replace(/[（(][\s\S]*$/, "").trim();
+  const norm = (x: string) => x.replace(/[\s。．.!！?？、,]/g, "");
+  if (norm(corrected) === norm(sentence)) return ""; // "fixed" to the same sentence → ignore
+  return t;
+}
+
+/** Hidden first user turn that makes the AI open the scene in its own role. */
+export function startMessage(t: ChatTopic): string {
+  return `Start the conversation now: say your first line as ${t.aiRole}, speaking to the learner (${t.myRole}).`;
+}
+
+export function hintPrompt(t: ChatTopic): string {
+  const L = t.lang === "ja" ? "Japanese" : "German";
+  return `Pause the role-play. You are now a teacher helping the learner (${t.myRole}). Write 2 different short ${L} sentences the learner could say to answer YOUR last line above${t.tasks.length ? ` and move toward these goals: ${t.tasks.join("; ")}` : ""}.
+Output exactly 2 lines, each in the form: ${L} sentence｜Traditional Chinese translation
+No greetings, no other text.`;
+}
+
+/** Hints come back either as "sentence｜中文" lines or as JA:/ZH: pairs — accept both. */
+export function parseHints(raw: string, lang: "ja" | "de"): { text: string; zh: string }[] {
+  const tag = lang === "ja" ? "JA" : "DE";
+  const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+  const out: { text: string; zh: string }[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i].replace(/^\s*[-*\d.、)]+\s*/, "");
+    const m = l.match(new RegExp(`^${tag}\\s*[:：]\\s*(.+)$`, "i"));
+    if (m) {
+      const next = lines[i + 1]?.match(/^ZH\s*[:：]\s*(.+)$/i);
+      const [a, b] = m[1].split(/[｜|]/);
+      out.push({ text: a.trim(), zh: (next?.[1] ?? b ?? "").trim() });
+      if (next) i++;
+    } else if (/[｜|]/.test(l) && !/^ZH\s*[:：]/i.test(l)) {
+      const [a, b] = l.split(/[｜|]/);
+      out.push({ text: a.trim(), zh: (b ?? "").trim() });
+    }
+  }
+  return out.filter((h) => h.text).slice(0, 3);
+}

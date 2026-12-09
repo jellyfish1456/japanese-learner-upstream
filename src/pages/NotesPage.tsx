@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import CopyButton from "../components/CopyButton";
 import Furigana from "../components/Furigana";
 import SpeakButton from "../components/SpeakButton";
-import { loadNoteStars, noteGroups, toggleNoteStar, type NoteItem, type NoteLang } from "../data/notes";
+import { CHAT_GROUP, loadNoteStars, noteGroups, removeChatNote, toggleNoteStar, type NoteItem, type NoteLang } from "../data/notes";
 
 const PER_PAGE = 20;
 
@@ -48,7 +48,7 @@ function Pager({ page, pages, go }: { page: number; pages: number; go: (p: numbe
   );
 }
 
-function ItemRow({ it, lang, starred, onStar }: { it: NoteItem; lang: NoteLang; starred: boolean; onStar: () => void }) {
+function ItemRow({ it, lang, starred, onStar, onDelete }: { it: NoteItem; lang: NoteLang; starred: boolean; onStar: () => void; onDelete?: () => void }) {
   return (
     <div className={`px-4 py-3 ${starred ? "bg-amber-50/60 dark:bg-amber-900/10" : ""}`}>
       <div className="flex items-start gap-2">
@@ -71,6 +71,11 @@ function ItemRow({ it, lang, starred, onStar }: { it: NoteItem; lang: NoteLang; 
         </button>
         <SpeakButton text={it.text} lang={lang} />
         {lang === "ja" && <CopyButton text={it.text} />}
+        {onDelete && (
+          <button onClick={onDelete} aria-label="刪除" className="p-1.5 text-base leading-none text-gray-300 dark:text-gray-600 tap-active">
+            🗑
+          </button>
+        )}
       </div>
       {it.ex && (
         <div className="mt-2 flex items-start gap-2 bg-gray-50 dark:bg-gray-900/40 rounded-xl px-3 py-2">
@@ -92,7 +97,9 @@ export default function NotesPage() {
   const lang: NoteLang = params.get("lang") === "de" ? "de" : "ja";
   const [q, setQ] = useState("");
   // Each upload (one photo set / video / playlist) is its own section — never mixed.
-  const groups = useMemo(() => noteGroups(lang), [lang]);
+  const [chatRev, setChatRev] = useState(0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const groups = useMemo(() => noteGroups(lang), [lang, chatRev]);
   const gKey = params.get("g");
   const group = useMemo(() => groups.find((g) => g.key === gKey) ?? groups[0], [groups, gKey]);
   const batches = useMemo(() => group?.batches ?? [], [group]);
@@ -167,7 +174,7 @@ export default function NotesPage() {
               }}
               className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left tap-active border ${g.key === group?.key ? "bg-blue-500 border-blue-500 text-white" : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100"}`}
             >
-              <span className="text-lg">{g.label.startsWith("YouTube") ? "📺" : "📝"}</span>
+              <span className="text-lg">{g.key === CHAT_GROUP ? "💬" : g.label.startsWith("YouTube") ? "📺" : "📝"}</span>
               <span className="flex-1 min-w-0 font-bold text-sm truncate">{g.label}</span>
               <span className={`text-xs tabular-nums whitespace-nowrap ${g.key === group?.key ? "text-blue-100" : "text-gray-400"}`}>
                 {g.uploaded.slice(5, 10).replace("-", "/")} 上傳・{g.count} 條
@@ -238,7 +245,16 @@ export default function NotesPage() {
               </div>
               <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 divide-y divide-gray-100 dark:divide-gray-700">
                 {rows.map(({ it }) => (
-                  <ItemRow key={it.id} it={it} lang={lang} starred={stars.has(it.id)} onStar={() => setStars(toggleNoteStar(it.id))} />
+                  <ItemRow key={it.id} it={it} lang={lang} starred={stars.has(it.id)} onStar={() => setStars(toggleNoteStar(it.id))}
+                    onDelete={
+                      b.id === "chat"
+                        ? () => {
+                            removeChatNote(it.id);
+                            setChatRev((r) => r + 1);
+                          }
+                        : undefined
+                    }
+                  />
                 ))}
               </div>
             </div>

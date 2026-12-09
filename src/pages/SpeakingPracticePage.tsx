@@ -54,6 +54,37 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
+// ── Free-topic AI chat ───────────────────────────────────────────────────────
+
+function FreeTopic({ lang }: { lang: Lang }) {
+  const navigate = useNavigate();
+  const [topic, setTopic] = useState("");
+  const go = () => navigate(`/speaking/chat/free?lang=${lang}&topic=${encodeURIComponent(topic.trim())}`);
+  return (
+    <div className="mt-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
+      <div className="font-bold text-gray-900 dark:text-gray-50">💬 跟 AI 自由聊天</div>
+      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">免費模型在你的裝置上跑，用說的或打字都可以。輸入想聊的主題：</p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          go();
+        }}
+        className="mt-2 flex gap-2"
+      >
+        <input
+          value={topic}
+          onChange={(e) => setTopic(e.target.value)}
+          placeholder={lang === "de" ? "例：Wochenende、Hobbys" : "例：週末去哪玩、喜歡的食物"}
+          className="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-50"
+        />
+        <button type="submit" className="px-4 rounded-xl font-bold bg-gradient-to-r from-orange-500 to-pink-500 text-white tap-active">
+          開聊
+        </button>
+      </form>
+    </div>
+  );
+}
+
 // ── List view ────────────────────────────────────────────────────────────────
 
 function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRecord>; lang: Lang }) {
@@ -78,7 +109,7 @@ function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRec
 
       <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-50">AI 口說陪練</h2>
       <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-        {lang === "de" ? "🇩🇪 德文 A1～B1 情境" : "🇯🇵 日文 N4 情境"}：選一個情境 → 複製指令 → 到 ChatGPT 用語音模式角色扮演
+        {lang === "de" ? "🇩🇪 德文 A1～B1 情境" : "🇯🇵 日文 N4 情境"}：選一個情境 → 直接跟免費 AI 聊天，或複製指令到 ChatGPT
       </p>
 
       {/* Progress + random */}
@@ -104,6 +135,8 @@ function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRec
           <span className="text-sm font-bold mt-1">隨機情境</span>
         </button>
       </div>
+
+      <FreeTopic lang={lang} />
 
       {/* How to */}
       <div className="mt-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4">
@@ -291,6 +324,13 @@ function ScenarioDetail({
           </div>
         ))}
       </div>
+
+      <button
+        onClick={() => navigate(`/speaking/chat/${s.id}`)}
+        className="mt-4 w-full py-3.5 rounded-xl font-bold bg-gradient-to-r from-orange-500 to-pink-500 text-white tap-active shadow-sm"
+      >
+        💬 直接跟 AI 聊這個情境（免費・在你的裝置上跑）
+      </button>
 
       <button
         onClick={() => navigate(`/drill/session?lang=${lang}&level=${s.level ?? "N4"}&topic=sp-${s.id}&mode=speak`)}

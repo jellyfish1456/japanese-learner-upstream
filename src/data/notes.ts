@@ -59,9 +59,72 @@ export interface NoteGroup {
   count: number;
 }
 
-/** Batches grouped by upload, newest upload first. */
+// ── 💬 AI 聊天收藏: sentences saved from the AI chat, kept in localStorage ─────
+const CHAT_KEY = "jp-learner:chat-notes";
+export const CHAT_GROUP = "AI 聊天收藏";
+
+interface ChatNote extends NoteItem {
+  lang: NoteLang;
+  at: string; // "YYYY-MM-DD HH:mm"
+}
+
+function loadChatNotes(): ChatNote[] {
+  try {
+    return JSON.parse(localStorage.getItem(CHAT_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveChatNotes(list: ChatNote[]): void {
+  try {
+    localStorage.setItem(CHAT_KEY, JSON.stringify(list));
+  } catch {
+    /* ignore */
+  }
+}
+
+function nowStamp(): string {
+  const d = new Date();
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+export function hasChatNote(lang: NoteLang, text: string): boolean {
+  return loadChatNotes().some((n) => n.lang === lang && n.text === text);
+}
+
+/** Save a sentence from the AI chat into 我的筆記 (newest first). */
+export function addChatNote(lang: NoteLang, item: Omit<NoteItem, "id">): void {
+  const list = loadChatNotes();
+  if (list.some((n) => n.lang === lang && n.text === item.text)) return;
+  list.unshift({ ...item, id: `chat-${Date.now().toString(36)}`, lang, at: nowStamp() });
+  saveChatNotes(list);
+}
+
+export function removeChatNote(id: string): void {
+  saveChatNotes(loadChatNotes().filter((n) => n.id !== id));
+}
+
+function chatBatch(lang: NoteLang): NoteBatch | null {
+  const items = loadChatNotes().filter((n) => n.lang === lang);
+  if (items.length === 0) return null;
+  return {
+    id: "chat",
+    date: items[0].at.slice(0, 10),
+    lang,
+    title: CHAT_GROUP,
+    group: CHAT_GROUP,
+    uploaded: items[0].at,
+    items: items.map((n) => ({ id: n.id, text: n.text, reading: n.reading, zh: n.zh, note: n.note, ex: n.ex, exZh: n.exZh, tag: n.tag })),
+  };
+}
+
+/** Batches grouped by upload, newest upload first (includes the local AI 聊天收藏). */
 export function noteGroups(lang: NoteLang): NoteGroup[] {
   const map = new Map<string, NoteGroup>();
+  const cb = chatBatch(lang);
+  if (cb) map.set(CHAT_GROUP, { key: CHAT_GROUP, label: CHAT_GROUP, uploaded: cb.uploaded!, batches: [cb], count: cb.items.length });
   for (const b of notesFor(lang)) {
     const key = b.group ?? b.id;
     const g = map.get(key) ?? { key, label: b.group ?? b.title, uploaded: b.uploaded ?? b.date, batches: [], count: 0 };

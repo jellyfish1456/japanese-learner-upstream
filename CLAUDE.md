@@ -179,6 +179,13 @@ data/
 - **After adding or changing Japanese text, regenerate before pushing:** `npm run audio:ja:collect && npm run audio:ja:generate` (skips existing files, deletes stale ones). `scripts/ja-audio/collect.ts` gathers drill, grammar lessons, notes, kana, vocab (word, reading, 例： example), grammar cards, dialogues, shadowing/news, speaking scenarios, verb forms. If a new screen speaks a new data field, add it to the collector. The voice reads `ttsText()` (drops ～, V/N placeholders, ＋→ etc.) while the filename hashes the displayed text.
 - Workbox caches `/audio/ja/` CacheFirst at runtime (cache `ja-audio`). Pushing needs `git config http.postBuffer 524288000`.
 
+### 💬 AI 口說聊天 (free on-device LLM) — `/speaking/chat/:scenarioId` (`free?lang=&topic=` for free topics)
+- No paid API. `src/lib/aiChat.ts`: backend `webllm` = `@mlc-ai/web-llm` in the browser via WebGPU (lazy `import()`, own chunk `web-llm-*.js`, excluded from Workbox precache via `globIgnores` + `manualChunks` in vite.config.ts); weights download once from Hugging Face and are cached by the browser. Optional backend `ollama` = user's own Ollama on the Mac (OpenAI-compatible `/v1/chat/completions`, needs `OLLAMA_ORIGINS`).
+- Models (`WEBLLM_MODELS`): Qwen3-4B (default, `canCorrect`) and Qwen3-1.7B (phone trial, no correction). Tested 2026-12-09 in the preview: Qwen2.5-3B and Qwen3-1.7B gave wrong corrections; gemma-2-2b-jpn download stalled — don't re-add without testing.
+- Each user turn = 2 calls: role-play reply (format `JA:`/`ZH:` lines, `parseReply`, temp 0.4) then a separate single-task grammar check (`correctionMessages`, temp 0, few-shot; `cleanCorrection` → "" when fine) shown under the user's bubble. Small models are far more reliable with one job per call. The hidden first user turn is `startMessage()` (otherwise the AI speaks the learner's lines). 💡 提示 = `hintPrompt` + `parseHints` (accepts `x｜中文` lines or JA:/ZH: pairs). History trimmed to last 10 turns (4k context).
+- AI replies are spoken with `speak()` → no pre-generated MP3 exists, so it falls back to browser TTS (expected).
+- 📒 收藏 saves to localStorage `jp-learner:chat-notes`; `noteGroups()` adds it as the 「AI 聊天收藏」 upload group on /notes (🗑 delete per item).
+
 ### 筆記整理專區 (user's own notes) — `/notes?lang=ja|de`
 - The user sends photos/videos of handwritten notes; Claude turns them into items and **appends** a new batch file. Never rewrite or renumber old batches.
 - Video → frames: `ffmpeg -i note.mov -vf "fps=1/2,scale=1280:-1" frames/%03d.jpg`, read frames, dedupe items that appear in several frames.

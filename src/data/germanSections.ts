@@ -132,7 +132,7 @@ export const GERMAN_GROUPS: GermanGroup[] = [
         id: "speaking",
         emoji: "🎙️",
         title: "AI 口說陪練",
-        desc: "16 個 A1～B1 情境，複製指令到 ChatGPT 角色扮演",
+        desc: "16 個 A1～B1 情境，直接跟免費 AI 聊天或用 ChatGPT",
         gradient: "from-emerald-500 to-teal-500",
         route: "/speaking",
         planned: ["A1～B1 生活情境", "任務、必背短句、文法點", "一鍵複製 ChatGPT 指令（和日文版同樣的機制）"],

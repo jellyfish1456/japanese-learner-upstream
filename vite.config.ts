@@ -9,6 +9,13 @@ export default defineConfig({
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
   },
   base: '/japanese-learner-upstream/',
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: (id: string) => (id.includes('@mlc-ai/web-llm') ? 'web-llm' : undefined),
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -50,6 +57,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json,woff2}'],
+        // web-llm (AI 聊天, ~6 MB) is lazy-loaded only on the chat page — don't precache it.
+        globIgnores: ['**/web-llm-*.js'],
         navigateFallback: '/japanese-learner-upstream/index.html',
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024, // 4 MiB

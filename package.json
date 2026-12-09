@@ -19,6 +19,7 @@
     "furigana": "vite build --ssr scripts/furigana/collect.ts --outDir node_modules/.furigana --emptyOutDir --logLevel error && node node_modules/.furigana/collect.js && python3 scripts/furigana/generate.py"
   },
   "dependencies": {
+    "@mlc-ai/web-llm": "^0.2.89",
     "pdfjs-dist": "^5.6.205",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

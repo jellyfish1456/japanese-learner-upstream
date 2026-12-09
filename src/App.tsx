@@ -29,6 +29,7 @@ import DailyPracticePage from "./pages/DailyPracticePage";
 import PhraseSearchPage from "./pages/PhraseSearchPage";
 import QuickQuizPage from "./pages/QuickQuizPage";
 import JlptPracticePage from "./pages/JlptPracticePage";
+import AiChatPage from "./pages/AiChatPage";
 import SpeakingPracticePage from "./pages/SpeakingPracticePage";
 import GermanComingSoonPage from "./pages/GermanComingSoonPage";
 import GermanVocabPage from "./pages/GermanVocabPage";
@@ -80,6 +81,7 @@ export default function App() {
           <Route path="/drill" element={<DrillHomePage />} />
           <Route path="/drill/session" element={<DrillSessionPage />} />
           <Route path="/speaking" element={<SpeakingPracticePage />} />
+          <Route path="/speaking/chat/:scenarioId" element={<AiChatPage />} />
           <Route path="/speaking/:scenarioId" element={<SpeakingPracticePage />} />
           <Route path="/jlpt" element={<JlptPracticePage />} />
           <Route path="/jlpt/:level" element={<JlptPracticePage />} />

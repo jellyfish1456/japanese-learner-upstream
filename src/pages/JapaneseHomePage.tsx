@@ -235,7 +235,7 @@ export default function JapaneseHomePage() {
           <div className="mt-8">
             <div className="mb-4">
               <h2 className="text-xl font-bold text-gray-900 dark:text-gray-50 mb-1">AI 口說陪練</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">24 個 N4 生活情境，複製指令到 ChatGPT 角色扮演</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">24 個 N4 生活情境＋自由主題，直接跟免費 AI 用日文聊天</p>
             </div>
             <button
               onClick={() => navigate("/speaking")}

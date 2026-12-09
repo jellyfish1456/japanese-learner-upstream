@@ -1,0 +1,468 @@
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import SpeakButton from "../components/SpeakButton";
+import { findSpeakingScenario } from "../data/speakingIndex";
+import { scenarioLang } from "../data/speakingScenarios";
+import { addChatNote, hasChatNote } from "../data/notes";
+import {
+  canCorrect,
+  chat,
+  cleanCorrection,
+  correctionMessages,
+  hasWebGPU,
+  hintPrompt,
+  startMessage,
+  isModelCached,
+  loadAiSettings,
+  loadWebLLM,
+  parseHints,
+  parseReply,
+  pingOllama,
+  saveAiSettings,
+  systemPrompt,
+  WEBLLM_MODELS,
+  type AiSettings,
+  type ChatTopic,
+  type Msg,
+} from "../lib/aiChat";
+import { canRecognize, listenOnce, speak, stopSpeaking, type ListenHandle } from "../lib/speech";
+import { recordAction } from "../lib/streak";
+
+interface Turn {
+  role: "user" | "assistant";
+  raw: string; // what goes back into the model history
+  done: boolean;
+  fix?: string; // correction of a user turn ("" = checked, fine)
+}
+
+
+function useTopic(): ChatTopic | null {
+  const { scenarioId } = useParams();
+  const [params] = useSearchParams();
+  if (scenarioId && scenarioId !== "free") {
+    const s = findSpeakingScenario(scenarioId);
+    if (!s) return null;
+    return { lang: scenarioLang(s), title: `${s.emoji} ${s.title}`, situation: s.situation, aiRole: s.aiRole, myRole: s.myRole, tasks: s.tasks, casual: s.casual };
+  }
+  const lang = params.get("lang") === "de" ? "de" : "ja";
+  const topic = (params.get("topic") ?? "").trim() || (lang === "ja" ? "日常の雑談" : "Alltag");
+  return {
+    lang,
+    title: `💬 ${topic}`,
+    situation: `A relaxed chat between two friends about: ${topic}`,
+    aiRole: lang === "ja" ? "a friendly Japanese friend" : "a friendly German friend",
+    myRole: "a Taiwanese friend learning the language",
+    tasks: [],
+    casual: lang === "ja",
+  };
+}
+
+// ── setup: pick model / Ollama, download, load ───────────────────────────────
+function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSettings: (s: AiSettings) => void; onReady: () => void }) {
+  const [gpu, setGpu] = useState<boolean | null>(null);
+  const [cached, setCached] = useState<Record<string, boolean>>({});
+  const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [ptext, setPtext] = useState("");
+  const [err, setErr] = useState("");
+
+  useEffect(() => {
+    hasWebGPU().then(setGpu);
+    Promise.all(WEBLLM_MODELS.map(async (m) => [m.id, await isModelCached(m.id)] as const)).then((r) => setCached(Object.fromEntries(r)));
+  }, []);
+
+  const start = async () => {
+    setErr("");
+    setLoading(true);
+    try {
+      if (settings.backend === "webllm") {
+        await loadWebLLM(settings.model, (p, t) => {
+          setProgress(p);
+          setPtext(t);
+        });
+      } else {
+        const models = await pingOllama(settings.ollamaUrl);
+        if (!models.some((m) => m === settings.ollamaModel || m.startsWith(`${settings.ollamaModel}:`)))
+          throw new Error(`Ollama 裡沒有 ${settings.ollamaModel}，已安裝：${models.join(", ") || "（無）"}`);
+      }
+      onReady();
+    } catch (e) {
+      setErr(
+        settings.backend === "ollama"
+          ? `連不到 Ollama：${(e as Error).message}。請確認 Ollama 有開，並用 OLLAMA_ORIGINS="*" 啟動。`
+          : `載入失敗：${(e as Error).message}。可以改用「輕量」模型再試一次。`,
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const tab = (b: AiSettings["backend"], label: string) => (
+    <button
+      onClick={() => setSettings({ ...settings, backend: b })}
+      className={`py-2 rounded-xl text-sm font-bold tap-active ${settings.backend === b ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm" : "text-gray-500 dark:text-gray-400"}`}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <div className="mt-4">
+      <div className="grid grid-cols-2 gap-1 p-1 bg-gray-200/70 dark:bg-gray-800 rounded-2xl">
+        {tab("webllm", "📱 瀏覽器內建模型")}
+        {tab("ollama", "💻 Mac 的 Ollama")}
+      </div>
+
+      {settings.backend === "webllm" ? (
+        <>
+          <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+            免費、在你的裝置上執行，對話不會傳出去。第一次要下載模型（建議連 Wi-Fi），之後就不用再下載。小模型的日文偶爾會怪怪的，糾正內容請當參考。
+          </p>
+          {gpu === false && (
+            <p className="mt-2 text-sm text-red-500">這個瀏覽器不支援 WebGPU，跑不動內建模型。請用電腦版 Chrome／Edge，或 iOS 26 以上的 Safari；也可以改用 Mac 的 Ollama。</p>
+          )}
+          <div className="mt-3 space-y-2">
+            {WEBLLM_MODELS.map((m) => (
+              <button
+                key={m.id}
+                onClick={() => setSettings({ ...settings, model: m.id })}
+                className={`w-full text-left px-3 py-2.5 rounded-xl border tap-active ${settings.model === m.id ? "border-blue-500 bg-blue-50 dark:bg-blue-900/30" : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800"}`}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-gray-900 dark:text-gray-50">{m.label}</span>
+                  <span className="text-xs text-gray-400">{m.size}</span>
+                  {cached[m.id] && <span className="ml-auto text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ 已下載</span>}
+                </div>
+                <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{m.desc}</div>
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="mt-3 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+          <p>在 Mac 上安裝 Ollama 後，於「終端機」執行下面兩行（第一行下載模型，第二行允許這個網站連線）：</p>
+          <pre className="text-xs bg-gray-900 text-gray-100 rounded-xl p-3 overflow-x-auto whitespace-pre-wrap">{`ollama pull ${settings.ollamaModel}\nlaunchctl setenv OLLAMA_ORIGINS "*"   # 然後重新開啟 Ollama`}</pre>
+          <label className="block">
+            模型名稱
+            <input
+              value={settings.ollamaModel}
+              onChange={(e) => setSettings({ ...settings, ollamaModel: e.target.value.trim() })}
+              className="mt-1 w-full px-3 py-2 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+            />
+          </label>
+          <label className="block">
+            網址
+            <input
+              value={settings.ollamaUrl}
+              onChange={(e) => setSettings({ ...settings, ollamaUrl: e.target.value.trim() })}
+              className="mt-1 w-full px-3 py-2 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+            />
+          </label>
+          <p className="text-xs text-gray-400">推薦：qwen2.5:7b（約 4.7 GB）或 gemma3:12b（日文更自然，約 8 GB）。只能在這台 Mac 的瀏覽器使用。</p>
+        </div>
+      )}
+
+      {loading && settings.backend === "webllm" && (
+        <div className="mt-4">
+          <div className="h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+            <div className="h-full bg-blue-500 transition-all" style={{ width: `${Math.round(progress * 100)}%` }} />
+          </div>
+          <p className="mt-1 text-xs text-gray-400 break-all">
+            {Math.round(progress * 100)}%・{ptext}
+          </p>
+        </div>
+      )}
+      {err && <p className="mt-3 text-sm text-red-500">{err}</p>}
+      <button
+        disabled={loading || (settings.backend === "webllm" && gpu === false)}
+        onClick={start}
+        className="mt-4 w-full py-3.5 rounded-xl font-bold bg-gradient-to-r from-orange-500 to-pink-500 text-white tap-active disabled:opacity-40"
+      >
+        {loading ? "載入中⋯（第一次會比較久）" : settings.backend === "webllm" && !cached[settings.model] ? "⬇️ 下載模型並開始聊天" : "💬 開始聊天"}
+      </button>
+    </div>
+  );
+}
+
+// ── one AI message ───────────────────────────────────────────────────────────
+function AiBubble({ raw, done, lang }: { raw: string; done: boolean; lang: "ja" | "de" }) {
+  const p = parseReply(raw, lang);
+  const [showZh, setShowZh] = useState(false);
+  const [saved, setSaved] = useState(() => hasChatNote(lang, p.text));
+  return (
+    <div className="max-w-[88%]">
+      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl rounded-tl-sm px-3.5 py-2.5">
+        <div className="text-lg text-gray-900 dark:text-gray-50 leading-relaxed">{p.text || "⋯"}</div>
+        {done && p.zh && (showZh ? <div className="mt-1 text-sm text-gray-500 dark:text-gray-400">{p.zh}</div> : null)}
+        {done && p.text && (
+          <div className="mt-1.5 flex items-center gap-1 -ml-1.5">
+            <SpeakButton text={p.text} lang={lang} />
+            {p.zh && (
+              <button onClick={() => setShowZh((v) => !v)} className="px-2 py-1 text-xs font-bold rounded-lg text-blue-600 dark:text-blue-400 tap-active">
+                {showZh ? "隱藏中文" : "中文"}
+              </button>
+            )}
+            <button
+              disabled={saved}
+              onClick={() => {
+                addChatNote(lang, { text: p.text, zh: p.zh || "（AI 聊天）", tag: "AI 聊天" });
+                setSaved(true);
+              }}
+              className="px-2 py-1 text-xs font-bold rounded-lg text-gray-500 dark:text-gray-400 tap-active disabled:text-emerald-600"
+            >
+              {saved ? "✓ 已收藏" : "📒 收藏"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function FixBox({ fix, lang }: { fix: string; lang: "ja" | "de" }) {
+  const sentence = fix.replace(/[（(][\s\S]*$/, "").trim();
+  const why = fix.slice(sentence.length).trim();
+  const [saved, setSaved] = useState(() => hasChatNote(lang, sentence));
+  return (
+    <div className="mt-1.5 max-w-[85%] bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2">
+      <div className="text-xs font-bold text-amber-700 dark:text-amber-300">✏️ 更自然的說法 <span className="font-normal opacity-70">（AI 建議，僅供參考）</span></div>
+      <div className="text-base text-gray-900 dark:text-gray-50">{sentence}</div>
+      {why && <div className="text-xs text-amber-800 dark:text-amber-200">{why}</div>}
+      <div className="mt-1 flex items-center gap-1 -ml-1.5">
+        <SpeakButton text={sentence} lang={lang} />
+        <button
+          disabled={saved}
+          onClick={() => {
+            addChatNote(lang, { text: sentence, zh: why.replace(/^[（(]|[）)]$/g, "") || "（AI 糾正）", tag: "AI 糾正" });
+            setSaved(true);
+          }}
+          className="px-2 py-1 text-xs font-bold rounded-lg text-gray-500 dark:text-gray-400 tap-active disabled:text-emerald-600"
+        >
+          {saved ? "✓ 已收藏" : "📒 收藏"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ── page ─────────────────────────────────────────────────────────────────────
+export default function AiChatPage() {
+  const navigate = useNavigate();
+  const topic = useTopic();
+  const [settings, setSettingsState] = useState(loadAiSettings);
+  const [ready, setReady] = useState(false);
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [listening, setListening] = useState<ListenHandle | null>(null);
+  const [hints, setHints] = useState<{ text: string; zh: string }[]>([]);
+  const [err, setErr] = useState("");
+  const endRef = useRef<HTMLDivElement>(null);
+
+  const setSettings = (s: AiSettings) => {
+    setSettingsState(s);
+    saveAiSettings(s);
+  };
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    return () => stopSpeaking();
+  }, []);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [turns, hints]);
+
+  if (!topic) return <p className="text-center text-gray-400 mt-10">找不到這個情境</p>;
+  const lang = topic.lang;
+
+  const history = (ts: Turn[]): Msg[] => {
+    // keep the prompt small for 4k-context models: system + opening + last 10 turns
+    const msgs: Msg[] = ts.map((t) => ({ role: t.role, content: t.raw }));
+    const tail = msgs.length > 10 ? msgs.slice(-10) : msgs;
+    return [{ role: "system", content: systemPrompt(topic) }, ...(tail[0]?.role === "assistant" ? [{ role: "user" as const, content: startMessage(topic) }] : []), ...tail];
+  };
+
+  const send = async (text: string | null) => {
+    if (busy) return;
+    setErr("");
+    setHints([]);
+    stopSpeaking();
+    const base: Turn[] = text ? [...turns, { role: "user", raw: text, done: true }] : turns;
+    const msgs = text ? history(base) : [{ role: "system" as const, content: systemPrompt(topic) }, { role: "user" as const, content: startMessage(topic) }];
+    setTurns([...base, { role: "assistant", raw: "", done: false }]);
+    setInput("");
+    setBusy(true);
+    try {
+      const out = await chat(settings, msgs, (t) => setTurns([...base, { role: "assistant", raw: t, done: false }]));
+      setTurns([...base, { role: "assistant", raw: out, done: true }]);
+      const p = parseReply(out, lang);
+      if (settings.autoSpeak && p.text) speak(p.text, lang, 0.9);
+      if (text) recordAction();
+      if (text && canCorrect(settings)) {
+        // grammar check of what the user said, shown under their bubble
+        const fix = cleanCorrection(await chat(settings, correctionMessages(lang, text), () => {}, 100, 0), text);
+        const ui = base.length - 1;
+        setTurns((cur) => cur.map((t, k) => (k === ui ? { ...t, fix } : t)));
+      }
+    } catch (e) {
+      setErr(`AI 沒有回應：${(e as Error).message}`);
+      setTurns(base);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const askHint = async () => {
+    if (busy) return;
+    setBusy(true);
+    setHints([]);
+    try {
+      const out = await chat(settings, [...history(turns), { role: "user", content: hintPrompt(topic) }], () => {}, 120);
+      const hs = parseHints(out, lang);
+      setHints(hs);
+      if (hs.length === 0) setErr("這次沒想到提示，再按一次試試");
+    } catch (e) {
+      setErr(`提示失敗：${(e as Error).message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const mic = async () => {
+    if (listening) {
+      listening.stop();
+      return;
+    }
+    stopSpeaking();
+    const h = listenOnce(lang);
+    setListening(h);
+    try {
+      const alts = await h.result;
+      if (alts[0]) send(alts[0]);
+    } catch (e) {
+      setErr(`聽不到聲音：${(e as Error).message}`);
+    } finally {
+      setListening(null);
+    }
+  };
+
+  return (
+    <div className="pb-40">
+      <button onClick={() => navigate(-1)} className="mb-3 text-sm text-blue-600 dark:text-blue-400 tap-active">
+        ‹ 返回
+      </button>
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-50">{topic.title}</h2>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        AI 扮演：{topic.tasks.length ? topic.aiRole : "朋友"}
+      </p>
+      {topic.tasks.length > 0 && (
+        <details className="mt-2 text-sm text-gray-600 dark:text-gray-300">
+          <summary className="cursor-pointer font-bold">🎯 我的任務（{topic.tasks.length}）</summary>
+          <ol className="mt-1 ml-5 list-decimal space-y-0.5">
+            {topic.tasks.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      {!ready ? (
+        <Setup
+          settings={settings}
+          setSettings={setSettings}
+          onReady={() => {
+            setReady(true);
+            send(null);
+          }}
+        />
+      ) : (
+        <>
+          <div className="mt-4 space-y-3">
+            {turns.map((t, i) =>
+              t.role === "user" ? (
+                <div key={i} className="flex flex-col items-end">
+                  <div className="max-w-[85%] bg-blue-500 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-lg">{t.raw}</div>
+                  {t.fix === undefined && i === turns.length - 2 && busy && <div className="mt-1 text-xs text-gray-400">檢查文法中⋯</div>}
+                  {t.fix === "" && <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">✓ 說得很好</div>}
+                  {t.fix && <FixBox fix={t.fix} lang={lang} />}
+                </div>
+              ) : (
+                <div key={i} className="flex">
+                  <AiBubble raw={t.raw} done={t.done} lang={lang} />
+                </div>
+              ),
+            )}
+            {hints.length > 0 && (
+              <div className="bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-3 space-y-2">
+                <div className="text-xs font-bold text-blue-700 dark:text-blue-300">💡 可以這樣回答（點一下送出）</div>
+                {hints.map((h) => (
+                  <button key={h.text} onClick={() => send(h.text)} className="block w-full text-left tap-active">
+                    <div className="text-base text-gray-900 dark:text-gray-50">{h.text}</div>
+                    {h.zh && <div className="text-xs text-gray-500 dark:text-gray-400">{h.zh}</div>}
+                  </button>
+                ))}
+              </div>
+            )}
+            {err && <p className="text-sm text-red-500">{err}</p>}
+            <div ref={endRef} />
+          </div>
+
+          <div className="fixed bottom-0 inset-x-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur border-t border-gray-200 dark:border-gray-800 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <div className="max-w-2xl mx-auto">
+              <div className="flex items-center gap-2 mb-2 text-xs">
+                <button onClick={askHint} disabled={busy || turns.length === 0} className="px-2.5 py-1 rounded-full font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 tap-active disabled:opacity-40">
+                  💡 提示
+                </button>
+                <label className="flex items-center gap-1 text-gray-500 dark:text-gray-400">
+                  <input type="checkbox" checked={settings.autoSpeak} onChange={(e) => setSettings({ ...settings, autoSpeak: e.target.checked })} />
+                  自動朗讀
+                </label>
+                <button
+                  onClick={() => {
+                    stopSpeaking();
+                    setTurns([]);
+                    setHints([]);
+                    send(null);
+                  }}
+                  disabled={busy}
+                  className="ml-auto px-2.5 py-1 rounded-full font-bold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 tap-active disabled:opacity-40"
+                >
+                  ↺ 重新開始
+                </button>
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (input.trim()) send(input.trim());
+                }}
+                className="flex items-center gap-2"
+              >
+                {canRecognize() && (
+                  <button
+                    type="button"
+                    onClick={mic}
+                    disabled={busy && !listening}
+                    aria-label="用說的"
+                    className={`w-12 h-12 shrink-0 rounded-full text-xl tap-active disabled:opacity-40 ${listening ? "bg-red-500 text-white animate-pulse" : "bg-gradient-to-br from-orange-500 to-pink-500 text-white"}`}
+                  >
+                    🎤
+                  </button>
+                )}
+                <input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder={listening ? "請說⋯" : lang === "ja" ? "用日文說或打字⋯" : "Auf Deutsch⋯"}
+                  className="flex-1 min-w-0 px-4 py-3 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50"
+                />
+                <button type="submit" disabled={busy || !input.trim()} className="w-12 h-12 shrink-0 rounded-full bg-blue-500 text-white text-lg font-bold tap-active disabled:opacity-40">
+                  ↑
+                </button>
+              </form>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
