@@ -36,6 +36,8 @@ export interface AiSettings {
   ollamaModel: string;
   geminiKey: string;
   geminiModel: string;
+  /** Flash models available to this key, best first (from listGeminiModels) */
+  geminiModels: string[];
   autoSpeak: boolean;
   /** speaking speed of the AI voice (browser TTS rate) */
   rate: number;
@@ -51,6 +53,7 @@ export function loadAiSettings(): AiSettings {
     ollamaModel: "qwen2.5:7b",
     geminiKey: "",
     geminiModel: "",
+    geminiModels: [],
     autoSpeak: true,
     rate: 0.8,
   };
@@ -203,18 +206,50 @@ export async function listGeminiModels(key: string): Promise<string[]> {
     .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
 }
 
-/** Prefer a full Flash model (smarter) over Flash-Lite; stable over preview. */
-export function pickGeminiModel(models: string[]): string {
-  const score = (n: string) => (n.includes("lite") ? 0 : 2) + (n.includes("preview") ? 0 : 1);
-  return [...models].sort((a, b) => score(b) - score(a) || b.localeCompare(a, undefined, { numeric: true }))[0] ?? "";
+/** Best first: stable before preview, full Flash before Flash-Lite, newer before older. */
+export function rankGeminiModels(models: string[]): string[] {
+  const score = (n: string) => (n.includes("preview") ? 0 : 2) + (n.includes("lite") ? 0 : 1);
+  return [...models].sort((a, b) => score(b) - score(a) || b.localeCompare(a, undefined, { numeric: true }));
 }
 
+export function pickGeminiModel(models: string[]): string {
+  return rankGeminiModels(models)[0] ?? "";
+}
+
+/** Order models for trying: current first, then the rest best-first. */
+function geminiCandidates(s: AiSettings): string[] {
+  // the page may still hold settings from before setup saved the model list → fall back to storage
+  const saved = loadAiSettings();
+  const cur = s.geminiModel || saved.geminiModel;
+  const all = s.geminiModels.length ? s.geminiModels : saved.geminiModels;
+  return [cur, ...rankGeminiModels(all.filter((m) => m !== cur))].filter(Boolean);
+}
+
+/** A model whose free quota is 0 / used up answers 429 → try the next model and remember the one that works. */
 async function geminiChat(s: AiSettings, msgs: Msg[], onText: (t: string) => void, temperature: number): Promise<string> {
+  let last: unknown = null;
+  for (const model of geminiCandidates(s)) {
+    try {
+      const out = await geminiChatOnce(s, model, msgs, onText, temperature);
+      if (model !== s.geminiModel) {
+        s.geminiModel = model;
+        saveAiSettings({ ...loadAiSettings(), geminiModel: model });
+      }
+      return out;
+    } catch (e) {
+      if (!(e instanceof GeminiError) || (e.status !== 429 && e.status !== 404)) throw e;
+      last = e;
+    }
+  }
+  throw last ?? new Error("no Gemini model");
+}
+
+async function geminiChatOnce(s: AiSettings, model: string, msgs: Msg[], onText: (t: string) => void, temperature: number): Promise<string> {
   const system = msgs.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
   const contents = msgs
     .filter((m) => m.role !== "system")
     .map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
-  const res = await geminiFetch(`${GEMINI}/models/${s.geminiModel}:streamGenerateContent?alt=sse`, s.geminiKey, {
+  const res = await geminiFetch(`${GEMINI}/models/${model}:streamGenerateContent?alt=sse`, s.geminiKey, {
     method: "POST",
     body: JSON.stringify({
       ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),

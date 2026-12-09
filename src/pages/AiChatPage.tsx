@@ -91,7 +91,7 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
         setGeminiModels(models);
         const model = models.includes(settings.geminiModel) ? settings.geminiModel : pickGeminiModel(models);
         if (!model) throw new Error("這把金鑰找不到可用的 Gemini Flash 模型");
-        setSettings({ ...settings, geminiModel: model });
+        setSettings({ ...settings, geminiModel: model, geminiModels: models });
       } else {
         const models = await pingOllama(settings.ollamaUrl);
         if (!models.some((m) => m === settings.ollamaModel || m.startsWith(`${settings.ollamaModel}:`)))
@@ -351,6 +351,7 @@ export default function AiChatPage() {
     try {
       const out = await chat(settings, msgs, (t) => setTurns([...base, { role: "assistant", raw: t, done: false }]));
       setTurns([...base, { role: "assistant", raw: out, done: true }]);
+      if (settings.backend === "gemini") setSettingsState(loadAiSettings()); // model may have been switched after a 429
       const p = parseReply(out, lang);
       if (settings.autoSpeak && p.text) speak(p.text, lang, settings.rate);
       if (text) recordAction();
@@ -368,7 +369,7 @@ export default function AiChatPage() {
     } catch (e) {
       setErr(
         e instanceof GeminiError && e.status === 429
-          ? `今天的 Gemini 免費額度用完了或太頻繁（${e.message.slice(0, 120)}）。稍等一下再試，或在設定裡換另一個模型。`
+          ? `這把金鑰的 Gemini 免費額度目前都用完了（已自動試過 ${settings.geminiModels.length || 1} 個模型）。通常是每分鐘次數太多，等 1 分鐘再試；如果一直出現，就是今天的額度用完，明天會恢復。`
           : `AI 沒有回應：${(e as Error).message}`,
       );
       setTurns(base);
