@@ -244,43 +244,56 @@ async function geminiChat(s: AiSettings, msgs: Msg[], onText: (t: string) => voi
   throw last ?? new Error("no Gemini model");
 }
 
+const GEMINI_TIMEOUT_MS = 40_000;
+/** models that rejected thinkingConfig (don't send it again) */
+const thinkingRequired = new Set<string>();
+
+/** One non-streaming request (replies are short; simpler and can't hang half-way). */
 async function geminiChatOnce(s: AiSettings, model: string, msgs: Msg[], onText: (t: string) => void, temperature: number): Promise<string> {
   const system = msgs.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
   const contents = msgs
     .filter((m) => m.role !== "system")
     .map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
-  const res = await geminiFetch(`${GEMINI}/models/${model}:streamGenerateContent?alt=sse`, s.geminiKey, {
-    method: "POST",
-    body: JSON.stringify({
-      ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
-      contents,
-      generationConfig: { temperature, maxOutputTokens: 2048 },
-    }),
-  });
-  if (!res.body) throw new Error("no response");
-  const reader = res.body.getReader();
-  const dec = new TextDecoder();
-  let buf = "";
-  let out = "";
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
-    const lines = buf.split("\n");
-    buf = lines.pop() ?? "";
-    for (const line of lines) {
-      const d = line.replace(/^data:\s*/, "").trim();
-      if (!d.startsWith("{")) continue;
-      try {
-        const parts = JSON.parse(d).candidates?.[0]?.content?.parts as { text?: string; thought?: boolean }[] | undefined;
-        for (const p of parts ?? []) if (p.text && !p.thought) out += p.text;
-        onText(stripThink(out));
-      } catch {
-        /* partial */
-      }
+  const send = async (noThinking: boolean) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), GEMINI_TIMEOUT_MS);
+    try {
+      const res = await geminiFetch(`${GEMINI}/models/${model}:generateContent`, s.geminiKey, {
+        method: "POST",
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
+          contents,
+          // thinking makes replies slow and can eat the whole output budget → turn it off where allowed
+          generationConfig: { temperature, maxOutputTokens: 4096, ...(noThinking ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
+        }),
+      });
+      return (await res.json()) as {
+        candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[];
+        promptFeedback?: { blockReason?: string };
+      };
+    } catch (e) {
+      if ((e as Error).name === "AbortError") throw new Error(`Gemini（${model}）超過 40 秒沒有回應，請再試一次`);
+      throw e;
+    } finally {
+      clearTimeout(timer);
     }
+  };
+  let j;
+  try {
+    j = await send(!thinkingRequired.has(model));
+  } catch (e) {
+    // models where thinking can't be disabled reject thinkingConfig → retry without it
+    if (e instanceof GeminiError && e.status === 400 && /think/i.test(e.message) && !thinkingRequired.has(model)) {
+      thinkingRequired.add(model);
+      j = await send(false);
+    } else throw e;
   }
-  return stripThink(out);
+  const c = j.candidates?.[0];
+  const out = stripThink((c?.content?.parts ?? []).filter((p) => p.text && !p.thought).map((p) => p.text).join(""));
+  if (!out.trim()) throw new Error(`Gemini（${model}）沒有回傳文字（${c?.finishReason ?? j.promptFeedback?.blockReason ?? "原因不明"}），請再試一次`);
+  onText(out);
+  return out;
 }
 
 export async function pingOllama(url: string): Promise<string[]> {
