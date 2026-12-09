@@ -207,9 +207,20 @@ export async function listGeminiModels(key: string): Promise<string[]> {
 }
 
 /** Best first: stable before preview, full Flash before Flash-Lite, newer before older. */
+/**
+ * Tested with a real free-tier key (2026-12-10): these answer in ~1–2 s.
+ * The full Flash models (3.5–3.8, flash-latest) hang for 40 s+ and the omni models have quota 0.
+ */
+const GEMINI_PREFERRED = ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest"];
+
 export function rankGeminiModels(models: string[]): string[] {
-  const score = (n: string) => (n.includes("preview") ? 0 : 2) + (n.includes("lite") ? 0 : 1);
-  return [...models].sort((a, b) => score(b) - score(a) || b.localeCompare(a, undefined, { numeric: true }));
+  const pref = (n: string) => {
+    const i = GEMINI_PREFERRED.indexOf(n);
+    return i < 0 ? 99 : i;
+  };
+  // then: lite before full (lite answers fast on the free tier), non-omni first, newer first
+  const score = (n: string) => (n.includes("lite") ? 2 : 0) + (n.includes("omni") ? 0 : 1);
+  return [...models].sort((a, b) => pref(a) - pref(b) || score(b) - score(a) || b.localeCompare(a, undefined, { numeric: true }));
 }
 
 export function pickGeminiModel(models: string[]): string {
@@ -222,7 +233,8 @@ function geminiCandidates(s: AiSettings): string[] {
   const saved = loadAiSettings();
   const cur = s.geminiModel || saved.geminiModel;
   const all = s.geminiModels.length ? s.geminiModels : saved.geminiModels;
-  return [cur, ...rankGeminiModels(all.filter((m) => m !== cur))].filter(Boolean);
+  // at most 4 tries so a run of hanging models can't block the chat for minutes
+  return [cur, ...rankGeminiModels(all.filter((m) => m !== cur))].filter(Boolean).slice(0, 4);
 }
 
 /** A model whose free quota is 0 / used up answers 429 → try the next model and remember the one that works. */
@@ -237,14 +249,15 @@ async function geminiChat(s: AiSettings, msgs: Msg[], onText: (t: string) => voi
       }
       return out;
     } catch (e) {
-      if (!(e instanceof GeminiError) || (e.status !== 429 && e.status !== 404)) throw e;
+      // quota 0 / gone / hanging → next model
+      if (!(e instanceof GeminiError) || (e.status !== 429 && e.status !== 404 && e.status !== 408)) throw e;
       last = e;
     }
   }
   throw last ?? new Error("no Gemini model");
 }
 
-const GEMINI_TIMEOUT_MS = 40_000;
+const GEMINI_TIMEOUT_MS = 15_000;
 /** models that rejected thinkingConfig (don't send it again) */
 const thinkingRequired = new Set<string>();
 
@@ -273,7 +286,7 @@ async function geminiChatOnce(s: AiSettings, model: string, msgs: Msg[], onText:
         promptFeedback?: { blockReason?: string };
       };
     } catch (e) {
-      if ((e as Error).name === "AbortError") throw new Error(`Gemini（${model}）超過 40 秒沒有回應，請再試一次`);
+      if ((e as Error).name === "AbortError") throw new GeminiError(`Gemini（${model}）超過 15 秒沒有回應`, 408);
       throw e;
     } finally {
       clearTimeout(timer);
@@ -283,8 +296,8 @@ async function geminiChatOnce(s: AiSettings, model: string, msgs: Msg[], onText:
   try {
     j = await send(!thinkingRequired.has(model));
   } catch (e) {
-    // models where thinking can't be disabled reject thinkingConfig → retry without it
-    if (e instanceof GeminiError && e.status === 400 && /think/i.test(e.message) && !thinkingRequired.has(model)) {
+    // models where thinking can't be turned off answer 400 (often just "invalid argument") → retry without it
+    if (e instanceof GeminiError && e.status === 400 && !thinkingRequired.has(model)) {
       thinkingRequired.add(model);
       j = await send(false);
     } else throw e;
