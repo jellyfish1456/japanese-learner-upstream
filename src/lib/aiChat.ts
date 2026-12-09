@@ -338,13 +338,18 @@ YOU are: ${t.aiRole}. Speak only as this person.
 The LEARNER is: ${t.myRole}. Never speak the learner's lines.
 ${t.tasks.length ? `The learner wants to practise: ${t.tasks.join("; ")}` : ""}
 Rules: level ${level}, ${style}. Say only 1-2 short sentences per turn and ask one question at a time. Stay in the scene.
-
+${
+    withFix
+      ? `If the learner writes in CHINESE (e.g. asking how to say something in ${L}), they don't know how to say it yet: do NOT continue the scene as if they had said it. In the ${ja ? "JA" : "DE"} line only encourage them to try saying it (e.g. ${ja ? "「どうぞ、言ってみてください！」" : "„Probieren Sie es ruhig!“"}), and in the FIX line teach the sentence (see below).
+`
+      : ""
+  }
 ALWAYS answer in exactly this format (${withFix ? 3 : 2} lines):
 ${ja ? "JA" : "DE"}: <your reply in ${L}>
 ZH: <the same reply translated into Traditional Chinese>${
     withFix
       ? `
-FIX: <check the learner's LAST message only. If it has a real ${L} grammar/word mistake, write: corrected natural sentence（short explanation in Traditional Chinese）. Natural short answers like "ラーメンを一つ" are fine. If it is fine, or there is no learner message yet, write: OK>`
+FIX: <check the learner's LAST message only. If it has a real ${L} grammar/word mistake, write: corrected natural sentence（short explanation in Traditional Chinese）. Natural short answers like "ラーメンを一つ" are fine. If it is fine, or there is no learner message yet, write: OK. If the learner's last message is in Chinese, write: SAY: <the natural ${L} sentence they can say in this scene>（short explanation in Traditional Chinese, e.g. key words）>`
       : ""
   }`;
 }
@@ -392,6 +397,12 @@ ${ex}`,
 }
 
 /** Returns "" when the sentence is fine. */
+/** Learner wrote Chinese (CJK without kana) instead of the target language. */
+export function isChinese(text: string, lang: "ja" | "de"): boolean {
+  if (!/[\u4e00-\u9fff]/.test(text)) return false;
+  return lang === "de" || !/[\u3040-\u30ff]/.test(text);
+}
+
 export function cleanCorrection(raw: string, sentence: string): string {
   const t = raw
     .replace(/<[^>]+>/g, "")

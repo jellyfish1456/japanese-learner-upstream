@@ -100,11 +100,12 @@ export interface ListenHandle {
 }
 
 /** Listen once; resolves with alternative transcripts (empty if nothing heard). */
-export function listenOnce(lang: SpeechLang): ListenHandle {
+/** `locale` overrides the language, e.g. "zh-TW" when the learner asks something in Chinese. */
+export function listenOnce(lang: SpeechLang, locale?: string): ListenHandle {
   const Ctor = getRecognitionCtor();
   if (!Ctor) return { stop: () => {}, result: Promise.reject(new Error("unsupported")) };
   const rec = new Ctor();
-  rec.lang = LOCALE[lang];
+  rec.lang = locale ?? LOCALE[lang];
   rec.interimResults = false;
   rec.continuous = false;
   rec.maxAlternatives = 5;

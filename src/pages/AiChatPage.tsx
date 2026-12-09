@@ -8,6 +8,7 @@ import {
   canCorrect,
   chat,
   cleanCorrection,
+  isChinese,
   correctionMessages,
   GeminiError,
   hasWebGPU,
@@ -274,13 +275,22 @@ function AiBubble({ raw, done, lang, rate }: { raw: string; done: boolean; lang:
   );
 }
 
-function FixBox({ fix, lang, rate }: { fix: string; lang: "ja" | "de"; rate: number }) {
+function FixBox({ fix: raw, lang, rate }: { fix: string; lang: "ja" | "de"; rate: number }) {
+  // "SAY: …" = the learner asked in Chinese → show how to say it
+  const say = /^SAY\s*[:：]/i.test(raw);
+  const fix = raw.replace(/^SAY\s*[:：]\s*/i, "");
   const sentence = fix.replace(/[（(][\s\S]*$/, "").trim();
   const why = fix.slice(sentence.length).trim();
   const [saved, setSaved] = useState(() => hasChatNote(lang, sentence));
   return (
     <div className="mt-1.5 max-w-[85%] bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2">
-      <div className="text-xs font-bold text-amber-700 dark:text-amber-300">✏️ 更自然的說法 <span className="font-normal opacity-70">（AI 建議，僅供參考）</span></div>
+      <div className="text-xs font-bold text-amber-700 dark:text-amber-300">
+        {say ? (
+          <>🗣️ {lang === "ja" ? "日文" : "德文"}可以這樣說 <span className="font-normal opacity-70">（聽一下，再試著說說看）</span></>
+        ) : (
+          <>✏️ 更自然的說法 <span className="font-normal opacity-70">（AI 建議，僅供參考）</span></>
+        )}
+      </div>
       <div className="text-base text-gray-900 dark:text-gray-50">{sentence}</div>
       {why && <div className="text-xs text-amber-800 dark:text-amber-200">{why}</div>}
       <div className="mt-1 flex items-center gap-1 -ml-1.5">
@@ -288,7 +298,7 @@ function FixBox({ fix, lang, rate }: { fix: string; lang: "ja" | "de"; rate: num
         <button
           disabled={saved}
           onClick={() => {
-            addChatNote(lang, { text: sentence, zh: why.replace(/^[（(]|[）)]$/g, "") || "（AI 糾正）", tag: "AI 糾正" });
+            addChatNote(lang, { text: sentence, zh: why.replace(/^[（(]|[）)]$/g, "") || (say ? "（AI 教的說法）" : "（AI 糾正）"), tag: say ? "AI 教的說法" : "AI 糾正" });
             setSaved(true);
           }}
           className="px-2 py-1 text-xs font-bold rounded-lg text-gray-500 dark:text-gray-400 tap-active disabled:text-emerald-600"
@@ -310,6 +320,8 @@ export default function AiChatPage() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [listening, setListening] = useState<ListenHandle | null>(null);
+  /** mic language: target language, or Chinese for "how do I say …?" questions */
+  const [micZh, setMicZh] = useState(false);
   const [hints, setHints] = useState<{ text: string; zh: string }[]>([]);
   const [err, setErr] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
@@ -360,7 +372,7 @@ export default function AiChatPage() {
         const fix = cleanCorrection(p.fix || "OK", text);
         const ui = base.length - 1;
         setTurns((cur) => cur.map((t, k) => (k === ui ? { ...t, fix } : t)));
-      } else if (text && canCorrect(settings)) {
+      } else if (text && canCorrect(settings) && !isChinese(text, lang)) {
         // grammar check of what the user said, shown under their bubble
         const fix = cleanCorrection(await chat(settings, correctionMessages(lang, text), () => {}, 100, 0), text);
         const ui = base.length - 1;
@@ -402,7 +414,7 @@ export default function AiChatPage() {
       return;
     }
     stopSpeaking();
-    const h = listenOnce(lang);
+    const h = listenOnce(lang, micZh ? "zh-TW" : undefined);
     setListening(h);
     try {
       const alts = await h.result;
@@ -524,6 +536,18 @@ export default function AiChatPage() {
                 {canRecognize() && (
                   <button
                     type="button"
+                    onClick={() => setMicZh(!micZh)}
+                    disabled={!!listening}
+                    aria-label="切換麥克風語言"
+                    title="麥克風要聽日文還是中文"
+                    className={`w-9 h-9 shrink-0 rounded-full text-sm font-bold tap-active disabled:opacity-40 ${micZh ? "bg-amber-400 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200"}`}
+                  >
+                    {micZh ? "中" : lang === "ja" ? "日" : "德"}
+                  </button>
+                )}
+                {canRecognize() && (
+                  <button
+                    type="button"
                     onClick={mic}
                     disabled={busy && !listening}
                     aria-label="用說的"
@@ -535,7 +559,7 @@ export default function AiChatPage() {
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder={listening ? "請說⋯" : lang === "ja" ? "用日文說或打字⋯" : "Auf Deutsch⋯"}
+                  placeholder={listening ? (micZh ? "請用中文說⋯" : "請說⋯") : lang === "ja" ? "用日文說，不會說就用中文問" : "Auf Deutsch，不會說就用中文問"}
                   className="flex-1 min-w-0 px-4 py-3 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50"
                 />
                 <button type="submit" disabled={busy || !input.trim()} className="w-12 h-12 shrink-0 rounded-full bg-blue-500 text-white text-lg font-bold tap-active disabled:opacity-40">
