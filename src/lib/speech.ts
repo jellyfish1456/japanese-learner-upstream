@@ -26,12 +26,17 @@ export function pickVoice(lang: SpeechLang): SpeechSynthesisVoice | null {
   return voices[0] ?? null;
 }
 
+/** keep a reference: Chrome drops (never speaks / never ends) utterances that get garbage-collected */
+let currentUtt: SpeechSynthesisUtterance | null = null;
+
 function browserSpeak(text: string, lang: SpeechLang, rate: number, onEnd?: () => void, pitch = 1): void {
   if (!window.speechSynthesis) {
     onEnd?.();
     return;
   }
-  window.speechSynthesis.cancel();
+  const synth = window.speechSynthesis;
+  const busy = synth.speaking || synth.pending;
+  synth.cancel();
   const utt = new SpeechSynthesisUtterance(text.replace(/\|/g, ""));
   utt.lang = LOCALE[lang];
   utt.rate = rate;
@@ -42,7 +47,37 @@ function browserSpeak(text: string, lang: SpeechLang, rate: number, onEnd?: () =
     utt.onend = onEnd;
     utt.onerror = onEnd;
   }
-  window.speechSynthesis.speak(utt);
+  currentUtt = utt;
+  utt.addEventListener("end", () => {
+    if (currentUtt === utt) currentUtt = null;
+  });
+  const go = () => {
+    synth.resume(); // Chrome can get stuck in "paused"
+    synth.speak(utt);
+  };
+  // Chrome bug: speak() right after cancel() is sometimes swallowed → small gap
+  if (busy) setTimeout(go, 80);
+  else go();
+}
+
+/**
+ * Speak text that can't have a pre-generated recording (e.g. AI chat replies):
+ * straight to the browser voice, no failed audio-file lookup first — that detour made
+ * mobile browsers treat it as "not user-initiated" and stay silent.
+ */
+export function speakLive(text: string, lang: SpeechLang, rate = 0.9, onEnd?: () => void): void {
+  stopDeAudio();
+  browserSpeak(text, lang, rate, onEnd);
+}
+
+/** Call inside a tap handler: iOS only lets speech play later if it was "unlocked" by a user gesture once. */
+export function unlockSpeech(): void {
+  const synth = window.speechSynthesis;
+  if (!synth || (unlockSpeech as { done?: boolean }).done) return;
+  (unlockSpeech as { done?: boolean }).done = true;
+  const u = new SpeechSynthesisUtterance(" ");
+  u.volume = 0;
+  synth.speak(u);
 }
 
 /** Stop any speech or German recording that is playing. */

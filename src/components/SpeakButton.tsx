@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { speak, type SpeechLang } from "../lib/speech";
+import { speak, speakLive, type SpeechLang } from "../lib/speech";
 import CopyButton from "./CopyButton";
 import { loadSettings } from "../lib/storage";
 
@@ -8,9 +8,11 @@ interface SpeakButtonProps {
   className?: string;
   rateOverride?: number;
   lang?: SpeechLang;
+  /** text never has a recording (AI chat) → browser voice directly */
+  live?: boolean;
 }
 
-export default function SpeakButton({ text, className, rateOverride, lang = "ja" }: SpeakButtonProps) {
+export default function SpeakButton({ text, className, rateOverride, lang = "ja", live = false }: SpeakButtonProps) {
   const [speaking, setSpeaking] = useState(false);
 
   const handleSpeak = (e: React.MouseEvent) => {
@@ -18,7 +20,7 @@ export default function SpeakButton({ text, className, rateOverride, lang = "ja"
     const settings = loadSettings();
     const rate = rateOverride ?? settings.speechRate ?? 0.9;
     setSpeaking(true);
-    speak(text, lang, rate, () => setSpeaking(false));
+    (live ? speakLive : speak)(text, lang, rate, () => setSpeaking(false));
   };
 
   const button = (

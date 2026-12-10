@@ -31,7 +31,7 @@ import {
   type ChatTopic,
   type Msg,
 } from "../lib/aiChat";
-import { canRecognize, listenLong, speak, stopSpeaking, type ListenHandle } from "../lib/speech";
+import { canRecognize, listenLong, speakLive, unlockSpeech, stopSpeaking, type ListenHandle } from "../lib/speech";
 import { recordAction } from "../lib/streak";
 
 interface Turn {
@@ -233,7 +233,10 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
       {err && <p className="mt-3 text-sm text-red-500">{err}</p>}
       <button
         disabled={loading || (settings.backend === "webllm" && gpu === false)}
-        onClick={start}
+        onClick={() => {
+          unlockSpeech(); // must happen in the tap so the AI's first line can be read aloud (iOS)
+          start();
+        }}
         className="mt-4 w-full py-3.5 rounded-xl font-bold bg-gradient-to-r from-orange-500 to-pink-500 text-white tap-active disabled:opacity-40"
       >
         {loading ? "載入中⋯（第一次會比較久）" : settings.backend === "webllm" && !cached[settings.model] ? "⬇️ 下載模型並開始聊天" : "💬 開始聊天"}
@@ -254,7 +257,7 @@ function AiBubble({ raw, done, lang, rate }: { raw: string; done: boolean; lang:
         {done && p.zh && (showZh ? <div className="mt-1 text-sm text-gray-500 dark:text-gray-400">{p.zh}</div> : null)}
         {done && p.text && (
           <div className="mt-1.5 flex items-center gap-1 -ml-1.5">
-            <SpeakButton text={p.text} lang={lang} rateOverride={rate} />
+            <SpeakButton text={p.text} lang={lang} rateOverride={rate} live />
             {p.zh && (
               <button onClick={() => setShowZh((v) => !v)} className="px-2 py-1 text-xs font-bold rounded-lg text-blue-600 dark:text-blue-400 tap-active">
                 {showZh ? "隱藏中文" : "中文"}
@@ -296,7 +299,7 @@ function FixBox({ fix: raw, lang, rate }: { fix: string; lang: "ja" | "de"; rate
       <div className="text-base text-gray-900 dark:text-gray-50">{sentence}</div>
       {why && <div className="text-xs text-amber-800 dark:text-amber-200">{why}</div>}
       <div className="mt-1 flex items-center gap-1 -ml-1.5">
-        <SpeakButton text={sentence} lang={lang} rateOverride={rate} />
+        <SpeakButton text={sentence} lang={lang} rateOverride={rate} live />
         <button
           disabled={saved}
           onClick={() => {
@@ -374,7 +377,7 @@ export default function AiChatPage() {
       setTurns([...base, { role: "assistant", raw: out, done: true }]);
       if (settings.backend === "gemini") setSettingsState(loadAiSettings()); // model may have been switched after a 429
       const p = parseReply(out, lang);
-      if (settings.autoSpeak && p.text) speak(p.text, lang, settings.rate);
+      if (settings.autoSpeak && p.text) speakLive(p.text, lang, settings.rate);
       if (text) recordAction();
       if (text && settings.backend === "gemini") {
         // strong model: the correction came in the same reply (FIX line) — one request per turn
@@ -425,15 +428,35 @@ export default function AiChatPage() {
       return;
     }
     stopSpeaking();
+    unlockSpeech();
+    setErr("");
     // keeps listening through pauses until the learner taps 🎤 again ("完成")
-    const h = listenLong(lang, micZh ? "zh-TW" : undefined, (t) => setInput(t));
+    let h: ListenHandle;
+    try {
+      h = listenLong(lang, micZh ? "zh-TW" : undefined, (t) => setInput(t));
+    } catch (e) {
+      setErr(`麥克風啟動失敗（${(e as Error).message}），請再按一次 🎤`);
+      return;
+    }
     setListening(h);
     try {
       const alts = await h.result;
       if (alts[0]) send(alts[0]);
-      else setInput("");
+      else {
+        setInput("");
+        setErr("沒聽到聲音 🤔 請再按 🎤，靠近麥克風一點說；說完再按「完成」。");
+      }
     } catch (e) {
-      setErr(`聽不到聲音：${(e as Error).message}`);
+      const m = (e as Error).message;
+      setErr(
+        m === "not-allowed" || m === "service-not-allowed"
+          ? "瀏覽器沒有允許使用麥克風。請到瀏覽器設定允許這個網站用麥克風，再重新整理。"
+          : m === "audio-capture"
+            ? "找不到麥克風（或被其他 App 佔用），請檢查後再試。"
+            : m === "network"
+              ? "語音辨識需要網路，請確認連線後再試。"
+              : `麥克風出錯了（${m}），請再按一次 🎤`,
+      );
     } finally {
       setListening(null);
     }
@@ -550,6 +573,7 @@ export default function AiChatPage() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
+                  unlockSpeech();
                   if (input.trim()) send(input.trim());
                 }}
                 className="flex items-center gap-2"
