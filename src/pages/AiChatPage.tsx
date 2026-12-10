@@ -250,7 +250,8 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
 
 /** Japanese with furigana: the model's 漢字《かな》 readings if present, otherwise the dictionary guess. */
 function JaText({ text, lang }: { text: string; lang: "ja" | "de" }) {
-  if (lang !== "ja") return <>{stripRuby(text)}</>;
+  // German, or the learner typed Chinese → no Japanese readings
+  if (lang !== "ja" || isChinese(stripRuby(text), lang)) return <>{stripRuby(text)}</>;
   const html = rubyFromMarkup(text);
   return html ? <span dangerouslySetInnerHTML={{ __html: html }} /> : <Furigana text={text} />;
 }
