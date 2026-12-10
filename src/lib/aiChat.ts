@@ -382,7 +382,12 @@ Vary your wording and questions — don't use the most predictable textbook line
 `
       : ""
   }
-ALWAYS answer in exactly this format (${withFix ? 3 : 2} lines):
+${
+    ja && withFix
+      ? `READINGS: right after EVERY word that contains kanji, write its reading in hiragana inside 《》, in the ${"JA"} line and in the Japanese sentence of the FIX line. Example: 今日《きょう》は天気《てんき》がいいですね。お名前《なまえ》は？ Never put 《》 after kana-only words, and never in the ZH line.
+`
+      : ""
+  }ALWAYS answer in exactly this format (${withFix ? 3 : 2} lines):
 ${ja ? "JA" : "DE"}: <your reply in ${L}>
 ZH: <the same reply translated into Traditional Chinese>${
     withFix
@@ -393,7 +398,10 @@ FIX: <check the learner's LAST message only. If it has a real ${L} grammar/word 
 }
 
 export interface Parsed {
+  /** plain text (no reading markup) */
   text: string;
+  /** text with 漢字《かな》 markup, if the model added it */
+  marked: string;
   zh: string;
   /** only with systemPrompt(…, true): "" = fine / absent */
   fix: string;
@@ -412,7 +420,7 @@ export function parseReply(raw: string, lang: "ja" | "de"): Parsed {
   text = text.replace(/^["「]|["」]$/g, "");
   let fix = get("FIX", [tag, "ZH"]);
   if (/^(OK|NONE|なし|無|没有|沒有)\b/i.test(fix) || fix === "-") fix = "";
-  return { text, zh, fix };
+  return { text: stripRuby(text), marked: text, zh: stripRuby(zh), fix };
 }
 
 /** Separate single-task call: small models correct far better when that is the only job. */
@@ -435,6 +443,28 @@ ${ex}`,
 }
 
 /** Returns "" when the sentence is fine. */
+/** Drop the 《reading》 markup (for speech, saving, comparing). */
+export function stripRuby(s: string): string {
+  return s.replace(/《[^》]*》/g, "");
+}
+
+const escHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** 漢字《かんじ》 → <ruby>漢字<rt>かんじ</rt></ruby>; the base is the kanji run right before 《. null if no markup. */
+export function rubyFromMarkup(s: string): string | null {
+  if (!s.includes("《")) return null;
+  let out = "";
+  const re = /([\u3400-\u9fff\uf900-\ufaff々〆ヶ]+)《([^》]*)》/g;
+  let last = 0;
+  for (const m of s.matchAll(re)) {
+    out += escHtml(s.slice(last, m.index));
+    out += `<ruby>${escHtml(m[1])}<rt>${escHtml(m[2])}</rt></ruby>`;
+    last = (m.index ?? 0) + m[0].length;
+  }
+  out += escHtml(stripRuby(s.slice(last)));
+  return out;
+}
+
 /** Learner wrote Chinese (CJK without kana) instead of the target language. */
 export function isChinese(text: string, lang: "ja" | "de"): boolean {
   if (!/[\u4e00-\u9fff]/.test(text)) return false;
@@ -448,7 +478,7 @@ export function cleanCorrection(raw: string, sentence: string): string {
     .split("\n")[0]
     .trim();
   if (!t || /^(OK|correct|正確|なし|NONE)\b/i.test(t)) return "";
-  const corrected = t.replace(/[（(][\s\S]*$/, "").trim();
+  const corrected = stripRuby(t.replace(/[（(][\s\S]*$/, "")).trim();
   const norm = (x: string) => x.replace(/[\s。．.!！?？、,]/g, "");
   if (norm(corrected) === norm(sentence)) return ""; // "fixed" to the same sentence → ignore
   return t;

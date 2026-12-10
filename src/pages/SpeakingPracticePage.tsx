@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
+import Furigana from "../components/Furigana";
 import { recordAction } from "../lib/streak";
 import {
   SPEAKING_CATEGORIES,
@@ -124,7 +125,7 @@ function StarredPhrases({ lang }: { lang: Lang }) {
           {list.map(({ sid, p, sc }) => (
             <div key={sid} className="flex items-center gap-2 px-3 py-2.5">
               <div className="flex-1 min-w-0">
-                <p className="text-base text-gray-900 dark:text-gray-50">{p.text}</p>
+                <p className="text-base text-gray-900 dark:text-gray-50 leading-loose">{lang === "ja" ? <Furigana text={p.text} /> : p.text}</p>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
                   {p.zh}・{sc.emoji} {sc.title}
                 </p>
@@ -378,7 +379,7 @@ function ScenarioDetail({
           return (
             <div key={i} className={`flex items-center gap-2 px-4 py-3 ${on ? "bg-amber-50/60 dark:bg-amber-900/10" : ""}`}>
               <div className="flex-1 min-w-0">
-                <p className="text-base font-medium text-gray-900 dark:text-gray-50 leading-relaxed">{p.text}</p>
+                <p className="text-base font-medium text-gray-900 dark:text-gray-50 leading-loose">{lang === "ja" ? <Furigana text={p.text} /> : p.text}</p>
                 <p className="text-sm text-gray-500 dark:text-gray-400">{p.zh}</p>
               </div>
               <button

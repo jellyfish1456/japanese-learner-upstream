@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
+import Furigana from "../components/Furigana";
 import { findSpeakingScenario } from "../data/speakingIndex";
 import { scenarioLang } from "../data/speakingScenarios";
 import { addChatNote, hasChatNote } from "../data/notes";
@@ -8,6 +9,8 @@ import {
   canCorrect,
   chat,
   cleanCorrection,
+  rubyFromMarkup,
+  stripRuby,
   rollFlavor,
   type ChatFlavor,
   isChinese,
@@ -245,6 +248,13 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
   );
 }
 
+/** Japanese with furigana: the model's 漢字《かな》 readings if present, otherwise the dictionary guess. */
+function JaText({ text, lang }: { text: string; lang: "ja" | "de" }) {
+  if (lang !== "ja") return <>{stripRuby(text)}</>;
+  const html = rubyFromMarkup(text);
+  return html ? <span dangerouslySetInnerHTML={{ __html: html }} /> : <Furigana text={text} />;
+}
+
 // ── one AI message ───────────────────────────────────────────────────────────
 function AiBubble({ raw, done, lang, rate }: { raw: string; done: boolean; lang: "ja" | "de"; rate: number }) {
   const p = parseReply(raw, lang);
@@ -253,7 +263,7 @@ function AiBubble({ raw, done, lang, rate }: { raw: string; done: boolean; lang:
   return (
     <div className="max-w-[88%]">
       <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl rounded-tl-sm px-3.5 py-2.5">
-        <div className="text-lg text-gray-900 dark:text-gray-50 leading-relaxed">{p.text || "⋯"}</div>
+        <div className="text-lg text-gray-900 dark:text-gray-50 leading-loose">{p.text ? <JaText text={p.marked} lang={lang} /> : "⋯"}</div>
         {done && p.zh && (showZh ? <div className="mt-1 text-sm text-gray-500 dark:text-gray-400">{p.zh}</div> : null)}
         {done && p.text && (
           <div className="mt-1.5 flex items-center gap-1 -ml-1.5">
@@ -284,8 +294,9 @@ function FixBox({ fix: raw, lang, rate }: { fix: string; lang: "ja" | "de"; rate
   // "SAY: …" = the learner asked in Chinese → show how to say it
   const say = /^SAY\s*[:：]/i.test(raw);
   const fix = raw.replace(/^SAY\s*[:：]\s*/i, "");
-  const sentence = fix.replace(/[（(][\s\S]*$/, "").trim();
-  const why = fix.slice(sentence.length).trim();
+  const marked = fix.replace(/[（(][\s\S]*$/, "").trim();
+  const why = stripRuby(fix.slice(marked.length).trim());
+  const sentence = stripRuby(marked);
   const [saved, setSaved] = useState(() => hasChatNote(lang, sentence));
   return (
     <div className="mt-1.5 max-w-[85%] bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2">
@@ -296,7 +307,7 @@ function FixBox({ fix: raw, lang, rate }: { fix: string; lang: "ja" | "de"; rate
           <>✏️ 更自然的說法 <span className="font-normal opacity-70">（AI 建議，僅供參考）</span></>
         )}
       </div>
-      <div className="text-base text-gray-900 dark:text-gray-50">{sentence}</div>
+      <div className="text-base text-gray-900 dark:text-gray-50 leading-loose"><JaText text={marked} lang={lang} /></div>
       {why && <div className="text-xs text-amber-800 dark:text-amber-200">{why}</div>}
       <div className="mt-1 flex items-center gap-1 -ml-1.5">
         <SpeakButton text={sentence} lang={lang} rateOverride={rate} live />
@@ -503,7 +514,7 @@ export default function AiChatPage() {
             {turns.map((t, i) =>
               t.role === "user" ? (
                 <div key={i} className="flex flex-col items-end">
-                  <div className="max-w-[85%] bg-blue-500 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-lg">{t.raw}</div>
+                  <div className="max-w-[85%] bg-blue-500 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-lg leading-loose"><JaText text={t.raw} lang={lang} /></div>
                   {t.fix === undefined && i === turns.length - 2 && busy && <div className="mt-1 text-xs text-gray-400">檢查文法中⋯</div>}
                   {t.fix === "" && <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">✓ 說得很好</div>}
                   {t.fix && <FixBox fix={t.fix} lang={lang} rate={settings.rate} />}
@@ -518,8 +529,8 @@ export default function AiChatPage() {
               <div className="bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-3 space-y-2">
                 <div className="text-xs font-bold text-blue-700 dark:text-blue-300">💡 可以這樣回答（點一下送出）</div>
                 {hints.map((h) => (
-                  <button key={h.text} onClick={() => send(h.text)} className="block w-full text-left tap-active">
-                    <div className="text-base text-gray-900 dark:text-gray-50">{h.text}</div>
+                  <button key={h.text} onClick={() => send(stripRuby(h.text))} className="block w-full text-left tap-active">
+                    <div className="text-base text-gray-900 dark:text-gray-50 leading-loose"><JaText text={h.text} lang={lang} /></div>
                     {h.zh && <div className="text-xs text-gray-500 dark:text-gray-400">{h.zh}</div>}
                   </button>
                 ))}
