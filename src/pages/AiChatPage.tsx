@@ -29,7 +29,7 @@ import {
   type ChatTopic,
   type Msg,
 } from "../lib/aiChat";
-import { canRecognize, listenOnce, speak, stopSpeaking, type ListenHandle } from "../lib/speech";
+import { canRecognize, listenLong, speak, stopSpeaking, type ListenHandle } from "../lib/speech";
 import { recordAction } from "../lib/streak";
 
 interface Turn {
@@ -416,11 +416,13 @@ export default function AiChatPage() {
       return;
     }
     stopSpeaking();
-    const h = listenOnce(lang, micZh ? "zh-TW" : undefined);
+    // keeps listening through pauses until the learner taps 🎤 again ("完成")
+    const h = listenLong(lang, micZh ? "zh-TW" : undefined, (t) => setInput(t));
     setListening(h);
     try {
       const alts = await h.result;
       if (alts[0]) send(alts[0]);
+      else setInput("");
     } catch (e) {
       setErr(`聽不到聲音：${(e as Error).message}`);
     } finally {
@@ -553,15 +555,15 @@ export default function AiChatPage() {
                     onClick={mic}
                     disabled={busy && !listening}
                     aria-label="用說的"
-                    className={`w-12 h-12 shrink-0 rounded-full text-xl tap-active disabled:opacity-40 ${listening ? "bg-red-500 text-white animate-pulse" : "bg-gradient-to-br from-orange-500 to-pink-500 text-white"}`}
+                    className={`w-12 h-12 shrink-0 rounded-full text-xl tap-active disabled:opacity-40 ${listening ? "bg-red-500 text-white text-xs font-bold animate-pulse" : "bg-gradient-to-br from-orange-500 to-pink-500 text-white"}`}
                   >
-                    🎤
+                    {listening ? "完成" : "🎤"}
                   </button>
                 )}
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder={listening ? (micZh ? "請用中文說⋯" : "請說⋯") : lang === "ja" ? "用日文說，不會說就用中文問" : "Auf Deutsch，不會說就用中文問"}
+                  placeholder={listening ? (micZh ? "請用中文說，說完按「完成」" : "請說，說完按「完成」") : lang === "ja" ? "用日文說，不會說就用中文問" : "Auf Deutsch，不會說就用中文問"}
                   className="flex-1 min-w-0 px-4 py-3 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50"
                 />
                 <button type="submit" disabled={busy || !input.trim()} className="w-12 h-12 shrink-0 rounded-full bg-blue-500 text-white text-lg font-bold tap-active disabled:opacity-40">

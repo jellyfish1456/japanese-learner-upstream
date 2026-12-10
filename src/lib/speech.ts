@@ -67,7 +67,8 @@ export function speak(text: string, lang: SpeechLang, rate = 0.9, onEnd?: () => 
 // ── Speech recognition ───────────────────────────────────────────────────────
 
 interface RecognitionResultEvent {
-  results: ArrayLike<ArrayLike<{ transcript: string }>>;
+  resultIndex: number;
+  results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }>;
 }
 
 interface Recognition {
@@ -123,6 +124,74 @@ export function listenOnce(lang: SpeechLang, locale?: string): ListenHandle {
   });
   rec.start();
   return { stop: () => rec.stop(), result };
+}
+
+/**
+ * Keep listening until stop() — pauses while thinking don't end it (the browser's
+ * one-shot mode stops at the first pause). Shows live text via onText; if the browser
+ * ends the session on its own (long silence, iOS), it is restarted. Max 2 minutes.
+ */
+export function listenLong(lang: SpeechLang, locale: string | undefined, onText: (t: string) => void): ListenHandle {
+  const Ctor = getRecognitionCtor();
+  if (!Ctor) return { stop: () => {}, result: Promise.reject(new Error("unsupported")) };
+  let done = "";
+  let interim = "";
+  let stopped = false;
+  let rec: InstanceType<RecognitionCtor>;
+  let resolveFn: (v: string[]) => void = () => {};
+  let rejectFn: (e: Error) => void = () => {};
+  const result = new Promise<string[]>((res, rej) => {
+    resolveFn = res;
+    rejectFn = rej;
+  });
+  const sep = lang === "ja" && !locale ? "" : " ";
+  const join = (a: string, b: string) => (a && b ? a + sep + b : a || b).trim();
+  const finish = () => resolveFn(join(done, interim) ? [join(done, interim)] : []);
+  const start = () => {
+    rec = new Ctor();
+    rec.lang = locale ?? LOCALE[lang];
+    rec.interimResults = true;
+    rec.continuous = true;
+    rec.onresult = (e) => {
+      let fin = "";
+      interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r.isFinal) fin += r[0].transcript;
+        else interim += r[0].transcript;
+      }
+      if (fin) done = join(done, fin);
+      onText(join(done, interim));
+    };
+    rec.onerror = (e) => {
+      if (e.error === "no-speech" || e.error === "aborted") return; // onend decides
+      stopped = true;
+      if (done || interim) finish();
+      else rejectFn(new Error(e.error));
+    };
+    rec.onend = () => {
+      if (stopped) finish();
+      else {
+        done = join(done, interim);
+        interim = "";
+        try {
+          start(); // browser ended by itself → keep listening
+        } catch {
+          stopped = true;
+          finish();
+        }
+      }
+    };
+    rec.start();
+  };
+  start();
+  const cap = setTimeout(() => stop(), 120_000);
+  const stop = () => {
+    clearTimeout(cap);
+    stopped = true;
+    rec.stop();
+  };
+  return { stop, result };
 }
 
 // ── Scoring ──────────────────────────────────────────────────────────────────
