@@ -172,6 +172,9 @@ data/
 - Workbox caches `/audio/de/` CacheFirst at runtime (not precached).
 - German `SpeakButton` also renders a `CopyButton` (tap to copy, ✓ feedback). `CopyButton` is used in drill, listening, Goethe transcripts.
 
+### Speaking scenarios: 🗾 台灣人遊日本 category
+- `trip` category (first tab, added 2026-12-10 at user request): ramen (麺かため・濃いめ・味玉・替え玉), kaiten-sushi, yakiniku 食べ放題, drugstore 免税, train-suica, taxi, ryokan, sightseeing. 32 JA scenarios total. Add more travel situations here in the same shape (phrases get neural audio via `audio:ja:collect/generate`; the edge-tts venv may need recreating: `python3 -m venv ttsenv && ttsenv/bin/pip install edge-tts`, then run generate with that venv on PATH).
+
 ### Japanese neural audio (pre-generated MP3s) — IMPORTANT
 - Browser Japanese voices sound robotic, so every Japanese sentence/word in the app data is pre-recorded with `ja-JP-NanamiNeural` (edge-tts) into `public/audio/ja/<hash>.mp3` (24 kbps mono, ~13k files, ~100 MB).
 - Runtime: `speak(text, "ja", rate, onEnd)` → `playJaAudio` (`src/lib/deAudio.ts`, filename = cyrb53(`voice|normalizeJa(text)`), normalizeJa strips 【】 and |) → falls back to browser TTS if the file is missing. **All Japanese playback must go through `speak()`** (SpeakButton, drill, kana, DailyGrammar, DailyPractice, listening session, shadowing, news reader already do) — never `new SpeechSynthesisUtterance` directly. Stop with `stopSpeaking()`.

@@ -65,7 +65,7 @@ function FreeTopic({ lang }: { lang: Lang }) {
   return (
     <div className="mt-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
       <div className="font-bold text-gray-900 dark:text-gray-50">💬 跟 AI 自由聊天</div>
-      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">免費模型在你的裝置上跑，用說的或打字都可以。輸入想聊的主題：</p>
+      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">用免費的 Gemini（或裝置上的模型）聊，用說的或打字都可以。輸入想聊的主題：</p>
       <form
         onSubmit={(e) => {
           e.preventDefault();
