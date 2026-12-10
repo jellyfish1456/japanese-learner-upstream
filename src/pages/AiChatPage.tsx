@@ -364,7 +364,7 @@ export default function AiChatPage() {
     setErr("");
     setHints([]);
     stopSpeaking();
-    const base: Turn[] = text ? [...turns, { role: "user", raw: text, done: true }] : turns;
+    const base: Turn[] = text ? [...turns, { role: "user", raw: text, done: true }] : []; // null = (re)start → fresh conversation (turns may be stale here)
     const msgs = text ? history(base) : [{ role: "system" as const, content: sys(f) }, { role: "user" as const, content: startMessage(topic) }];
     setTurns([...base, { role: "assistant", raw: "", done: false }]);
     setInput("");
