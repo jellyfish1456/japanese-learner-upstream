@@ -327,7 +327,38 @@ export interface ChatTopic {
   casual?: boolean;
 }
 
-export function systemPrompt(t: ChatTopic, withFix = false): string {
+/** Per-session variety (Gemini only): a personality for the AI's role and one hidden surprise. */
+export interface ChatFlavor {
+  persona: { zh: string; en: string };
+  twist: string;
+}
+
+const PERSONAS: ChatFlavor["persona"][] = [
+  { zh: "很熱情、很愛聊天", en: "very warm and chatty, likes small talk" },
+  { zh: "很忙很趕，講話簡短", en: "very busy and in a hurry, answers briefly and moves things along" },
+  { zh: "很愛推薦、推銷", en: "loves recommending things and tries to upsell a little" },
+  { zh: "有點害羞、很客氣", en: "a bit shy and extra polite" },
+  { zh: "新來的，偶爾會搞混", en: "new at this, sometimes a little confused and double-checks things" },
+  { zh: "開朗、愛開小玩笑", en: "cheerful and makes small jokes" },
+  { zh: "冷靜、很專業", en: "calm, efficient and very professional" },
+];
+
+const TWISTS = [
+  "something the learner wants (or the usual / most popular choice) is sold out, unavailable or not possible today, so they must choose another option",
+  "it is crowded or there is a wait / delay, and you ask the learner how they want to handle it",
+  "there is a special offer, campaign or limited item today that you mention",
+  "you misunderstand ONE thing the learner says (e.g. a number or item), so they have to correct you",
+  "a small problem happens (wrong item, price or detail, a mix-up) that the two of you sort out",
+  "you need one extra piece of information from the learner (name, size, time, a choice between options)",
+  "you ask the learner one friendly personal question that fits the scene (where they are from, why they came, etc.)",
+];
+
+export function rollFlavor(): ChatFlavor {
+  const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+  return { persona: pick(PERSONAS), twist: pick(TWISTS) };
+}
+
+export function systemPrompt(t: ChatTopic, withFix = false, flavor?: ChatFlavor): string {
   const ja = t.lang === "ja";
   const L = ja ? "Japanese" : "German";
   const level = ja ? "JLPT N4 (simple words, short sentences)" : "CEFR A2 (simple words, short sentences)";
@@ -339,6 +370,13 @@ The LEARNER is: ${t.myRole}. Never speak the learner's lines.
 ${t.tasks.length ? `The learner wants to practise: ${t.tasks.join("; ")}` : ""}
 Rules: level ${level}, ${style}. Say only 1-2 short sentences per turn and ask one question at a time. Stay in the scene.
 ${
+    flavor
+      ? `Your personality this time: ${flavor.persona.en}. Let it show in how you talk.
+Surprise for this conversation (do NOT tell the learner in advance; bring it up naturally within your first 2-4 turns): ${flavor.twist}.
+Vary your wording and questions — don't use the most predictable textbook lines every time.
+`
+      : ""
+  }${
     withFix
       ? `If the learner writes in CHINESE (e.g. asking how to say something in ${L}), they don't know how to say it yet: do NOT continue the scene as if they had said it. In the ${ja ? "JA" : "DE"} line only encourage them to try saying it (e.g. ${ja ? "「どうぞ、言ってみてください！」" : "„Probieren Sie es ruhig!“"}), and in the FIX line teach the sentence (see below).
 `

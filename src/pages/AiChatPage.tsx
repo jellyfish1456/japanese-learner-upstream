@@ -8,6 +8,8 @@ import {
   canCorrect,
   chat,
   cleanCorrection,
+  rollFlavor,
+  type ChatFlavor,
   isChinese,
   correctionMessages,
   GeminiError,
@@ -325,6 +327,8 @@ export default function AiChatPage() {
   const [hints, setHints] = useState<{ text: string; zh: string }[]>([]);
   const [err, setErr] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  /** personality + hidden surprise, re-rolled on ↺ 重新開始 (Gemini only) */
+  const [flavor, setFlavor] = useState<ChatFlavor>(rollFlavor);
 
   const setSettings = (s: AiSettings) => {
     setSettingsState(s);
@@ -347,21 +351,26 @@ export default function AiChatPage() {
     // keep the prompt small for 4k-context models: system + opening + last 10 turns
     const msgs: Msg[] = ts.map((t) => ({ role: t.role, content: t.raw }));
     const tail = msgs.length > 10 ? msgs.slice(-10) : msgs;
-    return [{ role: "system", content: systemPrompt(topic, settings.backend === "gemini") }, ...(tail[0]?.role === "assistant" ? [{ role: "user" as const, content: startMessage(topic) }] : []), ...tail];
+    return [{ role: "system", content: sys(flavor) }, ...(tail[0]?.role === "assistant" ? [{ role: "user" as const, content: startMessage(topic) }] : []), ...tail];
   };
 
-  const send = async (text: string | null) => {
+  const gemini = settings.backend === "gemini";
+  const sys = (f: ChatFlavor) => systemPrompt(topic, gemini, gemini ? f : undefined);
+  // Gemini is strong enough for variety; small local models get confused at high temperature
+  const temp = gemini ? 0.9 : 0.4;
+
+  const send = async (text: string | null, f: ChatFlavor = flavor) => {
     if (busy) return;
     setErr("");
     setHints([]);
     stopSpeaking();
     const base: Turn[] = text ? [...turns, { role: "user", raw: text, done: true }] : turns;
-    const msgs = text ? history(base) : [{ role: "system" as const, content: systemPrompt(topic, settings.backend === "gemini") }, { role: "user" as const, content: startMessage(topic) }];
+    const msgs = text ? history(base) : [{ role: "system" as const, content: sys(f) }, { role: "user" as const, content: startMessage(topic) }];
     setTurns([...base, { role: "assistant", raw: "", done: false }]);
     setInput("");
     setBusy(true);
     try {
-      const out = await chat(settings, msgs, (t) => setTurns([...base, { role: "assistant", raw: t, done: false }]));
+      const out = await chat(settings, msgs, (t) => setTurns([...base, { role: "assistant", raw: t, done: false }]), 220, temp);
       setTurns([...base, { role: "assistant", raw: out, done: true }]);
       if (settings.backend === "gemini") setSettingsState(loadAiSettings()); // model may have been switched after a 429
       const p = parseReply(out, lang);
@@ -439,6 +448,12 @@ export default function AiChatPage() {
       <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
         AI 扮演：{topic.tasks.length ? topic.aiRole : "朋友"}
       </p>
+      {gemini && (
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          這次的個性：<span className="font-bold text-gray-700 dark:text-gray-200">{flavor.persona.zh}</span>
+          <span className="opacity-70">・會有一個小狀況（不先告訴你）・按 ↺ 重新開始換一組</span>
+        </p>
+      )}
       {topic.tasks.length > 0 && (
         <details className="mt-2 text-sm text-gray-600 dark:text-gray-300">
           <summary className="cursor-pointer font-bold">🎯 我的任務（{topic.tasks.length}）</summary>
@@ -522,7 +537,9 @@ export default function AiChatPage() {
                     stopSpeaking();
                     setTurns([]);
                     setHints([]);
-                    send(null);
+                    const f = rollFlavor();
+                    setFlavor(f);
+                    send(null, f);
                   }}
                   disabled={busy}
                   className="ml-auto px-2.5 py-1 rounded-full font-bold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 tap-active disabled:opacity-40"
