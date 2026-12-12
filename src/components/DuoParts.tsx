@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Furigana from "./Furigana";
 import { ROLE_META, type Seg } from "../data/duo";
-import type { DuoLang, Outcome } from "../lib/duoSrs";
+import { DUO_STAR_EVENT, itemKey, loadDuoStars, toggleDuoStar, type DuoLang, type Outcome } from "../lib/duoSrs";
 
 /**
  * Domain separation (encoding specificity): Japanese always appears in a warm "Tokyo" panel
@@ -89,4 +89,28 @@ const OUTCOME: Record<Outcome, { cls: string; text: string }> = {
 export function OutcomeBanner({ outcome }: { outcome: Outcome }) {
   const o = OUTCOME[outcome];
   return <div className={`rounded-xl border px-3 py-2 text-sm font-bold ${o.cls}`}>{o.text}</div>;
+}
+
+/** ☆/⭐ for any bilingual practice item (stored per item, e.g. "case:c1"). */
+export function DuoStar({ k, className = "" }: { k: string; className?: string }) {
+  const [on, setOn] = useState(() => loadDuoStars().has(itemKey(k)));
+  useEffect(() => {
+    const sync = () => setOn(loadDuoStars().has(itemKey(k)));
+    sync();
+    window.addEventListener(DUO_STAR_EVENT, sync);
+    return () => window.removeEventListener(DUO_STAR_EVENT, sync);
+  }, [k]);
+  return (
+    <button
+      onClick={(e) => {
+        e.stopPropagation();
+        setOn(toggleDuoStar(k));
+      }}
+      aria-label={on ? "取消星號" : "加星號"}
+      title={on ? "取消星號" : "加星號，之後在「⭐ 星號複習」複習"}
+      className={`shrink-0 px-1.5 text-xl leading-none tap-active ${on ? "text-amber-400" : "text-gray-300 dark:text-gray-600"} ${className}`}
+    >
+      {on ? "★" : "☆"}
+    </button>
+  );
 }

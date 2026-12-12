@@ -31,7 +31,7 @@ export type DuoCard =
   | { key: string; kind: "polite"; item: PoliteItem; reg: "casual" | "polite" }
   | { key: string; kind: "word"; item: DuoWord; lang: DuoLang; via: "zh" | DuoLang };
 
-export type DuoMode = "daily" | "case" | "trap" | "verb" | "ff" | "polite" | "word";
+export type DuoMode = "daily" | "case" | "trap" | "verb" | "ff" | "polite" | "word" | "star";
 
 const KEY = "jp-learner:duo-srs";
 const ANCHOR_KEY = "jp-learner:duo-anchor";
@@ -104,6 +104,17 @@ export function wordUnlocked(w: DuoWord, lang: DuoLang, all = loadDuo(), anchor 
 }
 
 function cardsFor(mode: DuoMode, all: Record<string, DuoRec>, anchor: DuoLang): DuoCard[] {
+  if (mode === "star") {
+    const stars = loadDuoStars();
+    // starred words: both languages, ignoring the 48 h lock — the learner chose to review them
+    return cardsFor("daily", all, anchor)
+      .filter((c) => c.kind !== "word" && stars.has(itemKey(c.key)))
+      .concat(
+        DUO_WORDS.filter((w) => stars.has(`word:${w.id}`)).flatMap((w) =>
+          (["ja", "de"] as DuoLang[]).map((lang) => ({ key: `word:${w.id}:${lang}`, kind: "word" as const, item: w, lang, via: "zh" as const })),
+        ),
+      );
+  }
   const cards: DuoCard[] = [];
   if (mode === "daily" || mode === "case" || mode === "trap" || mode === "verb")
     for (const it of CASE_ITEMS) if (mode === "daily" || it.cat === mode) cards.push({ key: `case:${it.id}`, kind: "case", item: it });
@@ -147,6 +158,8 @@ export function buildSession(mode: DuoMode, size = 15, now = Date.now()): DuoCar
   const all = loadDuo();
   const anchor = loadAnchor();
   const cards = cardsFor(mode, all, anchor);
+  // ⭐ review: every starred item (due ones first), not only what the schedule says
+  if (mode === "star") return interleave([...cards].sort((a, b) => (all[a.key]?.due ?? 0) - (all[b.key]?.due ?? 0)).slice(0, 20));
   const due = cards
     .filter((c) => all[c.key] && all[c.key].due <= now)
     .sort((a, b) => Number(!!all[b.key].risk) - Number(!!all[a.key].risk) || all[a.key].due - all[b.key].due);
@@ -205,8 +218,38 @@ export function keyLabel(key: string): string {
   }
   if (kind === "polite") {
     const p = POLITE_ITEMS.find((x) => x.id === id);
-    return p ? `${extra === "polite" ? "🙇" : "👫"} ${p.zh}` : key;
+    return p ? `${extra === "polite" ? "🙇 " : extra === "casual" ? "👫 " : ""}${p.zh}（${p.casual}／${p.du}）` : key;
   }
   const w = DUO_WORDS.find((x) => x.id === id);
-  return w ? `${w.zh} → ${extra === "ja" ? "🇯🇵" : "🇩🇪"}` : key;
+  return w ? (extra ? `${w.zh} → ${extra === "ja" ? "🇯🇵" : "🇩🇪"}` : `${w.zh}：${w.ja}／${w.de}`) : key;
 }
+
+// ── ⭐ stars: item-level keys ("case:c1", "ff:f1", "polite:p1", "word:w1") ─────
+
+const STAR_KEY = "jp-learner:duo-stars";
+
+/** "polite:p1:casual" / "word:w1:ja" → "polite:p1" / "word:w1" */
+export const itemKey = (key: string) => key.split(":").slice(0, 2).join(":");
+
+export function loadDuoStars(): Set<string> {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(STAR_KEY) ?? "[]"));
+  } catch {
+    return new Set();
+  }
+}
+
+export function toggleDuoStar(key: string): boolean {
+  const s = loadDuoStars();
+  const k = itemKey(key);
+  const on = !s.has(k);
+  if (on) s.add(k);
+  else s.delete(k);
+  try {
+    localStorage.setItem(STAR_KEY, JSON.stringify([...s]));
+  } catch { /* ignore */ }
+  window.dispatchEvent(new Event(STAR_KEY));
+  return on;
+}
+
+export const DUO_STAR_EVENT = STAR_KEY;

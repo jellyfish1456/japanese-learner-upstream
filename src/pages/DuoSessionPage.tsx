@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
 import Furigana from "../components/Furigana";
-import { Block, ConfidenceButtons, OutcomeBanner, RoleLegend, SegLine, Zone } from "../components/DuoParts";
+import { Block, ConfidenceButtons, DuoStar, OutcomeBanner, RoleLegend, SegLine, Zone } from "../components/DuoParts";
 import { deText, jaText, type Seg } from "../data/duo";
-import { buildSession, gradeDuo, loadDuo, type DuoCard, type DuoLang, type DuoMode, type Outcome } from "../lib/duoSrs";
+import { buildSession, gradeDuo, itemKey, keyLabel, loadDuo, type DuoCard, type DuoLang, type DuoMode, type Outcome } from "../lib/duoSrs";
 import { canRecognize, listenOnce, stopSpeaking } from "../lib/speech";
 import { getFuriganaHtml, loadFuriganaMap } from "../lib/furigana";
 import { recordAction } from "../lib/streak";
@@ -17,6 +17,7 @@ const MODE_TITLE: Record<DuoMode, string> = {
   ff: "🎭 借字雷達",
   polite: "🎚️ 敬語切換",
   word: "🔤 雙語單字",
+  star: "⭐ 星號複習",
 };
 
 const MODES = Object.keys(MODE_TITLE) as DuoMode[];
@@ -385,9 +386,11 @@ function Session({ mode }: { mode: DuoMode }) {
   if (queue.length === 0)
     return (
       <div className="text-center mt-12">
-        <div className="text-5xl">🎉</div>
-        <p className="mt-3 text-lg font-bold text-gray-900 dark:text-gray-50">今天要複習的都完成了！</p>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">刻意留一點遺忘期，明天再來效果最好。</p>
+        <div className="text-5xl">{mode === "star" ? "☆" : "🎉"}</div>
+        <p className="mt-3 text-lg font-bold text-gray-900 dark:text-gray-50">{mode === "star" ? "還沒有加星號的練習" : "今天要複習的都完成了！"}</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          {mode === "star" ? "練習時按題目右上角的 ☆，就會收進這裡。" : "刻意留一點遺忘期，明天再來效果最好。"}
+        </p>
         <button onClick={() => navigate("/")} className="mt-5 px-5 py-2.5 rounded-xl font-bold bg-blue-500 text-white tap-active">
           回雙語專區
         </button>
@@ -414,6 +417,18 @@ function Session({ mode }: { mode: DuoMode }) {
           <p className="pt-2 text-xs text-gray-400">
             「當下答對」很容易只是短期記憶（流暢性錯覺），所以這裡要隔天再答對才升級；錯覺點會優先排進明天的複習。
           </p>
+        </div>
+        <div className="mt-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
+          <div className="font-bold text-gray-900 dark:text-gray-50">這一輪的題目</div>
+          <p className="text-xs text-gray-500 dark:text-gray-400">按 ☆ 收進「⭐ 星號複習」，之後集中複習</p>
+          <ul className="mt-2 divide-y divide-gray-100 dark:divide-gray-700">
+            {[...new Set(queue.map((c) => itemKey(c.key)))].map((k) => (
+              <li key={k} className="flex items-center gap-2 py-1.5 text-sm text-gray-700 dark:text-gray-200">
+                <span className="flex-1 min-w-0">{keyLabel(k)}</span>
+                <DuoStar k={k} />
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="mt-4 flex gap-2">
           <button
@@ -444,6 +459,7 @@ function Session({ mode }: { mode: DuoMode }) {
         <span className="ml-auto text-sm text-gray-500 dark:text-gray-400 tabular-nums">
           {MODE_TITLE[mode]}・{idx + 1}/{queue.length}
         </span>
+        <DuoStar k={card.key} />
       </div>
       <div className="h-1.5 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden mb-4">
         <div className="h-full bg-gradient-to-r from-red-400 via-amber-400 to-slate-500 transition-all" style={{ width: `${(idx / queue.length) * 100}%` }} />

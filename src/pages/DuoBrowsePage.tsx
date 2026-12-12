@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
 import Furigana from "../components/Furigana";
 import SayCheck from "../components/SayCheck";
-import { RoleLegend, SegLine, Zone } from "../components/DuoParts";
+import { DuoStar, RoleLegend, SegLine, Zone } from "../components/DuoParts";
 import { CASE_ITEMS, FALSE_FRIENDS, POLITE_ITEMS, deText, jaText, type CaseItem } from "../data/duo";
 
 function Back() {
@@ -57,7 +57,10 @@ function Blocks() {
       <div className="mt-3 space-y-3">
         {list.map((it) => (
           <div key={it.id} className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-3 space-y-2">
-            <div className="font-bold text-gray-900 dark:text-gray-50">{it.zh}</div>
+            <div className="flex items-center font-bold text-gray-900 dark:text-gray-50">
+              {it.zh}
+              <DuoStar k={`case:${it.id}`} className="ml-auto" />
+            </div>
             <Zone lang="de">
               <div className="flex items-start gap-1">
                 <SegLine segs={it.de} lang="de" />
@@ -91,7 +94,10 @@ function Radar() {
       <div className="mt-3 space-y-2.5">
         {FALSE_FRIENDS.map((f) => (
           <div key={f.id} className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-3">
-            <div className="text-xs font-bold text-gray-500 dark:text-gray-400">{f.kind === "shift" ? "⚠️ 意思變了" : "🔊 意思一樣、發音不同"}</div>
+            <div className="flex items-center text-xs font-bold text-gray-500 dark:text-gray-400">
+              {f.kind === "shift" ? "⚠️ 意思變了" : "🔊 意思一樣、發音不同"}
+              <DuoStar k={`ff:${f.id}`} className="ml-auto" />
+            </div>
             <div className="mt-1 grid grid-cols-2 gap-2">
               <Zone lang="de">
                 <div className="flex items-center gap-1 font-bold text-lg">
@@ -139,7 +145,10 @@ function Polite() {
           const ja = polite ? p.polite : p.casual;
           return (
             <div key={p.id} className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-3 space-y-2">
-              <div className="font-bold text-gray-900 dark:text-gray-50">{p.zh}</div>
+              <div className="flex items-center font-bold text-gray-900 dark:text-gray-50">
+                {p.zh}
+                <DuoStar k={`polite:${p.id}`} className="ml-auto" />
+              </div>
               <Zone lang="de">
                 <div className="flex flex-wrap items-center gap-1 text-lg">
                   {de} <SpeakButton text={de} lang="de" />

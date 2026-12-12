@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { duoStats, keyLabel, loadAnchor, riskKeys, saveAnchor, type DuoLang } from "../lib/duoSrs";
+import { DuoStar } from "../components/DuoParts";
+import { DUO_STAR_EVENT, duoStats, keyLabel, loadAnchor, loadDuoStars, riskKeys, saveAnchor, type DuoLang } from "../lib/duoSrs";
 
 /** 🇯🇵🇩🇪 雙語同步 — 對比階梯與抑制切換法 (Contrastive Laddering & Inhibitory Switching) */
 export default function DuoHomePage() {
@@ -8,6 +9,12 @@ export default function DuoHomePage() {
   const [anchor, setAnchor] = useState<DuoLang>(loadAnchor);
   const stats = duoStats();
   const risks = riskKeys();
+  const [stars, setStars] = useState(() => [...loadDuoStars()]);
+  useEffect(() => {
+    const sync = () => setStars([...loadDuoStars()]);
+    window.addEventListener(DUO_STAR_EVENT, sync);
+    return () => window.removeEventListener(DUO_STAR_EVENT, sync);
+  }, []);
 
   const mod = (emoji: string, title: string, desc: string, to: string, theory: string) => (
     <button key={to} onClick={() => navigate(to)} className="text-left bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-3.5 tap-active">
@@ -59,6 +66,33 @@ export default function DuoHomePage() {
           <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">這些會優先出現在今日複習裡。</p>
         </details>
       )}
+
+      <div className="mt-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-3.5">
+        <div className="flex items-center gap-2">
+          <div className="flex-1">
+            <div className="font-bold text-gray-900 dark:text-gray-50">⭐ 星號複習 {stars.length}</div>
+            <p className="text-xs text-gray-500 dark:text-gray-400">{stars.length ? "你加星號的練習集中在這裡" : "每一題右上角都有 ☆，按一下就會收進這裡"}</p>
+          </div>
+          {stars.length > 0 && (
+            <button onClick={() => navigate("/duo/session/star")} className="px-3 py-1.5 rounded-full text-sm font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-white tap-active">
+              🧠 複習
+            </button>
+          )}
+        </div>
+        {stars.length > 0 && (
+          <details className="mt-2 text-sm">
+            <summary className="cursor-pointer text-amber-700 dark:text-amber-300 font-bold">看清單</summary>
+            <ul className="mt-1 divide-y divide-amber-100 dark:divide-amber-900/40">
+              {stars.map((k) => (
+                <li key={k} className="flex items-center gap-2 py-1 text-gray-700 dark:text-gray-200">
+                  <span className="flex-1 min-w-0">{keyLabel(k)}</span>
+                  <DuoStar k={k} />
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
 
       <h3 className="mt-5 mb-2 font-bold text-gray-900 dark:text-gray-50">練習模組</h3>
       <div className="grid grid-cols-2 gap-2.5">

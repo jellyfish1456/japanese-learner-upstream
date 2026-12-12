@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
 import Furigana from "../components/Furigana";
+import { DuoStar } from "../components/DuoParts";
 import { DUO_WORDS, type DuoWord } from "../data/duo";
 import { gradeDuo, loadAnchor, loadDuo, wordUnlocked, type DuoLang } from "../lib/duoSrs";
 import { canRecognize, listenOnce, scoreSpeech, stopSpeaking, type ListenHandle } from "../lib/speech";
@@ -58,7 +59,7 @@ export default function DuoSprintPage() {
     setResults((cur) => [...cur, { r, ok, ms, timeout }]);
     setPhase("graded");
     // speed drill: counts into the SRS only for languages that are already unlocked
-    if (wordUnlocked(r.w, r.lang, loadDuo(), loadAnchor())) gradeDuo(`word:${r.w.id}:${r.lang}`, ok, !timeout);
+    if (wordUnlocked(r.w, r.lang, loadDuo(), loadAnchor())) gradeDuo(`word:${r.w.id}:${r.lang}`, ok, ok && !timeout); // no confidence question here → a miss is never a 錯覺點
     recordAction();
   };
 
@@ -189,6 +190,7 @@ export default function DuoSprintPage() {
                   <span className="text-gray-400">{m.r.w.zh}</span>→<b>{say(m.r.w, m.r.lang)}</b>
                   <SpeakButton text={say(m.r.w, m.r.lang)} lang={m.r.lang} />
                   {m.timeout && <span className="text-xs text-orange-500">⏰</span>}
+                  <DuoStar k={`word:${m.r.w.id}`} className="ml-auto" />
                 </li>
               ))}
             </ul>
@@ -227,6 +229,7 @@ export default function DuoSprintPage() {
         <span className="ml-auto text-gray-500 dark:text-gray-400 tabular-nums">
           {i + 1}/{ROUNDS}・答對 {results.filter((r) => r.ok).length}
         </span>
+        <DuoStar k={`word:${round.w.id}`} />
       </div>
       <div
         className={`rounded-3xl p-6 min-h-[22rem] flex flex-col transition-colors duration-200 ${
