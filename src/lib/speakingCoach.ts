@@ -204,13 +204,13 @@ export function summaryPrompt(t: ChatTopic, transcript: string, memory: string[]
 ${transcript}
 
 Write feedback for the learner in exactly this format:
-COMMENT: <2-3 short, encouraging, specific sentences in Traditional Chinese: what they did well, the one thing to improve next time>
+COMMENT: <2-3 short, encouraging, specific sentences in Traditional Chinese: what they did well, the one thing to improve next time. Address the learner as 你 (never 妳/您) and don't assume their gender>
 PHRASE: <a useful ${L} sentence from this conversation (or a better version of something the learner tried to say) they should learn>｜<Traditional Chinese translation>
 PHRASE: <…>｜<…>
 PHRASE: <…>｜<…>${
     memory
       ? `
-MEMORY: <one short note in Traditional Chinese about the learner worth remembering for next time (their name, job, interests, plans, recurring mistakes)>
+MEMORY: <one short note WRITTEN IN TRADITIONAL CHINESE (not ${L}) about the learner, worth remembering next time: name, job, interests, plans, recurring mistakes. e.g. 下個月要去大阪旅行、想吃章魚燒>
 MEMORY: <…>
 (Write 1-8 MEMORY lines. Merge these existing notes with what you learned today, drop outdated ones:
 ${memory.length ? memory.map((m) => `- ${m}`).join("\n") : "(none yet)"})`

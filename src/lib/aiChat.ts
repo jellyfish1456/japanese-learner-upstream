@@ -396,7 +396,7 @@ ${ja ? "JA" : "DE"}: <your reply in ${L}>
 ZH: <the same reply translated into Traditional Chinese>${
     withFix
       ? `
-FIX: <check the learner's LAST message only. If it has a real ${L} grammar/word mistake, write: corrected natural sentence（short explanation in Traditional Chinese）. Natural short answers like "ラーメンを一つ" are fine. If it is fine, or there is no learner message yet, write: OK. If the learner's last message is in Chinese, write: SAY: <the natural ${L} sentence they can say in this scene>（short explanation in Traditional Chinese, e.g. key words）>`
+FIX: <check the learner's LAST message only. If it has a real ${L} grammar/word mistake, write: corrected natural sentence（short explanation in Traditional Chinese）. Natural short answers like "ラーメンを一つ" are fine. If it is fine, or there is no learner message yet, write just: OK (never repeat a correct sentence as a "correction" or praise it here). If the learner's last message is in Chinese, write: SAY: <the natural ${L} sentence they can say in this scene>（short explanation in Traditional Chinese, e.g. key words）>`
       : ""
   }`;
 }
@@ -461,7 +461,7 @@ export function rubyFromMarkup(s: string): string | null {
   const re = /([\u3400-\u9fff\uf900-\ufaff々〆ヶ]+)《([^》]*)》/g;
   let last = 0;
   for (const m of s.matchAll(re)) {
-    out += escHtml(s.slice(last, m.index));
+    out += escHtml(stripRuby(s.slice(last, m.index))); // stray 《》 after kana-only words
     out += `<ruby>${escHtml(m[1])}<rt>${escHtml(m[2])}</rt></ruby>`;
     last = (m.index ?? 0) + m[0].length;
   }
@@ -483,8 +483,14 @@ export function cleanCorrection(raw: string, sentence: string): string {
     .trim();
   if (!t || /^(OK|correct|正確|なし|NONE)\b/i.test(t)) return "";
   const corrected = stripRuby(t.replace(/[（(][\s\S]*$/, "")).trim();
-  const norm = (x: string) => x.replace(/[\s。．.!！?？、,]/g, "");
-  if (norm(corrected) === norm(sentence)) return ""; // "fixed" to the same sentence → ignore
+  const norm = (x: string) => stripRuby(x).normalize("NFKC").replace(/[\s\p{P}\p{S}]/gu, "");
+  const c = norm(corrected);
+  const s = norm(sentence);
+  if (!c || c === s) return ""; // "fixed" to the same sentence → ignore
+  if (s.includes(c)) return ""; // only dropped part of a correct message
+  const why = t.slice(t.search(/[（(]/) >>> 0);
+  // explanation only praises ("非常完美、很自然") without pointing out a change
+  if (/[（(]/.test(t) && /(完美|很自然|正確|沒有問題|很好|很棒|沒問題)/.test(why) && !/(改|應該|不是|不用|而是|錯|少了|多了|→)/.test(why)) return "";
   return t;
 }
 
