@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DuoStar } from "../components/DuoParts";
 import { DUO_STAR_EVENT, duoStats, keyLabel, loadAnchor, loadDuoStars, riskKeys, saveAnchor, type DuoLang } from "../lib/duoSrs";
+import ScenesEntry from "../components/ScenesEntry";
 
 /** 🇯🇵🇩🇪 雙語同步 — 對比階梯與抑制切換法 (Contrastive Laddering & Inhibitory Switching) */
 export default function DuoHomePage() {
@@ -66,6 +67,10 @@ export default function DuoHomePage() {
           <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">這些會優先出現在今日複習裡。</p>
         </details>
       )}
+
+      <div className="mt-3">
+        <ScenesEntry show="both" />
+      </div>
 
       <div className="mt-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-3.5">
         <div className="flex items-center gap-2">

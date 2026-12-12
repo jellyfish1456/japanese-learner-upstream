@@ -6,6 +6,7 @@ import { getGermanLessons } from "./germanGrammar";
 import { GOETHE } from "./germanGoethe";
 import { TRAVEL } from "./germanTravel";
 import { notesFor } from "./notes";
+import { SCENES, sceneSentenceId, sceneTopicId } from "./scenePhrases";
 import { getGermanVocab, KIND_LABEL, type GermanWord } from "./germanVocab";
 
 export interface DrillSentence {
@@ -189,9 +190,10 @@ function buildGerman(): DrillLevel[] {
     .sort((a, b) => DE_ORDER.indexOf(a.level) - DE_ORDER.indexOf(b.level));
 }
 
-export type TopicGroup = "speak" | "life" | "grammar" | "dialogue" | "vocab";
+export type TopicGroup = "scene" | "speak" | "life" | "grammar" | "dialogue" | "vocab";
 
 export const TOPIC_GROUPS: { id: TopicGroup; label: string }[] = [
+  { id: "scene", label: "🎬 場景短句" },
   { id: "speak", label: "🎙️ 口說情境" },
   { id: "life", label: "🌱 生活短句" },
   { id: "grammar", label: "📐 文法句型" },
@@ -200,11 +202,26 @@ export const TOPIC_GROUPS: { id: TopicGroup; label: string }[] = [
 ];
 
 export function topicGroup(topicId: string): TopicGroup {
+  if (topicId.startsWith("sc-")) return "scene";
   if (topicId.startsWith("sp-") || topicId.startsWith("gt-") || topicId.startsWith("note-")) return "speak";
   if (topicId.startsWith("gx-") || topicId.startsWith("dgx-")) return "grammar";
   if (topicId.startsWith("vx-") || topicId.startsWith("dvx-")) return "vocab";
   if (topicId.startsWith("de-") || topicId.startsWith("trv-")) return "life";
   return "dialogue";
+}
+
+/** 🎬 場景短句 as their own first level「場景」. */
+function sceneLevel(lang: Lang): DrillLevel {
+  const l = lang;
+  return {
+    level: "場景",
+    topics: SCENES.map((sc) => ({
+      id: sceneTopicId(l, sc.id),
+      emoji: sc.emoji,
+      title: `場景：${sc.title}`,
+      sentences: sc.phrases.map((p, i) => ({ id: sceneSentenceId(l, sc.id, i), text: l === "ja" ? p.ja : p.de, zh: p.zh })),
+    })),
+  };
 }
 
 const CACHE: Partial<Record<Lang, DrillLevel[]>> = {};
@@ -225,6 +242,7 @@ export function getDrillLevels(lang: Lang): DrillLevel[] {
     const levels = lang === "ja" ? buildJapanese() : buildGerman();
     const notes = notesTopic(lang);
     if (notes.sentences.length > 0 && levels[0]) levels[0].topics.unshift(notes);
+    levels.unshift(sceneLevel(lang));
     CACHE[lang] = levels;
   }
   return CACHE[lang]!;

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { speak, speakLive, type SpeechLang } from "../lib/speech";
 import CopyButton from "./CopyButton";
+import FollowSayButton from "./FollowSayButton";
 import { loadSettings } from "../lib/storage";
 
 interface SpeakButtonProps {
@@ -41,6 +42,7 @@ export default function SpeakButton({ text, className, rateOverride, lang = "ja"
   return (
     <span className="inline-flex items-center flex-shrink-0">
       {button}
+      {!live && loadSettings().showFollowSay && <FollowSayButton text={text} lang={lang} />}
       <CopyButton text={text} />
     </span>
   );

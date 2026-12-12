@@ -4,7 +4,7 @@ import SyncSection from "../components/SyncSection";
 
 declare const __BUILD_TIME__: string;
 
-const APP_VERSION = "CH20261212-5";
+const APP_VERSION = "CH20261212-6";
 const HAS_GOOGLE_ID   = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
 const HAS_CAPTION_PROXY = Boolean(import.meta.env.VITE_CAPTION_PROXY_URL);
 
@@ -158,6 +158,17 @@ export default function SettingsPage() {
             <div className="text-sm text-gray-500 dark:text-gray-400">切換深色／淺色主題</div>
           </div>
           <ToggleSwitch checked={isDark} onChange={toggleDark} />
+        </div>
+
+        <div className="flex items-center justify-between py-4 px-4 bg-white dark:bg-gray-800 border border-t-0 border-gray-200 dark:border-gray-700">
+          <div>
+            <div className="font-medium text-gray-900 dark:text-gray-50">🎤 跟著說按鈕</div>
+            <div className="text-sm text-gray-500 dark:text-gray-400">每個 🔊 旁邊顯示麥克風：唸一次、打發音分數</div>
+          </div>
+          <ToggleSwitch
+            checked={settings.showFollowSay}
+            onChange={() => updateSettings({ showFollowSay: !settings.showFollowSay })}
+          />
         </div>
 
         <div className="flex items-center justify-between py-4 px-4 bg-white dark:bg-gray-800 border border-t-0 border-gray-200 dark:border-gray-700">

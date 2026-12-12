@@ -109,6 +109,7 @@ See `src/hooks/useDialogues.ts` and `src/hooks/useGrammarQuiz.ts` for reference.
 | 動詞變化 | `/verb-conjugation` | `src/data/verbConjugation.ts` |
 | **克漏字測驗** | `/grammar/:level` | `data/grammar-quiz/grammar-quiz-n{5,4,3}.json` |
 | 速測五題 | `/quick-quiz` | random vocab+grammar, history in localStorage |
+| **🎬 場景短句 (user request 2026-12-12 「多學短句」)** | `/scenes?scene&show=ja|de|both` | `src/data/scenePhrases.ts` `SCENES`: 24 scenes × 12 lines, each `{zh, ja, de}` (German may swap the place name, zh then shows both e.g. 京都（科隆）). Drill level 「場景」 (first level, both langs; topics `sc-{scene}` ja / `sc-de-{scene}` de, sentence ids `sc-…-{i}` / `sc-de-…-{i}`, group 🎬 場景短句). ☆ stars reuse `jp-learner:speaking-stars` → `topic=sp-star` drills `sp-*` + `sc-*`. Entry card `ScenesEntry` on 日文/德文/雙語 homes. Collectors pick lines up via `getDrillLevels`. Furigana POST rules added for 何時→なんじ, 良い一日→いちにち, 辛さ→から, 十分→じゅっぷん, 一週間→いっしゅうかん, 何する→なに. |
 | **短句特訓 (both langs, top of home)** | `/drill`, `/drill/session?lang&level&topic&mode` | ja: dialogues (≤30 chars) + speaking phrases; de: `data/german/sentences/{a1,a2,b1}.json` |
 | AI 口說陪練 (ja+de) | `/speaking`, `/speaking/:scenarioId` | ja: `src/data/speakingScenarios.ts` (24, N4); de: `speakingScenariosDe.ts` (16, A1–B1, ids prefixed `de-`); list follows `useLanguage()` |
 | JLPT 模擬練習 | `/jlpt`, `/jlpt/:level`, `/jlpt/:level/:section` | `data/jlpt-questions/{n5,n4,n3}/*.json` (Open-JLPT) |
@@ -170,6 +171,7 @@ data/
 - `speak(text, "de", rate, onEnd, voice?)` and `speakScript()` use it automatically; `stopSpeaking()` stops both audio and TTS — use it instead of `speechSynthesis.cancel()` on German pages.
 - **After adding or changing any German text, regenerate audio before pushing:** `npm run audio:collect && npm run audio:generate` (needs `pip install edge-tts` + ffmpeg; skips existing files, deletes stale ones). `scripts/de-audio/collect.ts` walks all German data modules + dynamic strings (gender "der Tisch", verb quiz "du gehst / ich bin gegangen", cloze full sentences, script lines per speaker). If you add a new German data module or a new dynamically built spoken string, add it to the collector.
 - Workbox caches `/audio/de/` CacheFirst at runtime (not precached).
+- 🎤 跟著說 everywhere (user request 2026-12-12): `SpeakButton` also renders `FollowSayButton` (mic → `listenOnce` + `scoreSpeech`, fixed-position score bubble with missed parts red via `markHeard`, closes on scroll/tap; strips 《》 furigana markup from the target) unless `live` or the setting `showFollowSay` (設定「🎤 跟著說按鈕」, default on, in `AppSettings`) is off. Hidden when the browser can't recognise speech.
 - `SpeakButton` (German AND Japanese since 2026-12-12) also renders a `CopyButton` (tap to copy, ✓ feedback) — don't put a separate CopyButton next to a SpeakButton. `CopyButton` is used in drill, listening, Goethe transcripts.
 
 ### Speaking scenarios: 🗾 台灣人遊日本 category

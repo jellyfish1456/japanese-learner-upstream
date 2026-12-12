@@ -28,12 +28,15 @@ export interface AppSettings {
   defaultSessionSize: number;
   showSwipeAssist: boolean;
   speechRate: number;
+  /** 🎤 跟著說 mic next to every 🔊 */
+  showFollowSay: boolean;
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
   defaultSessionSize: 20,
   showSwipeAssist: true,
   speechRate: 0.9,
+  showFollowSay: true,
 };
 
 export function loadSettings(): AppSettings {

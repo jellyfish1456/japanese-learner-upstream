@@ -50,6 +50,7 @@ import GoetheRunPage from "./pages/GoetheRunPage";
 import GoetheWritingPage from "./pages/GoetheWritingPage";
 import GoetheSpeakingPage from "./pages/GoetheSpeakingPage";
 import DrillHomePage from "./pages/DrillHomePage";
+import ScenePhrasesPage from "./pages/ScenePhrasesPage";
 import KanaPage from "./pages/KanaPage";
 import NotesPage from "./pages/NotesPage";
 import DrillSessionPage from "./pages/DrillSessionPage";
@@ -82,6 +83,7 @@ export default function App() {
           <Route path="/kana" element={<KanaPage />} />
           <Route path="/notes" element={<NotesPage />} />
           <Route path="/drill" element={<DrillHomePage />} />
+          <Route path="/scenes" element={<ScenePhrasesPage />} />
           <Route path="/drill/session" element={<DrillSessionPage />} />
           <Route path="/speaking" element={<SpeakingPracticePage />} />
           <Route path="/duo/session/:mode" element={<DuoSessionPage />} />

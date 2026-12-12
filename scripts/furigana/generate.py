@@ -34,6 +34,14 @@ POST = [
     (re.compile(r"<ruby>来<rt>きた</rt></ruby>(?=る)"), "<ruby>来<rt>く</rt></ruby>"),
     (re.compile(r"<ruby>中<rt>なか</rt></ruby>（(じゅう|ちゅう)）"), r"<ruby>中<rt>\1</rt></ruby>（\1）"),
     (re.compile(r"<ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>"), "<ruby>一日中<rt>いちにちじゅう</rt></ruby>"),
+    # scene phrases (2026-12-12): unidic picks literary / wrong readings
+    (re.compile(r"<ruby>何時<rt>いつ</rt></ruby>"), "<ruby>何時<rt>なんじ</rt></ruby>"),
+    (re.compile(r"(?<=い)<ruby>一日<rt>ついたち</rt></ruby>"), "<ruby>一日<rt>いちにち</rt></ruby>"),
+    (re.compile(r"<ruby>辛<rt>つら</rt></ruby>さ"), "<ruby>辛<rt>から</rt></ruby>さ"),
+    (re.compile(r"<ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby>"), "<ruby>十分<rt>じゅっぷん</rt></ruby>"),
+    (re.compile(r"(?<=<rt>だいひょう</rt></ruby>)<ruby>処<rt>ところ</rt></ruby>"), "<ruby>処<rt>しょ</rt></ruby>"),
+    (re.compile(r"<ruby>一<rt>いち</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby>"), "<ruby>一週間<rt>いっしゅうかん</rt></ruby>"),
+    (re.compile(r"<ruby>何<rt>なん</rt></ruby>(?=する)"), "<ruby>何<rt>なに</rt></ruby>"),
 ]
 
 

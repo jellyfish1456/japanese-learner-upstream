@@ -29,7 +29,7 @@ function buildQueue(lang: Lang, level: string, topicId: string | null, group: To
   const pool = stars
     ? (findTopic(lang, `note-${lang}`)?.topic.sentences ?? []).filter((s) => stars.has(s.id.replace(/^note-/, "").replace(/-ex$/, "")))
     : spStars
-    ? getDrillLevels(lang).flatMap((l) => l.topics).filter((t) => t.id.startsWith("sp-")).flatMap((t) => t.sentences).filter((s) => spStars.has(s.id))
+    ? getDrillLevels(lang).flatMap((l) => l.topics).filter((t) => t.id.startsWith("sp-") || t.id.startsWith("sc-")).flatMap((t) => t.sentences).filter((s) => spStars.has(s.id))
     : topicId?.endsWith("*")
     ? getDrillLevels(lang).flatMap((l) => l.topics).filter((t) => t.id.startsWith(topicId.slice(0, -1))).flatMap((t) => t.sentences)
     : topicId

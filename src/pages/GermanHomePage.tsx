@@ -4,6 +4,7 @@ import StreakBar from "../components/StreakBar";
 import { EXAMS } from "../data/goethe";
 import { loadScores } from "../lib/goetheProgress";
 import { GERMAN_GROUPS, GERMAN_LEVELS, type GermanSection } from "../data/germanSections";
+import ScenesEntry from "../components/ScenesEntry";
 
 function SoonBadge() {
   return (
@@ -108,6 +109,10 @@ export default function GermanHomePage() {
       </div>
 
       <ExamBlock />
+
+      <div className="mt-4">
+        <ScenesEntry show="de" />
+      </div>
 
       <div className="mt-4">
       <button
