@@ -38,7 +38,6 @@ export default function SpeakButton({ text, className, rateOverride, lang = "ja"
       </svg>
     </button>
   );
-  if (lang !== "de") return button;
   return (
     <span className="inline-flex items-center flex-shrink-0">
       {button}

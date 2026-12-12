@@ -1,6 +1,5 @@
 import { useState, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import CopyButton from "../components/CopyButton";
 import Furigana from "../components/Furigana";
 import SpeakButton from "../components/SpeakButton";
 import { useGrammarLessonsByLevel, type GrammarLesson } from "../hooks/useGrammarLessons";
@@ -57,7 +56,6 @@ function GrammarCard({ lesson }: { lesson: GrammarLesson }) {
                     </p>
                   </div>
                   <SpeakButton text={ex.ja} />
-                  <CopyButton text={ex.ja} />
                 </div>
               ))}
             </div>

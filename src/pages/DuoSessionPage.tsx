@@ -8,6 +8,7 @@ import { buildSession, gradeDuo, itemKey, keyLabel, loadDuo, type DuoCard, type 
 import { canRecognize, listenOnce, stopSpeaking } from "../lib/speech";
 import { getFuriganaHtml, loadFuriganaMap } from "../lib/furigana";
 import { recordAction } from "../lib/streak";
+import GermanHelp from "../components/GermanHelp";
 
 const MODE_TITLE: Record<DuoMode, string> = {
   daily: "📅 今日雙語混合複習",
@@ -159,6 +160,11 @@ function CaseCard({ card, onDone }: { card: Extract<DuoCard, { kind: "case" }>; 
               </div>
             </div>
           ))}
+          {res && l === "de" && (
+            <div className="mt-1.5">
+              <GermanHelp text={deText(it.de)} segs={it.de} />
+            </div>
+          )}
         </Zone>
       ))}
       {res ? (
@@ -223,6 +229,9 @@ function FFCard({ card, onDone }: { card: Extract<DuoCard, { kind: "ff" }>; onDo
                 {f.de} <SpeakButton text={f.de} lang="de" />
               </div>
               <div className="text-sm font-sans">{f.deMean}</div>
+              <div className="mt-1">
+                <GermanHelp text={f.de} />
+              </div>
             </Zone>
             <Zone lang="ja">
               <div className="flex items-center gap-1 font-bold text-lg">
@@ -283,6 +292,9 @@ function PoliteCard({ card, onDone }: { card: Extract<DuoCard, { kind: "polite" 
               {de} <SpeakButton text={de} lang="de" />
             </div>
             <div className="text-xs text-gray-400 font-sans">{polite ? `對朋友：${p.du}` : `對長輩：${p.sie}`}</div>
+            <div className="mt-1">
+              <GermanHelp text={`${p.du} ${p.sie}`} />
+            </div>
           </Zone>
           <Zone lang="ja">
             <div className="flex items-center gap-1 text-lg font-bold">
@@ -317,6 +329,11 @@ function WordCard({ card, onDone }: { card: Extract<DuoCard, { kind: "word" }>; 
           <button onClick={() => setPeek(true)} className="mt-1 text-xs text-gray-400 font-sans underline">
             {peek ? w.zh : "卡住了？偷看中文"}
           </button>
+          {card.via === "de" && (
+            <div className="mt-1">
+              <GermanHelp text={w.de} />
+            </div>
+          )}
         </Zone>
       )}
       <div className="text-lg font-bold text-gray-700 dark:text-gray-200">→ 用 {card.lang === "ja" ? "🗼 日文" : "🐻 德文"} 怎麼說？</div>
@@ -330,6 +347,11 @@ function WordCard({ card, onDone }: { card: Extract<DuoCard, { kind: "word" }>; 
               <SpeakButton text={answer} lang={card.lang} />
             </div>
             {card.via !== "zh" && <div className="text-xs text-gray-400 font-sans">{w.zh}</div>}
+            {card.lang === "de" && (
+              <div className="mt-1">
+                <GermanHelp text={w.de} />
+              </div>
+            )}
           </Zone>
           {outcome ? <OutcomeBanner outcome={outcome} /> : <SelfGrade onGrade={(ok) => setOutcome(onDone(ok, confident))} />}
         </>

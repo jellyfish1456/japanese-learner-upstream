@@ -5,6 +5,7 @@ import Furigana from "../components/Furigana";
 import SayCheck from "../components/SayCheck";
 import { DuoStar, RoleLegend, SegLine, Zone } from "../components/DuoParts";
 import { CASE_ITEMS, FALSE_FRIENDS, POLITE_ITEMS, deText, jaText, type CaseItem } from "../data/duo";
+import GermanHelp from "../components/GermanHelp";
 
 function Back() {
   const navigate = useNavigate();
@@ -66,6 +67,9 @@ function Blocks() {
                 <SegLine segs={it.de} lang="de" />
                 <SpeakButton text={deText(it.de)} lang="de" />
               </div>
+              <div className="mt-1.5">
+                <GermanHelp text={deText(it.de)} segs={it.de} />
+              </div>
             </Zone>
             <Zone lang="ja">
               <div className="flex items-start gap-1">
@@ -104,6 +108,9 @@ function Radar() {
                   {f.de} <SpeakButton text={f.de} lang="de" />
                 </div>
                 <div className="text-sm font-sans">{f.deMean}</div>
+                <div className="mt-1">
+                  <GermanHelp text={f.de} />
+                </div>
               </Zone>
               <Zone lang="ja">
                 <div className="flex items-center gap-1 font-bold text-lg">
@@ -153,6 +160,9 @@ function Polite() {
                 <div className="flex flex-wrap items-center gap-1 text-lg">
                   {de} <SpeakButton text={de} lang="de" />
                   <SayCheck target={de} lang="de" compact />
+                </div>
+                <div className="mt-1">
+                  <GermanHelp text={de} />
                 </div>
               </Zone>
               <Zone lang="ja">

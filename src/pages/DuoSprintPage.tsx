@@ -7,6 +7,7 @@ import { DUO_WORDS, type DuoWord } from "../data/duo";
 import { gradeDuo, loadAnchor, loadDuo, wordUnlocked, type DuoLang } from "../lib/duoSrs";
 import { canRecognize, listenOnce, scoreSpeech, stopSpeaking, type ListenHandle } from "../lib/speech";
 import { recordAction } from "../lib/streak";
+import GermanHelp from "../components/GermanHelp";
 
 /**
  * ⚡ 東京／柏林 切換衝刺 (Adversarial Sprint, inhibitory control — Green 1998):
@@ -91,7 +92,10 @@ export default function DuoSprintPage() {
           const ms = performance.now() - startAt.current;
           usedMs.current = ms;
           setHeard(alts[0]);
-          const ok = scoreSpeech(alts, say(round.w, round.lang), round.lang).score >= (round.lang === "ja" ? 70 : 75);
+          const target = say(round.w, round.lang);
+          // nouns are listed with their article ("das Wasser"); saying just "Wasser" also counts
+          const targets = [target, target.replace(/^(der|die|das)\s+/i, "")];
+          const ok = targets.some((t) => scoreSpeech(alts, t, round.lang).score >= (round.lang === "ja" ? 70 : 75));
           record(round, ok, ms, false);
         })
         .catch(() => {});
@@ -256,6 +260,11 @@ export default function DuoSprintPage() {
                 <SpeakButton text={answer} lang={round.lang} />
               </div>
               {round.via !== "zh" && <div className="text-sm text-gray-500 font-sans">{round.w.zh}</div>}
+              {(round.lang === "de" || round.via === "de") && (
+                <div className="mt-2 text-left">
+                  <GermanHelp text={round.w.de} />
+                </div>
+              )}
               {heard && <div className="mt-1 text-xs text-gray-500 font-sans">聽到：{heard}</div>}
               {phase === "graded" && last && (
                 <div className={`mt-2 font-bold font-sans ${last.ok ? "text-emerald-600" : "text-orange-600"}`}>
