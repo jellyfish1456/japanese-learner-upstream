@@ -14,6 +14,8 @@ describe("useSettings", () => {
       showSwipeAssist: true,
       speechRate: 0.9,
       showFollowSay: true,
+      showEyeButton: true,
+      showStarButton: true,
     });
   });
 

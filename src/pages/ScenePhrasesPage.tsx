@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Furigana from "../components/Furigana";
 import SpeakButton from "../components/SpeakButton";
-import { SCENES, sceneSentenceId, sceneTopicId } from "../data/scenePhrases";
+import { SCENES, sceneTopicId } from "../data/scenePhrases";
 import { useLanguage } from "../lib/language";
-import { loadPhraseStars, togglePhraseStar } from "../lib/speakingProgress";
 
 type Show = "ja" | "de" | "both";
 const SHOW_KEY = "jp-learner:scene-show";
@@ -27,7 +26,6 @@ export default function ScenePhrasesPage() {
   });
   const sceneId = params.get("scene") ?? SCENES[0].id;
   const sc = SCENES.find((s) => s.id === sceneId) ?? SCENES[0];
-  const [stars, setStars] = useState(() => loadPhraseStars());
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -44,16 +42,6 @@ export default function ScenePhrasesPage() {
   const drill = (lang: "ja" | "de", topic: string) => navigate(`/drill/session?${new URLSearchParams({ lang, level: "場景", topic, mode: "speak" })}`);
   const langs: ("ja" | "de")[] = show === "both" ? ["ja", "de"] : [show];
   const total = SCENES.reduce((n, s) => n + s.phrases.length, 0);
-
-  const Star = ({ id }: { id: string }) => (
-    <button
-      onClick={() => setStars(new Set(togglePhraseStar(id)))}
-      aria-label={stars.has(id) ? "取消星號" : "加星號"}
-      className={`text-lg leading-none px-1 tap-active ${stars.has(id) ? "text-amber-400" : "text-gray-300 dark:text-gray-600"}`}
-    >
-      {stars.has(id) ? "★" : "☆"}
-    </button>
-  );
 
   return (
     <div className="pb-12">
@@ -106,8 +94,8 @@ export default function ScenePhrasesPage() {
       </div>
 
       <div className="mt-2 space-y-2">
-        {sc.phrases.map((p, i) => (
-          <div key={i} className="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-2">
+        {sc.phrases.map((p) => (
+          <div key={p.zh} className="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-2">
             <div className="text-xs text-gray-500 dark:text-gray-400">{p.zh}</div>
             {langs.map((l) => (
               <div key={l} className="flex flex-wrap items-center gap-x-1 mt-0.5">
@@ -117,7 +105,6 @@ export default function ScenePhrasesPage() {
                 </div>
                 <span className="ml-auto inline-flex items-center">
                   <SpeakButton text={l === "ja" ? p.ja : p.de} lang={l} />
-                  <Star id={sceneSentenceId(l, sc.id, i)} />
                 </span>
               </div>
             ))}
@@ -129,10 +116,10 @@ export default function ScenePhrasesPage() {
         {langs.map((l) => (
           <button
             key={l}
-            onClick={() => drill(l, "sp-star")}
+            onClick={() => navigate(`/stars?lang=${l}`)}
             className="py-2 rounded-xl text-sm font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 tap-active"
           >
-            ⭐ 複習星號短句（{l === "ja" ? "日" : "德"}）
+            ⭐ 我的星號句子（{l === "ja" ? "日" : "德"}）
           </button>
         ))}
         {(() => {

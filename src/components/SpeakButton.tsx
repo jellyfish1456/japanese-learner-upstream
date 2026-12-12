@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { speak, speakLive, type SpeechLang } from "../lib/speech";
 import CopyButton from "./CopyButton";
 import FollowSayButton from "./FollowSayButton";
+import { EyeButton, SentenceStar } from "./SentenceTools";
 import { loadSettings } from "../lib/storage";
 
 interface SpeakButtonProps {
@@ -15,6 +16,8 @@ interface SpeakButtonProps {
 
 export default function SpeakButton({ text, className, rateOverride, lang = "ja", live = false }: SpeakButtonProps) {
   const [speaking, setSpeaking] = useState(false);
+  const group = useRef<HTMLSpanElement | null>(null);
+  const settings = loadSettings();
 
   const handleSpeak = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -40,10 +43,12 @@ export default function SpeakButton({ text, className, rateOverride, lang = "ja"
     </button>
   );
   return (
-    <span className="inline-flex items-center flex-shrink-0">
+    <span ref={group} className="fl-keep inline-flex items-center flex-shrink-0">
       {button}
-      {!live && loadSettings().showFollowSay && <FollowSayButton text={text} lang={lang} />}
+      {!live && settings.showFollowSay && <FollowSayButton text={text} lang={lang} />}
+      {!live && settings.showEyeButton && <EyeButton anchor={group} />}
       <CopyButton text={text} />
+      {!live && settings.showStarButton && <SentenceStar text={text} lang={lang} />}
     </span>
   );
 }

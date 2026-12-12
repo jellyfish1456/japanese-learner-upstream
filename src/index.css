@@ -87,3 +87,15 @@ ruby rt {
 .has-ruby {
   line-height: 2.4;
 }
+
+/* 👁️ hidden sentence: the line's text goes invisible, the 🔊 tool group stays */
+.fl-hidden {
+  color: transparent !important;
+  background-color: rgb(148 163 184 / 0.18);
+  border-radius: 0.5rem;
+}
+.fl-hidden *:not(.fl-keep):not(.fl-keep *) {
+  color: transparent !important;
+  border-color: transparent !important;
+  background-color: transparent !important;
+}

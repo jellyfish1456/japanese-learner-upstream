@@ -9,6 +9,7 @@ import { loadReviewList } from "../lib/storage";
 import StreakBar from "../components/StreakBar";
 import DailyGrammar from "../components/DailyGrammar";
 import ScenesEntry from "../components/ScenesEntry";
+import StarsEntry from "../components/StarsEntry";
 
 export default function JapaneseHomePage() {
   const [categoryFilter, setCategoryFilter] = useState("");
@@ -234,6 +235,7 @@ export default function JapaneseHomePage() {
 
           <div className="mt-8">
             <ScenesEntry show="ja" />
+            <StarsEntry lang="ja" />
           </div>
 
           {/* AI 口說陪練 */}

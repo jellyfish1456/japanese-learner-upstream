@@ -5,6 +5,7 @@ import { EXAMS } from "../data/goethe";
 import { loadScores } from "../lib/goetheProgress";
 import { GERMAN_GROUPS, GERMAN_LEVELS, type GermanSection } from "../data/germanSections";
 import ScenesEntry from "../components/ScenesEntry";
+import StarsEntry from "../components/StarsEntry";
 
 function SoonBadge() {
   return (
@@ -112,6 +113,7 @@ export default function GermanHomePage() {
 
       <div className="mt-4">
         <ScenesEntry show="de" />
+            <StarsEntry lang="de" />
       </div>
 
       <div className="mt-4">

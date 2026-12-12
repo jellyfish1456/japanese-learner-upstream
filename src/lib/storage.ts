@@ -30,6 +30,10 @@ export interface AppSettings {
   speechRate: number;
   /** 🎤 跟著說 mic next to every 🔊 */
   showFollowSay: boolean;
+  /** 👁️ hide-sentence button next to every 🔊 */
+  showEyeButton: boolean;
+  /** ☆ star next to every 🔊 */
+  showStarButton: boolean;
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -37,6 +41,8 @@ const DEFAULT_SETTINGS: AppSettings = {
   showSwipeAssist: true,
   speechRate: 0.9,
   showFollowSay: true,
+  showEyeButton: true,
+  showStarButton: true,
 };
 
 export function loadSettings(): AppSettings {

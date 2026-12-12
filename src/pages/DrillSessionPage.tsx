@@ -5,6 +5,7 @@ import CopyButton from "../components/CopyButton";
 import Furigana from "../components/Furigana";
 import { loadPhraseStars } from "../lib/speakingProgress";
 import { loadNoteStars } from "../data/notes";
+import { starredSentences } from "../data/starPool";
 import type { Lang } from "../lib/language";
 import { addDailyCount, gradeCard, isDue, loadDrill, today, type DrillMode } from "../lib/drillProgress";
 import { canRecognize, chunkSentence, listenOnce, scoreSpeech, speak, stopSpeaking, type ListenHandle } from "../lib/speech";
@@ -26,7 +27,9 @@ function buildQueue(lang: Lang, level: string, topicId: string | null, group: To
   const day = today();
   const stars = topicId?.startsWith("note-star-") ? loadNoteStars() : null;
   const spStars = topicId === "sp-star" ? loadPhraseStars() : null;
-  const pool = stars
+  const pool = topicId === `star-${lang}`
+    ? starredSentences(lang)
+    : stars
     ? (findTopic(lang, `note-${lang}`)?.topic.sentences ?? []).filter((s) => stars.has(s.id.replace(/^note-/, "").replace(/-ex$/, "")))
     : spStars
     ? getDrillLevels(lang).flatMap((l) => l.topics).filter((t) => t.id.startsWith("sp-") || t.id.startsWith("sc-")).flatMap((t) => t.sentences).filter((s) => spStars.has(s.id))
@@ -331,7 +334,9 @@ function Session({ lang, level, topicId, group, mode }: { lang: Lang; level: str
     setIdx((i) => i + 1);
   };
 
-  const topicTitle = topicId?.startsWith("note-star-")
+  const topicTitle = topicId === `star-${lang}`
+    ? "⭐ 我的星號句子"
+    : topicId?.startsWith("note-star-")
     ? "⭐ 星號筆記"
     : topicId === "sp-star"
     ? "⭐ 星號短句"
