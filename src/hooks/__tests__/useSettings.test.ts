@@ -13,6 +13,7 @@ describe("useSettings", () => {
       defaultSessionSize: 20,
       showSwipeAssist: true,
       speechRate: 0.9,
+      showFollowSay: true,
     });
   });
 
