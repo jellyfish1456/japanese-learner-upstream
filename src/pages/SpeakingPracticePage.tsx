@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
 import Furigana from "../components/Furigana";
+import SpeakingGoal from "../components/SpeakingGoal";
+import { TEACHERS, loadMemory, loadTeacher, saveMemory, saveTeacher } from "../lib/speakingCoach";
 import { recordAction } from "../lib/streak";
 import {
   SPEAKING_CATEGORIES,
@@ -62,11 +64,48 @@ async function copyText(text: string): Promise<boolean> {
 function FreeTopic({ lang }: { lang: Lang }) {
   const navigate = useNavigate();
   const [topic, setTopic] = useState("");
+  const [teacher, setTeacher] = useState(() => loadTeacher(lang));
+  const [memory, setMemory] = useState(() => loadMemory(lang));
   const go = () => navigate(`/speaking/chat/free?lang=${lang}&topic=${encodeURIComponent(topic.trim())}`);
   return (
     <div className="mt-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-      <div className="font-bold text-gray-900 dark:text-gray-50">💬 跟 AI 自由聊天</div>
-      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">用免費的 Gemini（或裝置上的模型）聊，用說的或打字都可以。輸入想聊的主題：</p>
+      <div className="font-bold text-gray-900 dark:text-gray-50">💬 跟固定的 AI 老師自由聊天</div>
+      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">選一位老師，每次都跟他聊。聊完按「📝 結束」，老師會記住你（用 Gemini 時）。</p>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        {TEACHERS[lang].map((t) => (
+          <button
+            key={t.id}
+            onClick={() => {
+              saveTeacher(lang, t.id);
+              setTeacher(t);
+            }}
+            className={`px-2 py-2 rounded-xl border text-center tap-active ${teacher.id === t.id ? "border-orange-400 bg-orange-50 dark:bg-orange-900/30" : "border-gray-200 dark:border-gray-700"}`}
+          >
+            <div className="text-2xl">{t.emoji}</div>
+            <div className="text-sm font-bold text-gray-900 dark:text-gray-50">{t.name}</div>
+            <div className="text-[10px] leading-tight text-gray-500 dark:text-gray-400">{t.zh}</div>
+          </button>
+        ))}
+      </div>
+      {memory.length > 0 && (
+        <details className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+          <summary className="cursor-pointer font-bold">🧠 老師記得你的事（{memory.length}）</summary>
+          <ul className="mt-1 ml-4 list-disc space-y-0.5">
+            {memory.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+          <button
+            onClick={() => {
+              saveMemory(lang, []);
+              setMemory([]);
+            }}
+            className="mt-1 text-red-500 font-bold tap-active"
+          >
+            清除記憶
+          </button>
+        </details>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -77,7 +116,7 @@ function FreeTopic({ lang }: { lang: Lang }) {
         <input
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          placeholder={lang === "de" ? "例：Wochenende、Hobbys" : "例：週末去哪玩、喜歡的食物"}
+          placeholder={lang === "de" ? "主題（可空白）：Wochenende、Hobbys" : "主題（可空白，讓老師決定）：週末、美食"}
           className="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-50"
         />
         <button type="submit" className="px-4 rounded-xl font-bold bg-gradient-to-r from-orange-500 to-pink-500 text-white tap-active">
@@ -193,6 +232,7 @@ function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRec
         </button>
       </div>
 
+      <SpeakingGoal />
       <FreeTopic lang={lang} />
       <StarredPhrases lang={lang} />
 

@@ -325,6 +325,10 @@ export interface ChatTopic {
   myRole: string;
   tasks: string[];
   casual?: boolean;
+  /** warm-up phrases the learner just practised — the AI gives chances to use them */
+  targets?: string[];
+  /** extra instructions (e.g. the teacher's memory of the learner) */
+  extra?: string;
 }
 
 /** Per-session variety (Gemini only): a personality for the AI's role and one hidden surprise. */
@@ -368,7 +372,7 @@ Scene: ${t.situation}
 YOU are: ${t.aiRole}. Speak only as this person.
 The LEARNER is: ${t.myRole}. Never speak the learner's lines.
 ${t.tasks.length ? `The learner wants to practise: ${t.tasks.join("; ")}` : ""}
-Rules: level ${level}, ${style}. Say only 1-2 short sentences per turn and ask one question at a time. Stay in the scene.
+${t.targets?.length ? `The learner just practised these key phrases: ${t.targets.map((x) => `「${x}」`).join(" ")}. Steer the conversation so they get natural chances to use them (don't say them for the learner).\n` : ""}${t.extra ?? ""}Rules: level ${level}, ${style}. Say only 1-2 short sentences per turn and ask one question at a time. Stay in the scene.
 ${
     flavor
       ? `Your personality this time: ${flavor.persona.en}. Let it show in how you talk.

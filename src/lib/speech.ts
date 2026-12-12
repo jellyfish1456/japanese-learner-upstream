@@ -43,14 +43,13 @@ function browserSpeak(text: string, lang: SpeechLang, rate: number, onEnd?: () =
   utt.pitch = pitch;
   const voice = pickVoice(lang);
   if (voice) utt.voice = voice;
-  if (onEnd) {
-    utt.onend = onEnd;
-    utt.onerror = onEnd;
-  }
-  currentUtt = utt;
-  utt.addEventListener("end", () => {
+  const done = () => {
     if (currentUtt === utt) currentUtt = null;
-  });
+    onEnd?.();
+  };
+  utt.onend = done;
+  utt.onerror = done;
+  currentUtt = utt;
   const go = () => {
     synth.resume(); // Chrome can get stuck in "paused"
     synth.speak(utt);

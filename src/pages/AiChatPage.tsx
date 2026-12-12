@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
-import Furigana from "../components/Furigana";
+import JaText from "../components/JaText";
+import SayCheck from "../components/SayCheck";
+import ChatWarmup from "../components/ChatWarmup";
+import ChatSummary from "../components/ChatSummary";
+import SpeakingGoal from "../components/SpeakingGoal";
 import { findSpeakingScenario } from "../data/speakingIndex";
 import { scenarioLang } from "../data/speakingScenarios";
 import { addChatNote, hasChatNote } from "../data/notes";
@@ -9,7 +13,6 @@ import {
   canCorrect,
   chat,
   cleanCorrection,
-  rubyFromMarkup,
   stripRuby,
   rollFlavor,
   type ChatFlavor,
@@ -36,6 +39,8 @@ import {
 } from "../lib/aiChat";
 import { canRecognize, listenLong, speakLive, unlockSpeech, stopSpeaking, type ListenHandle } from "../lib/speech";
 import { recordAction } from "../lib/streak";
+import { markSpeakingDone } from "../lib/speakingProgress";
+import { addSpokenSentence, loadMemory, loadTeacher, memoryPrompt, splitFix, usedPhrase, type Teacher } from "../lib/speakingCoach";
 
 interface Turn {
   role: "user" | "assistant";
@@ -45,24 +50,47 @@ interface Turn {
 }
 
 
-function useTopic(): ChatTopic | null {
+type PageTopic = ChatTopic & { scenarioId?: string; phrases?: { text: string; zh: string }[]; teacher?: Teacher };
+
+/** how many key phrases the warm-up drills */
+const WARMUP_N = 4;
+
+function useTopic(): PageTopic | null {
   const { scenarioId } = useParams();
   const [params] = useSearchParams();
   if (scenarioId && scenarioId !== "free") {
     const s = findSpeakingScenario(scenarioId);
     if (!s) return null;
-    return { lang: scenarioLang(s), title: `${s.emoji} ${s.title}`, situation: s.situation, aiRole: s.aiRole, myRole: s.myRole, tasks: s.tasks, casual: s.casual };
+    const phrases = s.phrases.slice(0, WARMUP_N);
+    return {
+      lang: scenarioLang(s),
+      title: `${s.emoji} ${s.title}`,
+      situation: s.situation,
+      aiRole: s.aiRole,
+      myRole: s.myRole,
+      tasks: s.tasks,
+      casual: s.casual,
+      scenarioId: s.id,
+      phrases,
+      targets: phrases.map((p) => p.text),
+    };
   }
+  // free chat: a fixed AI teacher (picked on the speaking page) who remembers the learner
   const lang = params.get("lang") === "de" ? "de" : "ja";
-  const topic = (params.get("topic") ?? "").trim() || (lang === "ja" ? "日常の雑談" : "Alltag");
+  const topic = (params.get("topic") ?? "").trim();
+  const teacher = loadTeacher(lang);
   return {
     lang,
-    title: `💬 ${topic}`,
-    situation: `A relaxed chat between two friends about: ${topic}`,
-    aiRole: lang === "ja" ? "a friendly Japanese friend" : "a friendly German friend",
+    title: `${teacher.emoji} 跟 ${teacher.name} 聊天${topic ? `・${topic}` : ""}`,
+    situation: topic
+      ? `A relaxed chat between two friends about: ${topic}`
+      : `A relaxed everyday chat between two friends (you pick a fun, simple topic${lang === "ja" ? ", e.g. food, weekend, hobbies, Japan trips" : ", e.g. weekend, hobbies, travel"})`,
+    aiRole: `${teacher.en}. You are the learner's regular conversation partner`,
     myRole: "a Taiwanese friend learning the language",
     tasks: [],
-    casual: lang === "ja",
+    casual: teacher.casual,
+    teacher,
+    extra: memoryPrompt(loadMemory(lang)),
   };
 }
 
@@ -248,22 +276,15 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
   );
 }
 
-/** Japanese with furigana: the model's 漢字《かな》 readings if present, otherwise the dictionary guess. */
-function JaText({ text, lang }: { text: string; lang: "ja" | "de" }) {
-  // German, or the learner typed Chinese → no Japanese readings
-  if (lang !== "ja" || isChinese(stripRuby(text), lang)) return <>{stripRuby(text)}</>;
-  const html = rubyFromMarkup(text);
-  return html ? <span dangerouslySetInnerHTML={{ __html: html }} /> : <Furigana text={text} />;
-}
-
 // ── one AI message ───────────────────────────────────────────────────────────
-function AiBubble({ raw, done, lang, rate }: { raw: string; done: boolean; lang: "ja" | "de"; rate: number }) {
+function AiBubble({ raw, done, lang, rate, avatar }: { raw: string; done: boolean; lang: "ja" | "de"; rate: number; avatar?: string }) {
   const p = parseReply(raw, lang);
   const [showZh, setShowZh] = useState(false);
   const [saved, setSaved] = useState(() => hasChatNote(lang, p.text));
   return (
-    <div className="max-w-[88%]">
-      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl rounded-tl-sm px-3.5 py-2.5">
+    <div className="max-w-[88%] flex items-start gap-1.5">
+      {avatar && <div className="w-8 h-8 shrink-0 rounded-full bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center text-lg">{avatar}</div>}
+      <div className="min-w-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl rounded-tl-sm px-3.5 py-2.5">
         <div className="text-lg text-gray-900 dark:text-gray-50 leading-loose">{p.text ? <JaText text={p.marked} lang={lang} /> : "⋯"}</div>
         {done && p.zh && (showZh ? <div className="mt-1 text-sm text-gray-500 dark:text-gray-400">{p.zh}</div> : null)}
         {done && p.text && (
@@ -293,11 +314,7 @@ function AiBubble({ raw, done, lang, rate }: { raw: string; done: boolean; lang:
 
 function FixBox({ fix: raw, lang, rate }: { fix: string; lang: "ja" | "de"; rate: number }) {
   // "SAY: …" = the learner asked in Chinese → show how to say it
-  const say = /^SAY\s*[:：]/i.test(raw);
-  const fix = raw.replace(/^SAY\s*[:：]\s*/i, "");
-  const marked = fix.replace(/[（(][\s\S]*$/, "").trim();
-  const why = stripRuby(fix.slice(marked.length).trim());
-  const sentence = stripRuby(marked);
+  const { say, marked, sentence, why } = splitFix(raw);
   const [saved, setSaved] = useState(() => hasChatNote(lang, sentence));
   return (
     <div className="mt-1.5 max-w-[85%] bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2">
@@ -310,8 +327,9 @@ function FixBox({ fix: raw, lang, rate }: { fix: string; lang: "ja" | "de"; rate
       </div>
       <div className="text-base text-gray-900 dark:text-gray-50 leading-loose"><JaText text={marked} lang={lang} /></div>
       {why && <div className="text-xs text-amber-800 dark:text-amber-200">{why}</div>}
-      <div className="mt-1 flex items-center gap-1 -ml-1.5">
+      <div className="mt-1 flex flex-wrap items-start gap-1 -ml-1.5">
         <SpeakButton text={sentence} lang={lang} rateOverride={rate} live />
+        <SayCheck target={sentence} lang={lang} compact />
         <button
           disabled={saved}
           onClick={() => {
@@ -344,6 +362,12 @@ export default function AiChatPage() {
   const endRef = useRef<HTMLDivElement>(null);
   /** personality + hidden surprise, re-rolled on ↺ 重新開始 (Gemini only) */
   const [flavor, setFlavor] = useState<ChatFlavor>(rollFlavor);
+  /** Speak-style warm-up (key phrases) before a scenario chat */
+  const [warmDone, setWarmDone] = useState(false);
+  /** 📝 end-of-chat summary is showing */
+  const [ending, setEnding] = useState(false);
+  /** bumps the daily-goal bar after each sentence */
+  const [spoken, setSpoken] = useState(0);
 
   const setSettings = (s: AiSettings) => {
     setSettingsState(s);
@@ -390,7 +414,11 @@ export default function AiChatPage() {
       if (settings.backend === "gemini") setSettingsState(loadAiSettings()); // model may have been switched after a 429
       const p = parseReply(out, lang);
       if (settings.autoSpeak && p.text) speakLive(p.text, lang, settings.rate);
-      if (text) recordAction();
+      if (text) {
+        recordAction();
+        addSpokenSentence();
+        setSpoken((n) => n + 1);
+      }
       if (text && settings.backend === "gemini") {
         // strong model: the correction came in the same reply (FIX line) — one request per turn
         const fix = cleanCorrection(p.fix || "OK", text);
@@ -417,6 +445,27 @@ export default function AiChatPage() {
       setBusy(false);
     }
   };
+
+  const restart = () => {
+    stopSpeaking();
+    setEnding(false);
+    setTurns([]);
+    setHints([]);
+    const f = rollFlavor();
+    setFlavor(f);
+    send(null, f);
+  };
+
+  const finish = () => {
+    stopSpeaking();
+    listening?.stop();
+    setHints([]);
+    if (topic.scenarioId && turns.some((t) => t.role === "user")) markSpeakingDone(topic.scenarioId);
+    setEnding(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const userSaid = turns.filter((t) => t.role === "user").map((t) => stripRuby(t.raw));
 
   const askHint = async () => {
     if (busy) return;
@@ -481,13 +530,30 @@ export default function AiChatPage() {
       </button>
       <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-50">{topic.title}</h2>
       <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-        AI 扮演：{topic.tasks.length ? topic.aiRole : "朋友"}
+        {topic.teacher ? `${topic.teacher.name}：${topic.teacher.zh}` : `AI 扮演：${topic.aiRole}`}
       </p>
       {gemini && (
         <p className="text-sm text-gray-500 dark:text-gray-400">
           這次的個性：<span className="font-bold text-gray-700 dark:text-gray-200">{flavor.persona.zh}</span>
           <span className="opacity-70">・會有一個小狀況（不先告訴你）・按 ↺ 重新開始換一組</span>
         </p>
+      )}
+      <div className="mt-1.5">
+        <SpeakingGoal compact bump={spoken} />
+      </div>
+      {topic.teacher && topic.extra && <p className="mt-1 text-xs text-gray-400">🧠 {topic.teacher.name} 記得你上次聊過的事</p>}
+      {ready && !ending && (topic.targets?.length ?? 0) > 0 && (
+        <div className="mt-2 flex flex-wrap gap-1">
+          {topic.targets!.map((p) => {
+            const ok = usedPhrase(p, userSaid, lang);
+            return (
+              <span key={p} className={`px-2 py-0.5 rounded-full text-xs ${ok ? "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold" : "bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400"}`}>
+                {ok ? "✓ " : "🎯 "}
+                {p}
+              </span>
+            );
+          })}
+        </div>
       )}
       {topic.tasks.length > 0 && (
         <details className="mt-2 text-sm text-gray-600 dark:text-gray-300">
@@ -500,7 +566,9 @@ export default function AiChatPage() {
         </details>
       )}
 
-      {!ready ? (
+      {!warmDone && topic.phrases?.length ? (
+        <ChatWarmup phrases={topic.phrases} lang={lang} onDone={() => setWarmDone(true)} />
+      ) : !ready ? (
         <Setup
           settings={settings}
           setSettings={setSettings}
@@ -509,6 +577,8 @@ export default function AiChatPage() {
             send(null);
           }}
         />
+      ) : ending ? (
+        <ChatSummary turns={turns} topic={topic} settings={settings} remember={!!topic.teacher} onRestart={restart} onBack={() => navigate(-1)} />
       ) : (
         <>
           <div className="mt-4 space-y-3">
@@ -522,7 +592,7 @@ export default function AiChatPage() {
                 </div>
               ) : (
                 <div key={i} className="flex">
-                  <AiBubble raw={t.raw} done={t.done} lang={lang} rate={settings.rate} />
+                  <AiBubble raw={t.raw} done={t.done} lang={lang} rate={settings.rate} avatar={topic.teacher?.emoji} />
                 </div>
               ),
             )}
@@ -568,18 +638,18 @@ export default function AiChatPage() {
                   ))}
                 </div>
                 <button
-                  onClick={() => {
-                    stopSpeaking();
-                    setTurns([]);
-                    setHints([]);
-                    const f = rollFlavor();
-                    setFlavor(f);
-                    send(null, f);
-                  }}
+                  onClick={restart}
                   disabled={busy}
                   className="ml-auto px-2.5 py-1 rounded-full font-bold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 tap-active disabled:opacity-40"
                 >
-                  ↺ 重新開始
+                  ↺
+                </button>
+                <button
+                  onClick={finish}
+                  disabled={busy || userSaid.length === 0}
+                  className="px-2.5 py-1 rounded-full font-bold bg-emerald-500 text-white tap-active disabled:opacity-40"
+                >
+                  📝 結束
                 </button>
               </div>
               <form
