@@ -14,6 +14,7 @@ import { getGermanVocab } from "../../src/data/germanVocab";
 import { EXAMS } from "../../src/data/goethe";
 import { notesFor } from "../../src/data/notes";
 import { audioName, DE_DEFAULT_VOICE, normalizeDe, voiceForSpeaker } from "../../src/lib/deAudio";
+import { CASE_ITEMS, DUO_WORDS, FALSE_FRIENDS, POLITE_ITEMS, deText } from "../../src/data/duo";
 
 interface Verb {
   inf: string;
@@ -86,6 +87,14 @@ for (const e of EXAMS)
     if (t.sharedAudio) scripts.push(t.sharedAudio);
     for (const it of t.items) if (it.audio) scripts.push(it.audio);
   }
+// 🇯🇵🇩🇪 雙語同步
+for (const it of CASE_ITEMS) add(deText(it.de));
+for (const f of FALSE_FRIENDS) add(f.de);
+for (const p of POLITE_ITEMS) {
+  add(p.du);
+  add(p.sie);
+}
+for (const w of DUO_WORDS) add(w.de);
 for (const l of LEVELS) for (const d of getGermanDialogues(l)) scripts.push(d.lines.map((x) => ({ sp: x.speaker, text: x.de })));
 for (const s of scripts) {
   const speakers = [...new Set(s.map((x) => x.sp))];

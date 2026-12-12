@@ -31,6 +31,9 @@ import QuickQuizPage from "./pages/QuickQuizPage";
 import JlptPracticePage from "./pages/JlptPracticePage";
 import AiChatPage from "./pages/AiChatPage";
 import SpeakingPracticePage from "./pages/SpeakingPracticePage";
+import DuoSessionPage from "./pages/DuoSessionPage";
+import DuoSprintPage from "./pages/DuoSprintPage";
+import DuoBrowsePage from "./pages/DuoBrowsePage";
 import GermanComingSoonPage from "./pages/GermanComingSoonPage";
 import GermanVocabPage from "./pages/GermanVocabPage";
 import GermanGenderPage from "./pages/GermanGenderPage";
@@ -81,6 +84,9 @@ export default function App() {
           <Route path="/drill" element={<DrillHomePage />} />
           <Route path="/drill/session" element={<DrillSessionPage />} />
           <Route path="/speaking" element={<SpeakingPracticePage />} />
+          <Route path="/duo/session/:mode" element={<DuoSessionPage />} />
+          <Route path="/duo/sprint" element={<DuoSprintPage />} />
+          <Route path="/duo/learn/:what" element={<DuoBrowsePage />} />
           <Route path="/speaking/chat/:scenarioId" element={<AiChatPage />} />
           <Route path="/speaking/:scenarioId" element={<SpeakingPracticePage />} />
           <Route path="/jlpt" element={<JlptPracticePage />} />

@@ -6,6 +6,7 @@ import { writeFileSync } from "node:fs";
 import { getDrillLevels } from "../../src/data/drill";
 import { notesFor } from "../../src/data/notes";
 import { SPEAKING_SCENARIOS } from "../../src/data/speakingScenarios";
+import { CASE_ITEMS, DUO_WORDS, POLITE_ITEMS, jaText } from "../../src/data/duo";
 
 const lessons = import.meta.glob<{ examples: { ja: string }[] }[]>("../../data/grammar-lessons/*.json", { eager: true, import: "default" });
 
@@ -19,6 +20,17 @@ for (const b of notesFor("ja")) for (const it of b.items) {
 }
 
 for (const sc of SPEAKING_SCENARIOS) for (const p of sc.phrases) texts.add(p.text);
+
+// 🇯🇵🇩🇪 雙語同步 (whole sentences + each block, which is shown on its own)
+for (const it of CASE_ITEMS) {
+  texts.add(jaText(it.ja));
+  for (const [t] of it.ja) texts.add(t);
+}
+for (const p of POLITE_ITEMS) {
+  texts.add(p.casual);
+  texts.add(p.polite);
+}
+for (const w of DUO_WORDS) texts.add(w.ja);
 
 writeFileSync("scripts/furigana/texts.json", JSON.stringify([...texts]));
 console.log(`${texts.size} Japanese sentences`);

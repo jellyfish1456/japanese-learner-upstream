@@ -30,6 +30,8 @@ POST = [
     (re.compile(r"<ruby>(.)曜<rt>([^<]+)よう</rt></ruby><ruby>日<rt>ひ</rt></ruby>"), r"<ruby>\1曜日<rt>\2ようび</rt></ruby>"),
     (re.compile(r"<ruby>何<rt>なん</rt></ruby>(?=[をがかもへ])"), "<ruby>何<rt>なに</rt></ruby>"),
     (re.compile(r"<ruby>言<rt>ゆ</rt></ruby>"), "<ruby>言<rt>い</rt></ruby>"),
+    # 来る read as 文語「きたる」 when the text starts with it (e.g. the block 「来ることを」)
+    (re.compile(r"<ruby>来<rt>きた</rt></ruby>(?=る)"), "<ruby>来<rt>く</rt></ruby>"),
     (re.compile(r"<ruby>中<rt>なか</rt></ruby>（(じゅう|ちゅう)）"), r"<ruby>中<rt>\1</rt></ruby>（\1）"),
     (re.compile(r"<ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>"), "<ruby>一日中<rt>いちにちじゅう</rt></ruby>"),
 ]

@@ -13,6 +13,7 @@ import { shadowingArticles } from "../../src/data/shadowing";
 import { getSpeakingScenarios } from "../../src/data/speakingIndex";
 import { VERB_GROUPS } from "../../src/data/verbConjugation";
 import { JA_DEFAULT_VOICE, jaAudioName, normalizeJa } from "../../src/lib/deAudio";
+import { CASE_ITEMS, DUO_WORDS, FALSE_FRIENDS, POLITE_ITEMS, jaText } from "../../src/data/duo";
 
 const lessons = import.meta.glob<{ examples: { ja: string }[] }[]>("../../data/grammar-lessons/*.json", { eager: true, import: "default" });
 const vocab = import.meta.glob<{ data: { japanese: string; hiragana: string; full_explanation?: string }[] }>("../../data/n*_vocab.json", { eager: true, import: "default" });
@@ -65,6 +66,14 @@ for (const b of notesFor("ja")) for (const it of b.items) {
 }
 
 // 五十音
+// 🇯🇵🇩🇪 雙語同步
+for (const it of CASE_ITEMS) add(jaText(it.ja));
+for (const f of FALSE_FRIENDS) add(f.ja);
+for (const p of POLITE_ITEMS) {
+  add(p.casual);
+  add(p.polite);
+}
+for (const w of DUO_WORDS) add(w.ja);
 for (const set of ["seion", "dakuon", "youon"] as const) for (const k of kanaList(set)) add(k.h);
 
 // Vocab cards: word, reading (flashcard reverse side), example after 「例：」
