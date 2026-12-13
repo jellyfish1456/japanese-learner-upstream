@@ -21,8 +21,16 @@ CONCURRENCY = 8
 BITRATE = "24k" if LANG == "ja" else "32k"
 
 
+# What text each existing clip was spoken from: a clip is regenerated when the job's text
+# changes (e.g. sent as furigana kana) even though its file name (hash of the shown text) doesn't.
+SAID = os.path.join(ROOT, "scripts", f"{LANG}-audio", "said.json")
+said = json.load(open(SAID, encoding="utf-8")) if os.path.exists(SAID) else None
+
+
 async def one(job, sem, stats):
     dest = os.path.join(OUT, job["file"])
+    if os.path.exists(dest) and said is not None and said.get(job["file"], job["text"]) != job["text"]:
+        os.unlink(dest)
     if os.path.exists(dest):
         stats["skip"] += 1
         return
@@ -60,6 +68,9 @@ async def main():
     sem = asyncio.Semaphore(CONCURRENCY)
     stats = {"done": 0, "skip": 0, "fail": 0}
     await asyncio.gather(*(one(j, sem, stats) for j in jobs))
+    if said is not None:
+        json.dump({j["file"]: j["text"] for j in jobs if os.path.exists(os.path.join(OUT, j["file"]))},
+                  open(SAID, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     wanted = {j["file"] for j in jobs}
     stale = [f for f in os.listdir(OUT) if f.endswith(".mp3") and f not in wanted]
     for f in stale:

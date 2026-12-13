@@ -2,7 +2,7 @@
  * Lists Japanese sentences that need furigana → scripts/furigana/texts.json.
  *   npm run furigana   (collect + generate with fugashi/unidic-lite, merges into src/lib/furigana-map.json)
  */
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { getDrillLevels } from "../../src/data/drill";
 import { notesFor } from "../../src/data/notes";
 import { SPEAKING_SCENARIOS } from "../../src/data/speakingScenarios";
@@ -31,6 +31,17 @@ for (const p of POLITE_ITEMS) {
   texts.add(p.polite);
 }
 for (const w of DUO_WORDS) texts.add(w.ja);
+
+// Everything that has a recording gets an exact furigana entry, so the reading shown and the
+// voice (scripts/ja-audio/collect.ts reads this map) come from the same analysis.
+const JOBS = "scripts/ja-audio/jobs.json";
+if (existsSync(JOBS)) for (const j of JSON.parse(readFileSync(JOBS, "utf8")) as { src?: string }[]) if (j.src) texts.add(j.src);
+
+// Vocab cards: the word's own hiragana is the reading to show (and to speak)
+const vocab = import.meta.glob<{ data: { japanese: string; hiragana: string }[] }>("../../data/n*_vocab.json", { eager: true, import: "default" });
+const readings: Record<string, string> = {};
+for (const f of Object.values(vocab)) for (const it of f.data) if (it.japanese && /^[぀-ゟ゠-ヿー]+$/.test(it.hiragana ?? "")) readings[it.japanese] = it.hiragana;
+writeFileSync("scripts/furigana/readings.json", JSON.stringify(readings));
 
 writeFileSync("scripts/furigana/texts.json", JSON.stringify([...texts]));
 console.log(`${texts.size} Japanese sentences`);

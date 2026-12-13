@@ -42,6 +42,8 @@ POST = [
     (re.compile(r"(?<=<rt>だいひょう</rt></ruby>)<ruby>処<rt>ところ</rt></ruby>"), "<ruby>処<rt>しょ</rt></ruby>"),
     (re.compile(r"<ruby>一<rt>いち</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby>"), "<ruby>一週間<rt>いっしゅうかん</rt></ruby>"),
     (re.compile(r"<ruby>何<rt>なん</rt></ruby>(?=する)"), "<ruby>何<rt>なに</rt></ruby>"),
+    # ついたち only after a month (「四月一日」); otherwise 一日 = いちにち (「一日三回」, 2026-12-13)
+    (re.compile(r"(?<!がつ</rt></ruby>)(?<!月)<ruby>一日<rt>ついたち</rt></ruby>"), "<ruby>一日<rt>いちにち</rt></ruby>"),
 ]
 
 
@@ -80,13 +82,15 @@ def furigana(text):
     return html
 
 
+READINGS = os.path.join(ROOT, "scripts", "furigana", "readings.json")
+readings = json.load(open(READINGS, encoding="utf-8")) if os.path.exists(READINGS) else {}
 fmap = json.load(open(MAP, encoding="utf-8"))
 texts = json.load(open(TEXTS, encoding="utf-8"))
 added = changed = 0
 for t in texts:
     if not KANJI.search(t):
         continue
-    html = furigana(t)
+    html = ruby_word(t, readings[t]) if t in readings else furigana(t)
     if t not in fmap:
         added += 1
     elif fmap[t] != html:
