@@ -1,4 +1,6 @@
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { useNavigate, useLocation, useNavigationType } from "react-router-dom";
+import FastScroll from "./FastScroll";
 import { useDarkMode } from "../hooks/useDarkMode";
 import { LANG_META, useLanguage } from "../lib/language";
 
@@ -12,9 +14,16 @@ export default function Layout({ children }: LayoutProps) {
   const isHome = location.pathname === "/";
   const { isDark, toggle } = useDarkMode();
   const lang = useLanguage();
+  const navType = useNavigationType();
+
+  // every new page starts at the top; browser back (POP) keeps the restored position
+  useLayoutEffect(() => {
+    if (navType !== "POP") window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.pathname, navType]);
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <FastScroll key={location.pathname} />
       {/* Nav bar */}
       <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-50 pt-[env(safe-area-inset-top)]">
         <div className="max-w-2xl mx-auto pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))] h-14 flex items-center">
