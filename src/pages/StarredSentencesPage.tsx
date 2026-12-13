@@ -38,7 +38,7 @@ export default function StarredSentencesPage() {
       </div>
       {list.length > 0 && (
         <button
-          onClick={() => navigate(`/drill/session?${new URLSearchParams({ lang, level: "場景", topic: `star-${lang}`, mode: "speak" })}`)}
+          onClick={() => navigate(`/drill/session?${new URLSearchParams({ lang, level: "⭐", topic: `star-${lang}`, mode: "speak" })}`)}
           className="mt-3 w-full py-2.5 rounded-xl font-bold bg-amber-400 text-gray-900 tap-active"
         >
           🧠 複習星號句子（{list.length} 句）

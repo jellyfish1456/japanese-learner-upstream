@@ -69,7 +69,7 @@ function ItemRow({ it, lang, starred, onStar, onDelete }: { it: NoteItem; lang: 
         >
           {starred ? "★" : "☆"}
         </button>
-        <SpeakButton text={it.text} lang={lang} />
+        <SpeakButton text={it.text} lang={lang} noStar />
         {lang === "ja" && <CopyButton text={it.text} />}
         {onDelete && (
           <button onClick={onDelete} aria-label="刪除" className="p-1.5 text-base leading-none text-gray-300 dark:text-gray-600 tap-active">
@@ -83,7 +83,7 @@ function ItemRow({ it, lang, starred, onStar, onDelete }: { it: NoteItem; lang: 
             <div className="text-base text-gray-900 dark:text-gray-50 leading-loose">{lang === "ja" ? <Furigana text={it.ex} /> : it.ex}</div>
             {it.exZh && <div className="text-sm text-gray-500 dark:text-gray-400">{it.exZh}</div>}
           </div>
-          <SpeakButton text={it.ex} lang={lang} />
+          <SpeakButton text={it.ex} lang={lang} noStar />
           {lang === "ja" && <CopyButton text={it.ex} />}
         </div>
       )}

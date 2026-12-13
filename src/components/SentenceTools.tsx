@@ -1,12 +1,56 @@
 import { useEffect, useState, type RefObject } from "react";
-import { SENT_STAR_EVENT, isSentenceStarred, toggleSentenceStar } from "../lib/sentenceStars";
+import { SENT_STAR_EVENT, isSentenceStarred, plainSentence, toggleSentenceStar } from "../lib/sentenceStars";
 import type { SpeechLang } from "../lib/speech";
+
+const norm = (t: string) => t.replace(/[\s。、！？!?.,，「」『』…・]/g, "");
+
+/** visible text of an element, without furigana (<rt>) and without the 🔊 tool group */
+function plainOf(el: Node, skip: Element): string {
+  let out = "";
+  const walk = (n: Node) => {
+    if (n === skip) return;
+    if (n.nodeType === Node.TEXT_NODE) out += n.nodeValue ?? "";
+    else if (n.nodeType === Node.ELEMENT_NODE && !["RT", "RP"].includes((n as Element).tagName)) n.childNodes.forEach(walk);
+  };
+  walk(el);
+  return out;
+}
+
+/**
+ * Elements that show exactly this sentence (so the 中文 next to it stays visible).
+ * null = the sentence is loose text in the line → hide the whole line instead.
+ */
+function findTargets(container: Element, group: Element, sentence: string): Element[] | null {
+  const S = norm(plainSentence(sentence));
+  if (!S) return null;
+  const direct = [...container.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && norm(n.nodeValue ?? "").length > 0);
+  if (direct) return null;
+  const hits: Element[] = [];
+  const visit = (node: Element) => {
+    for (const child of [...node.children]) {
+      if (child === group) continue;
+      const T = norm(plainOf(child, group));
+      if (!T) continue;
+      if (!child.contains(group) && (T === S || (S.includes(T) && T.length >= S.length * 0.6))) hits.push(child);
+      else if (T.includes(S)) {
+        const before = hits.length;
+        if (child.children.length) visit(child);
+        // the sentence is loose text inside this element (e.g. 「sein <span>A1</span>」) → hide the element
+        const loose = [...child.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && norm(n.nodeValue ?? "").length > 0);
+        if (hits.length === before && loose && !child.contains(group)) hits.push(child);
+      }
+    }
+  };
+  visit(container);
+  return hits.length ? hits : null;
+}
 
 /**
  * 👁️ hide the foreign sentence (self-test against the 中文), toggled per sentence.
- * Hides the siblings of the 🔊 group inside its parent line (`.fl-hidden` in index.css).
+ * Hides only the element(s) showing this sentence (`.fl-hide-el`); if the sentence is loose
+ * text in its line, hides the line (`.fl-hidden`, the 🔊 tools stay visible).
  */
-export function EyeButton({ anchor }: { anchor: RefObject<HTMLSpanElement | null> }) {
+export function EyeButton({ anchor, text }: { anchor: RefObject<HTMLSpanElement | null>; text: string }) {
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
     const group = anchor.current;
@@ -14,9 +58,12 @@ export function EyeButton({ anchor }: { anchor: RefObject<HTMLSpanElement | null
     // climb past wrappers that hold nothing but the 🔊 tools, up to the element with the sentence
     const own = group?.textContent ?? "";
     while (parent && parent.parentElement && (parent.textContent ?? "").trim() === own.trim()) parent = parent.parentElement;
-    if (!parent) return;
-    parent.classList.toggle("fl-hidden", hidden);
-    return () => parent.classList.remove("fl-hidden");
+    if (!parent || !group || !hidden) return;
+    const targets = findTargets(parent, group, text);
+    const els = targets ?? [parent];
+    const cls = targets ? "fl-hide-el" : "fl-hidden";
+    els.forEach((e) => e.classList.add(cls));
+    return () => els.forEach((e) => e.classList.remove(cls));
   });
   return (
     <button

@@ -192,7 +192,7 @@ export default function DuoSprintPage() {
                 <li key={k} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
                   <span>{m.r.lang === "ja" ? "🗼" : "🐻"}</span>
                   <span className="text-gray-400">{m.r.w.zh}</span>→<b>{say(m.r.w, m.r.lang)}</b>
-                  <SpeakButton text={say(m.r.w, m.r.lang)} lang={m.r.lang} />
+                  <SpeakButton text={say(m.r.w, m.r.lang)} lang={m.r.lang} noStar />
                   {m.timeout && <span className="text-xs text-orange-500">⏰</span>}
                   <DuoStar k={`word:${m.r.w.id}`} className="ml-auto" />
                 </li>
@@ -257,7 +257,7 @@ export default function DuoSprintPage() {
             <div className="mt-5">
               <div className="text-4xl font-bold text-gray-900 dark:text-gray-50 flex items-center gap-1 justify-center">
                 {ja ? <Furigana text={answer} /> : answer}
-                <SpeakButton text={answer} lang={round.lang} />
+                <SpeakButton text={answer} lang={round.lang} noStar />
               </div>
               {round.via !== "zh" && <div className="text-sm text-gray-500 font-sans">{round.w.zh}</div>}
               {(round.lang === "de" || round.via === "de") && (

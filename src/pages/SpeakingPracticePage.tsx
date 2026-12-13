@@ -172,7 +172,7 @@ function StarredPhrases({ lang }: { lang: Lang }) {
               <button onClick={() => setStars(togglePhraseStar(sid))} aria-label="取消星號" className="p-1.5 text-xl leading-none text-amber-400 tap-active">
                 ★
               </button>
-              <SpeakButton text={p.text} lang={lang} />
+              <SpeakButton text={p.text} lang={lang} noStar />
             </div>
           ))}
         </div>
@@ -430,7 +430,7 @@ function ScenarioDetail({
               >
                 {on ? "★" : "☆"}
               </button>
-              <SpeakButton text={p.text} lang={lang} />
+              <SpeakButton text={p.text} lang={lang} noStar />
             </div>
           );
         })}

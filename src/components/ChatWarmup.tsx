@@ -31,7 +31,7 @@ export default function ChatWarmup({ phrases, lang, onDone }: { phrases: { text:
                   <div className="text-lg text-gray-900 dark:text-gray-50 leading-loose">{lang === "ja" ? <Furigana text={p.text} /> : p.text}</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400">{p.zh}</div>
                   <div className="mt-1.5 flex items-start gap-2 -ml-1.5">
-                    <SpeakButton text={p.text} lang={lang} />
+                    <SpeakButton text={p.text} lang={lang} tools={false} />
                     <SayCheck target={p.text} lang={lang} onScore={(s) => s >= passScore(lang) && setPassed((cur) => new Set(cur).add(i))} />
                   </div>
                 </div>

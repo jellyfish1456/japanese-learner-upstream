@@ -12,9 +12,13 @@ interface SpeakButtonProps {
   lang?: SpeechLang;
   /** text never has a recording (AI chat) → browser voice directly */
   live?: boolean;
+  /** false = only 🔊 + 📋 (flashcards: the card itself must stay tappable to flip) */
+  tools?: boolean;
+  /** hide the ☆ where the page already has its own star system (duo items, notes, scenario phrases) */
+  noStar?: boolean;
 }
 
-export default function SpeakButton({ text, className, rateOverride, lang = "ja", live = false }: SpeakButtonProps) {
+export default function SpeakButton({ text, className, rateOverride, lang = "ja", live = false, tools = true, noStar = false }: SpeakButtonProps) {
   const [speaking, setSpeaking] = useState(false);
   const group = useRef<HTMLSpanElement | null>(null);
   const settings = loadSettings();
@@ -43,12 +47,12 @@ export default function SpeakButton({ text, className, rateOverride, lang = "ja"
     </button>
   );
   return (
-    <span ref={group} className="fl-keep inline-flex items-center flex-shrink-0">
+    <span ref={group} className={`fl-keep inline-flex items-center flex-shrink-0 ${tools && !live ? "fl-tools" : ""}`}>
       {button}
-      {!live && settings.showFollowSay && <FollowSayButton text={text} lang={lang} />}
-      {!live && settings.showEyeButton && <EyeButton anchor={group} />}
+      {tools && !live && settings.showFollowSay && <FollowSayButton text={text} lang={lang} />}
+      {tools && !live && settings.showEyeButton && <EyeButton anchor={group} text={text} />}
       <CopyButton text={text} />
-      {!live && settings.showStarButton && <SentenceStar text={text} lang={lang} />}
+      {tools && !noStar && !live && settings.showStarButton && <SentenceStar text={text} lang={lang} />}
     </span>
   );
 }

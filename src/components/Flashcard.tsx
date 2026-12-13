@@ -73,7 +73,7 @@ export default function Flashcard({ content, isFlipped, onFlip, swipe, showSwipe
                 <div className="text-3xl font-bold text-gray-900 dark:text-gray-50 text-center leading-relaxed">
                   {renderText(content.front.primary)}
                 </div>
-                <SpeakButton text={content.front.pronunciation} />
+                <SpeakButton text={content.front.pronunciation} tools={false} />
               </div>
             ) : (
               <div className="text-3xl font-bold text-gray-900 dark:text-gray-50 text-center leading-relaxed">
@@ -97,7 +97,7 @@ export default function Flashcard({ content, isFlipped, onFlip, swipe, showSwipe
                 <div className="text-3xl font-bold text-gray-900 dark:text-gray-50 text-center leading-relaxed">
                   {renderText(content.back.primary)}
                 </div>
-                <SpeakButton text={pronunciation} />
+                <SpeakButton text={pronunciation} tools={false} />
               </div>
             ) : (
               <div className="text-3xl font-bold text-gray-900 dark:text-gray-50 text-center leading-relaxed">
@@ -111,7 +111,7 @@ export default function Flashcard({ content, isFlipped, onFlip, swipe, showSwipe
                 <span className="text-2xl font-bold text-gray-900 dark:text-gray-50">
                   {pronunciation}
                 </span>
-                <SpeakButton text={pronunciation} />
+                <SpeakButton text={pronunciation} tools={false} />
               </div>
             )}
 

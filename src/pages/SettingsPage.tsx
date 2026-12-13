@@ -3,7 +3,7 @@ import { useSettings } from "../hooks/useSettings";
 
 declare const __BUILD_TIME__: string;
 
-const APP_VERSION = "CH20261212-7";
+const APP_VERSION = "CH20261213-1";
 const HAS_CAPTION_PROXY = Boolean(import.meta.env.VITE_CAPTION_PROXY_URL);
 
 function formatBuildTime(iso: string): string {
