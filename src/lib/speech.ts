@@ -134,30 +134,88 @@ export interface ListenHandle {
   result: Promise<string[]>;
 }
 
-/** Listen once; resolves with alternative transcripts (empty if nothing heard). */
-/** `locale` overrides the language, e.g. "zh-TW" when the learner asks something in Chinese. */
-export function listenOnce(lang: SpeechLang, locale?: string): ListenHandle {
+/**
+ * Listen once; resolves with alternative transcripts (empty if nothing heard).
+ * `locale` overrides the language, e.g. "zh-TW" when the learner asks something in Chinese.
+ * Mobile-safe: phones (esp. iOS Safari) often never deliver a "final" result or never fire
+ * onend on their own, so interim results are kept, the session is stopped after a short
+ * silence once something was heard, capped at 10 s, and resolved even if onend never comes.
+ */
+export function listenOnce(lang: SpeechLang, locale?: string, onText?: (t: string) => void): ListenHandle {
   const Ctor = getRecognitionCtor();
   if (!Ctor) return { stop: () => {}, result: Promise.reject(new Error("unsupported")) };
   const rec = new Ctor();
   rec.lang = locale ?? LOCALE[lang];
-  rec.interimResults = false;
+  rec.interimResults = true;
   rec.continuous = false;
   rec.maxAlternatives = 5;
-  const result = new Promise<string[]>((resolve, reject) => {
-    let got: string[] = [];
-    rec.onresult = (e) => {
-      const first = e.results[0];
-      got = first ? Array.from(first, (a) => a.transcript) : [];
-    };
-    rec.onerror = (e) => {
-      if (e.error === "no-speech" || e.error === "aborted") resolve([]);
-      else reject(new Error(e.error));
-    };
-    rec.onend = () => resolve(got);
+  let got: string[] = [];
+  let settled = false;
+  let silence: ReturnType<typeof setTimeout> | undefined;
+  let fallback: ReturnType<typeof setTimeout> | undefined;
+  let resolveFn: (v: string[]) => void = () => {};
+  let rejectFn: (e: Error) => void = () => {};
+  const result = new Promise<string[]>((res, rej) => {
+    resolveFn = res;
+    rejectFn = rej;
   });
+  const cleanup = () => {
+    settled = true;
+    clearTimeout(silence);
+    clearTimeout(fallback);
+    clearTimeout(cap);
+  };
+  const finish = () => {
+    if (settled) return;
+    cleanup();
+    resolveFn(got);
+  };
+  const stop = () => {
+    if (settled) return;
+    try {
+      rec.stop();
+    } catch {
+      /* already stopped */
+    }
+    // some mobile browsers never fire onend after stop() — resolve anyway
+    clearTimeout(fallback);
+    fallback = setTimeout(finish, 1200);
+  };
+  rec.onresult = (e) => {
+    let text = "";
+    let alts: string[] = [];
+    for (let i = 0; i < e.results.length; i++) {
+      const r = e.results[i];
+      text += r[0]?.transcript ?? "";
+      if (i === e.results.length - 1) alts = Array.from(r, (a) => a.transcript);
+    }
+    if (!text.trim()) return;
+    got = e.results.length === 1 ? alts : [text, ...alts.filter((a) => a !== text)];
+    onText?.(text);
+    clearTimeout(silence);
+    silence = setTimeout(stop, 1300); // finished speaking → stop instead of waiting forever
+  };
+  rec.onerror = (e) => {
+    if (settled) return;
+    if (e.error === "no-speech" || e.error === "aborted" || got.length) finish();
+    else {
+      cleanup();
+      rejectFn(new Error(e.error));
+    }
+  };
+  rec.onend = finish;
+  const cap = setTimeout(stop, 10_000);
   rec.start();
-  return { stop: () => rec.stop(), result };
+  return { stop, result };
+}
+
+/** Friendly Chinese message for a recognition error code. */
+export function micErrorText(code: string): string {
+  if (code === "not-allowed") return "請允許瀏覽器使用麥克風（網址列左邊的 ⓐ/🔒 → 麥克風 → 允許）";
+  if (code === "service-not-allowed") return "這個瀏覽器不能語音辨識：iPhone 請到「設定 → 一般 → 鍵盤」打開「聽寫」，並用 Safari 或 Chrome 開啟（LINE 內建瀏覽器不行）";
+  if (code === "audio-capture") return "麥克風被其他 App 佔用，關掉其他錄音/通話再試";
+  if (code === "network") return "語音辨識需要網路，檢查連線再試";
+  return `辨識失敗（${code}），再試一次`;
 }
 
 /**

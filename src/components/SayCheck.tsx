@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { canRecognize, listenOnce, scoreSpeech, stopSpeaking, type ListenHandle } from "../lib/speech";
+import { canRecognize, listenOnce, micErrorText, scoreSpeech, stopSpeaking, type ListenHandle } from "../lib/speech";
 import { markHeard, passScore } from "../lib/speakingCoach";
 
 /**
@@ -40,7 +40,7 @@ export default function SayCheck({ target, lang, onScore, compact }: { target: s
         setRes(r);
         onScore?.(r.score);
       })
-      .catch((e: Error) => setErr(e.message === "not-allowed" ? "請允許瀏覽器使用麥克風" : "辨識失敗，再試一次"))
+      .catch((e: Error) => setErr(micErrorText(e.message)))
       .finally(() => setListening(false));
   };
 

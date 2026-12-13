@@ -10,7 +10,7 @@ import { loadNoteStars } from "../data/notes";
 import { starredSentences } from "../data/starPool";
 import type { Lang } from "../lib/language";
 import { addDailyCount, gradeCard, isDue, loadDrill, today, type DrillMode } from "../lib/drillProgress";
-import { canRecognize, chunkSentence, listenOnce, scoreSpeech, speak, stopSpeaking, type ListenHandle } from "../lib/speech";
+import { canRecognize, chunkSentence, listenOnce, micErrorText, scoreSpeech, speak, stopSpeaking, type ListenHandle } from "../lib/speech";
 import { recordAction } from "../lib/streak";
 
 const SESSION_SIZE = 10;
@@ -137,7 +137,7 @@ function DrillCard({
         }
       })
       .catch((e: Error) => {
-        setMicError(e.message === "not-allowed" ? "請允許瀏覽器使用麥克風" : "語音辨識失敗，可以自己對答案");
+        setMicError(micErrorText(e.message));
       })
       .finally(() => setListening(false));
   };

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { canRecognize, listenOnce, scoreSpeech, stopSpeaking, type ListenHandle, type SpeechLang } from "../lib/speech";
+import { canRecognize, listenOnce, micErrorText, scoreSpeech, stopSpeaking, type ListenHandle, type SpeechLang } from "../lib/speech";
 import { markHeard, passScore } from "../lib/speakingCoach";
 
 /** Strip furigana markup 漢字《かんじ》 / ruby brackets so the recogniser target is plain text. */
@@ -13,20 +13,24 @@ export default function FollowSayButton({ text, lang }: { text: string; lang: Sp
   const [listening, setListening] = useState(false);
   const [res, setRes] = useState<{ score: number; best: string } | null>(null);
   const [err, setErr] = useState("");
+  const [live, setLive] = useState("");
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
   const handle = useRef<ListenHandle | null>(null);
   const btn = useRef<HTMLButtonElement | null>(null);
-  const open = !!res || !!err;
-  // bubble is position:fixed (so it never gets clipped or pushed off-screen); close it on scroll
+  const open = !!res || !!err || listening;
+  // bubble is position:fixed (so it never gets clipped or pushed off-screen); close it when the
+  // page is really scrolled (phones fire tiny scrolls when the mic/address bar kicks in)
   useEffect(() => {
-    if (!open) return;
+    if (!open || listening) return;
+    const y0 = window.scrollY;
     const close = () => {
+      if (Math.abs(window.scrollY - y0) < 80) return;
       setRes(null);
       setErr("");
     };
     window.addEventListener("scroll", close, { passive: true });
     return () => window.removeEventListener("scroll", close);
-  }, [open]);
+  }, [open, listening]);
   if (!canRecognize()) return null;
   const target = plain(text);
 
@@ -39,6 +43,7 @@ export default function FollowSayButton({ text, lang }: { text: string; lang: Sp
     stopSpeaking();
     setErr("");
     setRes(null);
+    setLive("");
     const r = btn.current?.getBoundingClientRect();
     if (r) {
       const w = Math.min(256, window.innerWidth - 16);
@@ -47,7 +52,7 @@ export default function FollowSayButton({ text, lang }: { text: string; lang: Sp
     setListening(true);
     let h: ListenHandle;
     try {
-      h = listenOnce(lang);
+      h = listenOnce(lang, undefined, setLive);
     } catch {
       setListening(false);
       setErr("麥克風啟動失敗，再按一次");
@@ -59,7 +64,7 @@ export default function FollowSayButton({ text, lang }: { text: string; lang: Sp
         if (!alts.length) setErr("沒聽到聲音，靠近麥克風再說一次");
         else setRes(scoreSpeech(alts, target, lang));
       })
-      .catch((e: Error) => setErr(e.message === "not-allowed" ? "請允許瀏覽器使用麥克風" : "辨識失敗，再試一次"))
+      .catch((e: Error) => setErr(micErrorText(e.message)))
       .finally(() => setListening(false));
   };
 
@@ -95,7 +100,11 @@ export default function FollowSayButton({ text, lang }: { text: string; lang: Sp
           }}
           className="fixed z-50 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-left text-sm font-sans font-normal whitespace-normal cursor-pointer"
         >
-          {err ? (
+          {listening ? (
+            <span className="block text-red-500 font-bold">
+              🎤 請說…<span className="block font-normal text-gray-700 dark:text-gray-200">{live || "（說完會自動停，或再按 🎤）"}</span>
+            </span>
+          ) : err ? (
             <span className="text-orange-500">{err}</span>
           ) : (
             res && (
