@@ -12,7 +12,7 @@ interface SpeakButtonProps {
   lang?: SpeechLang;
   /** text never has a recording (AI chat) → browser voice directly */
   live?: boolean;
-  /** false = only 🔊 + 📋 (flashcards: the card itself must stay tappable to flip) */
+  /** false = only the bare 🔊 (flashcards: the card itself must stay tappable to flip) */
   tools?: boolean;
   /** hide the ☆ where the page already has its own star system (duo items, notes, scenario phrases) */
   noStar?: boolean;
@@ -46,6 +46,8 @@ export default function SpeakButton({ text, className, rateOverride, lang = "ja"
       </svg>
     </button>
   );
+  // flashcards / warm-up: exactly the original bare 🔊 (no wrapper — the card must stay tappable to flip)
+  if (!tools) return button;
   return (
     <span ref={group} className={`fl-keep inline-flex items-center flex-shrink-0 ${tools && !live ? "fl-tools" : ""}`}>
       {button}
