@@ -89,7 +89,7 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               // bump the name (and delete the old one in main.tsx) when clips are re-recorded under the same file name
-              cacheName: 'ja-audio-v2',
+              cacheName: 'ja-audio-v3',
               expiration: { maxEntries: 4000 },
               rangeRequests: true,
               cacheableResponse: { statuses: [200] },

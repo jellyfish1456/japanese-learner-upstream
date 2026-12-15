@@ -5,7 +5,7 @@
  * Runtime lookup is speak(text, "ja") → public/audio/ja/<jaAudioName(text)>; anything not
  * collected here falls back to the browser voice.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { getDrillLevels } from "../../src/data/drill";
 import { kanaList } from "../../src/data/kana";
 import { notesFor } from "../../src/data/notes";
@@ -27,62 +27,22 @@ const JA = /[぀-ヿ一-鿿]/;
  *  「Vて＋すぐに」 isn't read as "から…プラス". The file name still hashes the displayed text. */
 function ttsText(t: string): string {
   return t
-    .replace(/[～〜~]/g, "")
+    .replace(/[～〜~①-⑩]/g, "")
+    .replace(/（\d{4}-\d{4}）/g, "")
     .replace(/(?<![A-Za-z])[VNAB][0-9１２]?(?![A-Za-z])/g, "")
     .replace(/\s*[＋+→⇒=＝⇔↔／/]\s*/g, "、")
     .replace(/^[、\s]+|[、\s]+$/g, "")
     .replace(/、{2,}/g, "、");
 }
 
-/** Readings fixed by the data itself (vocab cards show their own hiragana). */
-const fixedReading = new Map<string, string>();
-const KANA_ONLY = /^[぀-ゟ゠-ヿー・\s]+$/;
-
-function add(text: string | undefined, reading?: string) {
+function add(text: string | undefined) {
   if (!text) return;
   const t = normalizeJa(text);
   if (!t || !JA.test(t) || t.length > 400) return;
   const say = ttsText(t);
   if (!JA.test(say)) return;
   const file = jaAudioName(t);
-  // only kanji words with an ambiguous reading (same rule as alignToFurigana)
-  if (reading && KANA_ONLY.test(reading) && (AMBIG.test(t) || AMBIG_WORDS.has(t))) fixedReading.set(file, reading.trim());
   if (!jobs.has(file)) jobs.set(file, { file, voice: JA_DEFAULT_VOICE, text: say, src: text });
-}
-
-/**
- * Keep the voice aligned with the furigana shown on screen (user report 2026-12-13: 「一日三回」
- * showed いちにち but the voice said ついたち). The TTS engine has its own reading analyser, so
- * kanji runs whose reading is ambiguous (numbers/counters/何/日/人/月 and a few classic words) are
- * sent as the furigana's kana; everything else stays kanji so accent/segmentation stay natural.
- */
-const AMBIG = /[〇一二三四五六七八九十百千万何幾日人月]/;
-const AMBIG_WORDS = new Set(["今朝", "今年", "大人", "上手", "下手", "方", "上", "下", "生", "風", "中"]);
-const unesc = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-function alignToFurigana(html: string): { plain: string; say: string } {
-  const parts: { base: string; rt?: string }[] = [];
-  const re = /<ruby>([^<]*)<rt>([^<]*)<\/rt><\/ruby>/g;
-  let last = 0;
-  for (let m; (m = re.exec(html)); ) {
-    if (m.index > last) parts.push({ base: unesc(html.slice(last, m.index)) });
-    parts.push({ base: unesc(m[1]), rt: m[2] });
-    last = re.lastIndex;
-  }
-  if (last < html.length) parts.push({ base: unesc(html.slice(last)) });
-  let out = "";
-  for (let i = 0; i < parts.length; ) {
-    if (parts[i].rt === undefined) {
-      out += parts[i++].base;
-      continue;
-    }
-    let j = i;
-    while (j < parts.length && parts[j].rt !== undefined) j++;
-    const run = parts.slice(i, j);
-    const base = run.map((p) => p.base).join("");
-    out += AMBIG.test(base) || AMBIG_WORDS.has(base) ? run.map((p) => p.rt).join("") : base;
-    i = j;
-  }
-  return { plain: parts.map((p) => p.base).join(""), say: out };
 }
 
 /** Walk a structure and add strings under the given keys. */
@@ -120,7 +80,7 @@ for (const set of ["seion", "dakuon", "youon"] as const) for (const k of kanaLis
 // Vocab cards: word, reading (flashcard reverse side), example after 「例：」
 for (const f of Object.values(vocab))
   for (const it of f.data) {
-    add(it.japanese, it.hiragana);
+    add(it.japanese);
     add(it.hiragana);
     const m = it.full_explanation?.match(/例[：:]\s*(.+)/);
     if (m) add(m[1].trim());
@@ -137,25 +97,11 @@ for (const a of shadowingArticles) walk(a, new Set(["text"]));
 walk(getSpeakingScenarios("ja"), new Set(["text"]));
 walk(VERB_GROUPS, new Set(["dictionary", "forms"]));
 
-const FMAP = "src/lib/furigana-map.json";
-const fmap: Record<string, string> = existsSync(FMAP) ? JSON.parse(readFileSync(FMAP, "utf8")) : {};
-let aligned = 0;
-for (const j of jobs.values()) {
-  const fixed = fixedReading.get(j.file);
-  const html = fmap[j.src] ?? fmap[normalizeJa(j.src)];
-  let say = j.text;
-  if (fixed) say = fixed;
-  else if (html) {
-    const a = alignToFurigana(html);
-    // only when the ruby HTML really is this text
-    if (normalizeJa(a.plain) === normalizeJa(j.src)) say = ttsText(normalizeJa(a.say));
-  }
-  if (say !== j.text && JA.test(say)) {
-    j.text = say;
-    aligned++;
-  }
-}
-console.log(`${aligned} clips read from the furigana/vocab reading`);
+// The TTS engine picks kanji readings itself. Where recordings were heard to differ from the furigana
+// (scripts/ja-audio/check/), respell.json lists [regex on the displayed text, kana to send instead].
+// Only misread words are listed: kana everywhere would cost the voice its natural accent.
+const respell = (JSON.parse(readFileSync("scripts/ja-audio/respell.json", "utf8")) as [string, string][]).map(([p, r]) => [new RegExp(p, "g"), r] as const);
+for (const j of jobs.values()) j.text = ttsText(respell.reduce((t, [p, r]) => t.replace(p, r), normalizeJa(j.src)));
 const list = [...jobs.values()];
 writeFileSync("scripts/ja-audio/jobs.json", JSON.stringify(list));
 console.log(`${list.length} Japanese clips, ${list.reduce((n, j) => n + j.text.length, 0)} chars`);

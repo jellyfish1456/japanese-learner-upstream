@@ -62,9 +62,9 @@
     {
       "id": "vocab-n5-0008",
       "japanese": "（性格が）明るい",
-      "hiragana": "せいかくあか",
+      "hiragana": "（せいかくが）あかるい",
       "simple_chinese": "（性格）開朗",
-      "full_explanation": "（性格が）明るい（せいかくあか）：（性格）開朗。例：田中さんは性格が明るいので、クラスが楽しいです。",
+      "full_explanation": "（性格が）明るい（（せいかくが）あかるい）：（性格）開朗。例：田中さんは性格が明るいので、クラスが楽しいです。",
       "example_chinese": "田中個性開朗，所以班上很快樂。"
     },
     {
@@ -222,9 +222,9 @@
     {
       "id": "vocab-n5-0028",
       "japanese": "アメリカ人",
-      "hiragana": "じんあめりか",
+      "hiragana": "あめりかじん",
       "simple_chinese": "美國人",
-      "full_explanation": "アメリカ人（じんあめりか）：美國人。例：私の友だちはアメリカ人です。",
+      "full_explanation": "アメリカ人（あめりかじん）：美國人。例：私の友だちはアメリカ人です。",
       "example_chinese": "我的朋友是美國人。"
     },
     {
@@ -318,9 +318,9 @@
     {
       "id": "vocab-n5-0040",
       "japanese": "行きます",
-      "hiragana": "きます",
+      "hiragana": "いきます",
       "simple_chinese": "去",
-      "full_explanation": "行きます（きます）：去。例：週末は友だちと映画に行きます。",
+      "full_explanation": "行きます（いきます）：去。例：週末は友だちと映画に行きます。",
       "example_chinese": "週末和朋友去看電影。"
     },
     {
@@ -646,9 +646,9 @@
     {
       "id": "vocab-n5-0081",
       "japanese": "ええ（＝はい）",
-      "hiragana": "ええはい",
+      "hiragana": "ええ",
       "simple_chinese": "是，對（＝はい）",
-      "full_explanation": "ええ（＝はい）（ええはい）：是，對（＝はい）。例：「ええ、お願いします。」と答えました。",
+      "full_explanation": "ええ（＝はい）（ええ）：是，對（＝はい）。例：「ええ、お願いします。」と答えました。",
       "example_chinese": "回答說「好的，麻煩你了。」"
     },
     {
@@ -774,33 +774,33 @@
     {
       "id": "vocab-n5-0097",
       "japanese": "おじいさん①",
-      "hiragana": "ひと",
+      "hiragana": "おじいさん",
       "simple_chinese": "您爺爺，您外公： 提及別人的爺爺或外公時用「おじい",
-      "full_explanation": "おじいさん①（ひと）：您爺爺，您外公： 提及別人的爺爺或外公時用「おじい。例：おじいさんはお元気ですか。",
+      "full_explanation": "おじいさん①（おじいさん）：您爺爺，您外公： 提及別人的爺爺或外公時用「おじい。例：おじいさんはお元気ですか。",
       "example_chinese": "爺爺身體還好嗎？"
     },
     {
       "id": "vocab-n5-0098",
       "japanese": "おじいさん②",
-      "hiragana": "じかん",
+      "hiragana": "おじいさん",
       "simple_chinese": "老爺爺： 指年紀大的男性",
-      "full_explanation": "おじいさん②（じかん）：老爺爺： 指年紀大的男性。例：公園でおじいさんが散歩しています。",
+      "full_explanation": "おじいさん②（おじいさん）：老爺爺： 指年紀大的男性。例：公園でおじいさんが散歩しています。",
       "example_chinese": "爺爺在公園散步。"
     },
     {
       "id": "vocab-n5-0099",
       "japanese": "お時間",
-      "hiragana": "じかんお",
+      "hiragana": "おじかん",
       "simple_chinese": "時間： 「時間」的禮貌表達",
-      "full_explanation": "お時間（じかんお）：時間： 「時間」的禮貌表達。例：お時間を家に忘れて、取りに帰りました。",
+      "full_explanation": "お時間（おじかん）：時間： 「時間」的禮貌表達。例：お時間を家に忘れて、取りに帰りました。",
       "example_chinese": "把時間忘在家裡，回去拿了。"
     },
     {
       "id": "vocab-n5-0100",
       "japanese": "お好きなもの",
-      "hiragana": "すおきなもの",
+      "hiragana": "おすきなもの",
       "simple_chinese": "（您）喜歡的東西： 「好きなもの」的禮貌表達",
-      "full_explanation": "お好きなもの（すおきなもの）：（您）喜歡的東西： 「好きなもの」的禮貌表達。例：駅はここからお好きなものです。",
+      "full_explanation": "お好きなもの（おすきなもの）：（您）喜歡的東西： 「好きなもの」的禮貌表達。例：駅はここからお好きなものです。",
       "example_chinese": "車站從這裡往您喜歡的方向。"
     },
     {
@@ -822,9 +822,9 @@
     {
       "id": "vocab-n5-0103",
       "japanese": "お茶",
-      "hiragana": "ちゃお",
+      "hiragana": "おちゃ",
       "simple_chinese": "茶",
-      "full_explanation": "お茶（ちゃお）：茶。例：今朝、スーパーでお茶を食べました。",
+      "full_explanation": "お茶（おちゃ）：茶。例：今朝、スーパーでお茶を食べました。",
       "example_chinese": "今天早上在超市買了茶。"
     },
     {
@@ -846,9 +846,9 @@
     {
       "id": "vocab-n5-0106",
       "japanese": "お父さん",
-      "hiragana": "とうおさん",
+      "hiragana": "おとうさん",
       "simple_chinese": "令尊，您父親： 提及别人的父親時用「お父 さん」",
-      "full_explanation": "お父さん（とうおさん）：令尊，您父親： 提及别人的父親時用「お父 さん」。例：私の友だちはお父さんです。",
+      "full_explanation": "お父さん（おとうさん）：令尊，您父親： 提及别人的父親時用「お父 さん」。例：私の友だちはお父さんです。",
       "example_chinese": "我的朋友的爸爸。"
     },
     {
@@ -878,9 +878,9 @@
     {
       "id": "vocab-n5-0110",
       "japanese": "男の人",
-      "hiragana": "おとこひと",
+      "hiragana": "おとこのひと",
       "simple_chinese": "男人，男子",
-      "full_explanation": "男の人（おとこひと）：男人，男子。例：病院に男の人がいます。",
+      "full_explanation": "男の人（おとこのひと）：男人，男子。例：病院に男の人がいます。",
       "example_chinese": "醫院有男士。"
     },
     {
@@ -902,25 +902,25 @@
     {
       "id": "vocab-n5-0113",
       "japanese": "お兄さん",
-      "hiragana": "にいおさん",
+      "hiragana": "おにいさん",
       "simple_chinese": "令兄，您哥哥： 提及別人的哥哥時用「お兄 さん」",
-      "full_explanation": "お兄さん（にいおさん）：令兄，您哥哥： 提及別人的哥哥時用「お兄 さん」。例：私の友だちはお兄さんです。",
+      "full_explanation": "お兄さん（おにいさん）：令兄，您哥哥： 提及別人的哥哥時用「お兄 さん」。例：私の友だちはお兄さんです。",
       "example_chinese": "我的朋友是您哥哥。"
     },
     {
       "id": "vocab-n5-0114",
       "japanese": "お姉さん",
-      "hiragana": "ねえおさん",
+      "hiragana": "おねえさん",
       "simple_chinese": "令姊，您姊姊： 提及別人的姊姊時用「お姉 さん」",
-      "full_explanation": "お姉さん（ねえおさん）：令姊，您姊姊： 提及別人的姊姊時用「お姉 さん」。例：私の友だちはお姉さんです。",
+      "full_explanation": "お姉さん（おねえさん）：令姊，您姊姊： 提及別人的姊姊時用「お姉 さん」。例：私の友だちはお姉さんです。",
       "example_chinese": "我的朋友是您姊姊。"
     },
     {
       "id": "vocab-n5-0115",
       "japanese": "おばあさん①",
-      "hiragana": "ひと",
+      "hiragana": "おばあさん",
       "simple_chinese": "您奶奶，您外婆： 提及別人的奶奶或外婆時用「おばあ",
-      "full_explanation": "おばあさん①（ひと）：您奶奶，您外婆： 提及別人的奶奶或外婆時用「おばあ。例：おばあさんによろしくお伝えください。",
+      "full_explanation": "おばあさん①（おばあさん）：您奶奶，您外婆： 提及別人的奶奶或外婆時用「おばあ。例：おばあさんによろしくお伝えください。",
       "example_chinese": "請代我向您奶奶問好。"
     },
     {
@@ -998,17 +998,17 @@
     {
       "id": "vocab-n5-0125",
       "japanese": "女の人",
-      "hiragana": "おんなひと",
+      "hiragana": "おんなのひと",
       "simple_chinese": "女人，女子",
-      "full_explanation": "女の人（おんなひと）：女人，女子。例：喫茶店に女の人がいます。",
+      "full_explanation": "女の人（おんなのひと）：女人，女子。例：喫茶店に女の人がいます。",
       "example_chinese": "咖啡廳裡有女士。"
     },
     {
       "id": "vocab-n5-0126",
       "japanese": "お飲み物",
-      "hiragana": "はなし",
+      "hiragana": "おのみもの",
       "simple_chinese": "飲料： 「飲み物 」的禮貌表達",
-      "full_explanation": "お飲み物（はなし）：飲料： 「飲み物 」的禮貌表達。例：昼、コンビニでお飲み物を食べました。",
+      "full_explanation": "お飲み物（おのみもの）：飲料： 「飲み物 」的禮貌表達。例：昼、コンビニでお飲み物を食べました。",
       "example_chinese": "中午在便利商店買了飲料。"
     },
     {
@@ -1078,17 +1078,17 @@
     {
       "id": "vocab-n5-0135",
       "japanese": "買い物",
-      "hiragana": "かもの",
+      "hiragana": "かいもの",
       "simple_chinese": "購物",
-      "full_explanation": "買い物（かもの）：購物。例：買い物を家に忘れて、取りに帰りました。",
+      "full_explanation": "買い物（かいもの）：購物。例：買い物を家に忘れて、取りに帰りました。",
       "example_chinese": "把購物袋忘在家裡，回去拿了。"
     },
     {
       "id": "vocab-n5-0136",
       "japanese": "買い物 （を）します",
-      "hiragana": "かもの",
+      "hiragana": "かいもの（を）します",
       "simple_chinese": "買東西，購物",
-      "full_explanation": "買い物 （を）します（かもの）：買東西，購物。例：今朝、図書館で買い物 をします。",
+      "full_explanation": "買い物 （を）します（かいもの（を）します）：買東西，購物。例：今朝、図書館で買い物 をします。",
       "example_chinese": "今天早上在圖書館購物。"
     },
     {
@@ -1118,9 +1118,9 @@
     {
       "id": "vocab-n5-0140",
       "japanese": "（お金が）かかります①",
-      "hiragana": "かねおがかかります",
+      "hiragana": "（おかねが）かかります",
       "simple_chinese": "花（錢）",
-      "full_explanation": "（お金が）かかります①（かねおがかかります）：花（錢）。例：このかばんは一万円ぐらいかかりました。",
+      "full_explanation": "（お金が）かかります①（（おかねが）かかります）：花（錢）。例：このかばんは一万円ぐらいかかりました。",
       "example_chinese": "這個包包花了大約一萬日圓。"
     },
     {
@@ -1198,9 +1198,9 @@
     {
       "id": "vocab-n5-0150",
       "japanese": "方",
-      "hiragana": "ひと",
+      "hiragana": "かた",
       "simple_chinese": "人： 「人」的禮貌表達",
-      "full_explanation": "方（ひと）：人： 「人」的禮貌表達。例：方を家に忘れて、取りに帰りました。",
+      "full_explanation": "方（かた）：人： 「人」的禮貌表達。例：方を家に忘れて、取りに帰りました。",
       "example_chinese": "把人忘在家裡，回去拿了。"
     },
     {
@@ -1390,17 +1390,17 @@
     {
       "id": "vocab-n5-0174",
       "japanese": "（音楽を）聞きます①",
-      "hiragana": "おんがくき",
+      "hiragana": "（おんがくを）ききます",
       "simple_chinese": "聽（音樂）",
-      "full_explanation": "（音楽を）聞きます①（おんがくき）：聽（音樂）。例：通学中に音楽を聞きます。",
+      "full_explanation": "（音楽を）聞きます①（（おんがくを）ききます）：聽（音樂）。例：通学中に音楽を聞きます。",
       "example_chinese": "上學途中聽音樂。"
     },
     {
       "id": "vocab-n5-0175",
       "japanese": "（友だちに／先生に）聞きます②",
-      "hiragana": "ともせんせいき",
+      "hiragana": "（ともだちに／せんせいに）ききます",
       "simple_chinese": "問（朋友／老師）",
-      "full_explanation": "（友だちに／先生に）聞きます②（ともせんせいき）：問（朋友／老師）。例：わからないところは先生に聞きます。",
+      "full_explanation": "（友だちに／先生に）聞きます②（（ともだちに／せんせいに）ききます）：問（朋友／老師）。例：わからないところは先生に聞きます。",
       "example_chinese": "不懂的地方去問老師。"
     },
     {
@@ -1430,9 +1430,9 @@
     {
       "id": "vocab-n5-0179",
       "japanese": "きっさ店",
-      "hiragana": "てんきっさ",
+      "hiragana": "きっさてん",
       "simple_chinese": "咖啡店，茶館",
-      "full_explanation": "きっさ店（てんきっさ）：咖啡店，茶館。例：夜、きっさ店で待ち合わせします。",
+      "full_explanation": "きっさ店（きっさてん）：咖啡店，茶館。例：夜、きっさ店で待ち合わせします。",
       "example_chinese": "晚上在咖啡廳碰面。"
     },
     {
@@ -1470,9 +1470,9 @@
     {
       "id": "vocab-n5-0184",
       "japanese": "（服を）着ます",
-      "hiragana": "ふくき",
+      "hiragana": "（ふくを）きます",
       "simple_chinese": "穿（衣服）",
-      "full_explanation": "（服を）着ます（ふくき）：穿（衣服）。例：今日、家で服を着ます。",
+      "full_explanation": "（服を）着ます（（ふくを）きます）：穿（衣服）。例：今日、家で服を着ます。",
       "example_chinese": "今天在家穿衣服。"
     },
     {
@@ -1590,9 +1590,9 @@
     {
       "id": "vocab-n5-0199",
       "japanese": "金 （＝金曜日）",
-      "hiragana": "きんきんようび",
+      "hiragana": "きん",
       "simple_chinese": "星期五，週五",
-      "full_explanation": "金 （＝金曜日）（きんきんようび）：星期五，週五。例：時間割の「金」は金曜日のことです。",
+      "full_explanation": "金 （＝金曜日）（きん）：星期五，週五。例：時間割の「金」は金曜日のことです。",
       "example_chinese": "從朋友那裡拿到了停車場。"
     },
     {
@@ -1678,9 +1678,9 @@
     {
       "id": "vocab-n5-0210",
       "japanese": "けいたい電話",
-      "hiragana": "でんわけいたい",
+      "hiragana": "けいたいでんわ",
       "simple_chinese": "手機",
-      "full_explanation": "けいたい電話（でんわけいたい）：手機。例：けいたい電話をぶつけて、少し痛いです。",
+      "full_explanation": "けいたい電話（けいたいでんわ）：手機。例：けいたい電話をぶつけて、少し痛いです。",
       "example_chinese": "是手機。"
     },
     {
@@ -1750,9 +1750,9 @@
     {
       "id": "vocab-n5-0219",
       "japanese": "月 （＝月曜日）",
-      "hiragana": "げつげつようひ",
+      "hiragana": "げつ",
       "simple_chinese": "星期一，週一",
-      "full_explanation": "月 （＝月曜日）（げつげつようひ）：星期一，週一。例：時間割の「月」は月曜日のことです。",
+      "full_explanation": "月 （＝月曜日）（げつ）：星期一，週一。例：時間割の「月」は月曜日のことです。",
       "example_chinese": "是星期一。"
     },
     {
@@ -1806,9 +1806,9 @@
     {
       "id": "vocab-n5-0226",
       "japanese": "こう茶",
-      "hiragana": "ちゃこう",
+      "hiragana": "こうちゃ",
       "simple_chinese": "紅茶",
-      "full_explanation": "こう茶（ちゃこう）：紅茶。例：午後、喫茶店でこう茶を食べました。",
+      "full_explanation": "こう茶（こうちゃ）：紅茶。例：午後、喫茶店でこう茶を食べました。",
       "example_chinese": "下午在咖啡廳吃了紅茶。"
     },
     {
@@ -1838,9 +1838,9 @@
     {
       "id": "vocab-n5-0230",
       "japanese": "ご家族",
-      "hiragana": "かぞくご",
+      "hiragana": "ごかぞく",
       "simple_chinese": "您的家人： 提及別人的家人時用「ご家族」",
-      "full_explanation": "ご家族（かぞくご）：您的家人： 提及別人的家人時用「ご家族」。例：ご家族といっしょに晩ごはんを食べます。",
+      "full_explanation": "ご家族（ごかぞく）：您的家人： 提及別人的家人時用「ご家族」。例：ご家族といっしょに晩ごはんを食べます。",
       "example_chinese": "進行和您的家人相關的事。"
     },
     {
@@ -1878,9 +1878,9 @@
     {
       "id": "vocab-n5-0235",
       "japanese": "ご主人",
-      "hiragana": "しゅじんご",
+      "hiragana": "ごしゅじん",
       "simple_chinese": "尊夫，您先生： 提及別人的先生時用「ご主人 」",
-      "full_explanation": "ご主人（しゅじんご）：尊夫，您先生： 提及別人的先生時用「ご主人 」。例：あの人はご主人です。",
+      "full_explanation": "ご主人（ごしゅじん）：尊夫，您先生： 提及別人的先生時用「ご主人 」。例：あの人はご主人です。",
       "example_chinese": "是尊夫。"
     },
     {
@@ -1990,9 +1990,9 @@
     {
       "id": "vocab-n5-0249",
       "japanese": "ご飯",
-      "hiragana": "はんご",
+      "hiragana": "ごはん",
       "simple_chinese": "飯，米飯",
-      "full_explanation": "ご飯（はんご）：飯，米飯。例：昼、スーパーでご飯を食べました。",
+      "full_explanation": "ご飯（ごはん）：飯，米飯。例：昼、スーパーでご飯を食べました。",
       "example_chinese": "中午在超市吃了飯。"
     },
     {
@@ -2166,9 +2166,9 @@
     {
       "id": "vocab-n5-0271",
       "japanese": "～さん／～先生",
-      "hiragana": "さん・せんせい",
+      "hiragana": "さん／せんせい",
       "simple_chinese": "稱呼對方名字時置於名字後的敬稱；不加的話不禮貌",
-      "full_explanation": "～さん／～先生（さん・せんせい）：稱呼對方名字時置於名字後的敬稱；不加的話不禮貌。例：田中さんと山田先生にメールを送りました。",
+      "full_explanation": "～さん／～先生（さん／せんせい）：稱呼對方名字時置於名字後的敬稱；不加的話不禮貌。例：田中さんと山田先生にメールを送りました。",
       "example_chinese": "稱呼對方名字時置於名字後的敬稱了。"
     },
     {
@@ -2318,9 +2318,9 @@
     {
       "id": "vocab-n5-0290",
       "japanese": "じむ室",
-      "hiragana": "しつじむ",
+      "hiragana": "じむしつ",
       "simple_chinese": "事務所，辦公室",
-      "full_explanation": "じむ室（しつじむ）：事務所，辦公室。例：昼、じむ室で待ち合わせします。",
+      "full_explanation": "じむ室（じむしつ）：事務所，辦公室。例：昼、じむ室で待ち合わせします。",
       "example_chinese": "進行和事務所相關的事。"
     },
     {
@@ -2334,17 +2334,17 @@
     {
       "id": "vocab-n5-0292",
       "japanese": "「では」のカジュアルな言い方",
-      "hiragana": "いかた",
+      "hiragana": "「では」のかじゅあるないいかた",
       "simple_chinese": "「では」的非正式口語說法",
-      "full_explanation": "「では」のカジュアルな言い方（いかた）：「では」的非正式口語說法。例：「では」のカジュアルな言い方は「じゃ」や「じゃあ」です。",
+      "full_explanation": "「では」のカジュアルな言い方（「では」のかじゅあるないいかた）：「では」的非正式口語說法。例：「では」のカジュアルな言い方は「じゃ」や「じゃあ」です。",
       "example_chinese": "關於「では」的非正式口語說法。"
     },
     {
       "id": "vocab-n5-0293",
       "japanese": "じゃあ（＝じゃ）",
-      "hiragana": "しゃしん",
+      "hiragana": "じゃあ",
       "simple_chinese": "那麼： 「では」的非正式口語說法",
-      "full_explanation": "じゃあ（＝じゃ）（しゃしん）：那麼： 「では」的非正式口語說法。例：じゃあ、駅で会いましょう。",
+      "full_explanation": "じゃあ（＝じゃ）（じゃあ）：那麼： 「では」的非正式口語說法。例：じゃあ、駅で会いましょう。",
       "example_chinese": "一起那麼吧。"
     },
     {
@@ -2550,9 +2550,9 @@
     {
       "id": "vocab-n5-0319",
       "japanese": "水 （＝水曜日）",
-      "hiragana": "すいすいようび",
+      "hiragana": "すい",
       "simple_chinese": "星期三，週三",
-      "full_explanation": "水 （＝水曜日）（すいすいようび）：星期三，週三。例：時間割の「水」は水曜日のことです。",
+      "full_explanation": "水 （＝水曜日）（すい）：星期三，週三。例：時間割の「水」は水曜日のことです。",
       "example_chinese": "是星期三。"
     },
     {
@@ -2638,17 +2638,17 @@
     {
       "id": "vocab-n5-0330",
       "japanese": "すぐ（＝すぐに）",
-      "hiragana": "すぐすぐに",
+      "hiragana": "すぐ",
       "simple_chinese": "馬上",
-      "full_explanation": "すぐ（＝すぐに）（すぐすぐに）：馬上。例：すぐ行きますから、ここで待っていてください。",
+      "full_explanation": "すぐ（＝すぐに）（すぐ）：馬上。例：すぐ行きますから、ここで待っていてください。",
       "example_chinese": "請馬上。"
     },
     {
       "id": "vocab-n5-0331",
       "japanese": "すぐに（＝すぐ）",
-      "hiragana": "すぐにすぐ",
+      "hiragana": "すぐに",
       "simple_chinese": "馬上",
-      "full_explanation": "すぐに（＝すぐ）（すぐにすぐ）：馬上。例：すぐに電話をかけます。",
+      "full_explanation": "すぐに（＝すぐ）（すぐに）：馬上。例：すぐに電話をかけます。",
       "example_chinese": "進行和馬上相關的事。"
     },
     {
@@ -2942,9 +2942,9 @@
     {
       "id": "vocab-n5-0368",
       "japanese": "大学 １年生",
-      "hiragana": "だいがくねんせい",
+      "hiragana": "だいがくいちねんせい",
       "simple_chinese": "大學 1 年級",
-      "full_explanation": "大学 １年生（だいがくねんせい）：大學 1 年級。例：私は大学１年生です。",
+      "full_explanation": "大学 １年生（だいがくいちねんせい）：大學 1 年級。例：私は大学１年生です。",
       "example_chinese": "是大學 1 年級。"
     },
     {
@@ -3006,17 +3006,17 @@
     {
       "id": "vocab-n5-0376",
       "japanese": "（せが）高い①",
-      "hiragana": "たかせがい",
+      "hiragana": "（せが）たかい",
       "simple_chinese": "（個子）高",
-      "full_explanation": "（せが）高い①（たかせがい）：（個子）高。例：兄はせが高いです。",
+      "full_explanation": "（せが）高い①（（せが）たかい）：（個子）高。例：兄はせが高いです。",
       "example_chinese": "是（個子）高。"
     },
     {
       "id": "vocab-n5-0377",
       "japanese": "（ねだんが）高い②",
-      "hiragana": "たかねだんがい",
+      "hiragana": "（ねだんが）たかい",
       "simple_chinese": "（價格）貴",
-      "full_explanation": "（ねだんが）高い②（たかねだんがい）：（價格）貴。例：この店のケーキはねだんが高いです。",
+      "full_explanation": "（ねだんが）高い②（（ねだんが）たかい）：（價格）貴。例：この店のケーキはねだんが高いです。",
       "example_chinese": "是（價格）貴。"
     },
     {
@@ -3046,17 +3046,17 @@
     {
       "id": "vocab-n5-0381",
       "japanese": "（手紙を）出します①",
-      "hiragana": "てがみだ",
+      "hiragana": "（てがみを）だします",
       "simple_chinese": "寄（信）",
-      "full_explanation": "（手紙を）出します①（てがみだ）：寄（信）。例：郵便局で手紙を出しました。",
+      "full_explanation": "（手紙を）出します①（（てがみを）だします）：寄（信）。例：郵便局で手紙を出しました。",
       "example_chinese": "寄（信）了。"
     },
     {
       "id": "vocab-n5-0382",
       "japanese": "（レポートを）出します②",
-      "hiragana": "だれぽーとをします",
+      "hiragana": "（れぽーとを）だします",
       "simple_chinese": "提交（報告）",
-      "full_explanation": "（レポートを）出します②（だれぽーとをします）：提交（報告）。例：きょう中にレポートを出します。",
+      "full_explanation": "（レポートを）出します②（（れぽーとを）だします）：提交（報告）。例：きょう中にレポートを出します。",
       "example_chinese": "進行和提交（報告）相關的事。"
     },
     {
@@ -3134,9 +3134,9 @@
     {
       "id": "vocab-n5-0392",
       "japanese": "食べ物",
-      "hiragana": "たもの",
+      "hiragana": "たべもの",
       "simple_chinese": "食物，吃的東西",
-      "full_explanation": "食べ物（たもの）：食物，吃的東西。例：午後、喫茶店で食べ物を食べました。",
+      "full_explanation": "食べ物（たべもの）：食物，吃的東西。例：午後、喫茶店で食べ物を食べました。",
       "example_chinese": "下午在咖啡廳吃了食物。"
     },
     {
@@ -3206,9 +3206,9 @@
     {
       "id": "vocab-n5-0401",
       "japanese": "たんじょう日",
-      "hiragana": "びたんじょう",
+      "hiragana": "たんじょうび",
       "simple_chinese": "生日",
-      "full_explanation": "たんじょう日（びたんじょう）：生日。例：たんじょう日にケーキを食べます。",
+      "full_explanation": "たんじょう日（たんじょうび）：生日。例：たんじょう日にケーキを食べます。",
       "example_chinese": "進行和生日相關的事。"
     },
     {
@@ -3278,9 +3278,9 @@
     {
       "id": "vocab-n5-0410",
       "japanese": "注文します",
-      "hiragana": "します",
+      "hiragana": "ちゅうもんします",
       "simple_chinese": "點菜；下訂單",
-      "full_explanation": "注文します（します）：點菜；下訂單。例：この店でラーメンを注文します。",
+      "full_explanation": "注文します（ちゅうもんします）：點菜；下訂單。例：この店でラーメンを注文します。",
       "example_chinese": "進行和點菜相關的事。"
     },
     {
@@ -3398,9 +3398,9 @@
     {
       "id": "vocab-n5-0425",
       "japanese": "では（＝それでは）",
-      "hiragana": "ではそれでは",
+      "hiragana": "では",
       "simple_chinese": "那麼",
-      "full_explanation": "では（＝それでは）（ではそれでは）：那麼。例：では、これで失礼します。",
+      "full_explanation": "では（＝それでは）（では）：那麼。例：では、これで失礼します。",
       "example_chinese": "進行和那麼相關的事。"
     },
     {
@@ -3414,25 +3414,25 @@
     {
       "id": "vocab-n5-0427",
       "japanese": "（家を）出ます①",
-      "hiragana": "いえで",
+      "hiragana": "（いえを）でます",
       "simple_chinese": "離開（家）",
-      "full_explanation": "（家を）出ます①（いえで）：離開（家）。例：家を出る前に、かぎを確認します。",
+      "full_explanation": "（家を）出ます①（（いえを）でます）：離開（家）。例：家を出る前に、かぎを確認します。",
       "example_chinese": "進行和離開（家）相關的事。"
     },
     {
       "id": "vocab-n5-0428",
       "japanese": "（会議に／パーティーに）出ます②",
-      "hiragana": "かいぎで",
+      "hiragana": "（かいぎに／ぱーてぃーに）でます",
       "simple_chinese": "參加，出席（會議／派對）",
-      "full_explanation": "（会議に／パーティーに）出ます②（かいぎで）：參加，出席（會議／派對）。例：来週、会社の会議に出ます。",
+      "full_explanation": "（会議に／パーティーに）出ます②（（かいぎに／ぱーてぃーに）でます）：參加，出席（會議／派對）。例：来週、会社の会議に出ます。",
       "example_chinese": "進行和參加相關的事。"
     },
     {
       "id": "vocab-n5-0429",
       "japanese": "（大学を）出ます③",
-      "hiragana": "だいがくで",
+      "hiragana": "（だいがくを）でます",
       "simple_chinese": "（大學）畢業",
-      "full_explanation": "（大学を）出ます③（だいがくで）：（大學）畢業。例：来年、大学を出ます。",
+      "full_explanation": "（大学を）出ます③（（だいがくを）でます）：（大學）畢業。例：来年、大学を出ます。",
       "example_chinese": "進行和（大學）畢業相關的事。"
     },
     {
@@ -3462,9 +3462,9 @@
     {
       "id": "vocab-n5-0433",
       "japanese": "天気の日",
-      "hiragana": "てんきひ",
+      "hiragana": "てんきのひ",
       "simple_chinese": "好天氣的時候",
-      "full_explanation": "天気の日（てんきひ）：好天氣的時候。例：天気の日は公園でさんぽします。",
+      "full_explanation": "天気の日（てんきのひ）：好天氣的時候。例：天気の日は公園でさんぽします。",
       "example_chinese": "進行和好天氣的時候相關的事。"
     },
     {
@@ -3478,9 +3478,9 @@
     {
       "id": "vocab-n5-0435",
       "japanese": "てんらん会",
-      "hiragana": "かいてんらん",
+      "hiragana": "てんらんかい",
       "simple_chinese": "展覽會",
-      "full_explanation": "てんらん会（かいてんらん）：展覽會。例：店員さんからてんらん会をもらいました。",
+      "full_explanation": "てんらん会（てんらんかい）：展覽會。例：店員さんからてんらん会をもらいました。",
       "example_chinese": "從朋友那裡拿到了展覽會。"
     },
     {
@@ -3502,9 +3502,9 @@
     {
       "id": "vocab-n5-0438",
       "japanese": "土（＝土曜日）",
-      "hiragana": "どどようび",
+      "hiragana": "ど",
       "simple_chinese": "星期六，週六",
-      "full_explanation": "土（＝土曜日）（どどようび）：星期六，週六。例：時間割の「土」は土曜日のことです。",
+      "full_explanation": "土（＝土曜日）（ど）：星期六，週六。例：時間割の「土」は土曜日のことです。",
       "example_chinese": "是星期六。"
     },
     {
@@ -3662,9 +3662,9 @@
     {
       "id": "vocab-n5-0458",
       "japanese": "どのくらい（＝どれくらい）",
-      "hiragana": "どのくらいどれくらい",
+      "hiragana": "どのくらい",
       "simple_chinese": "多少",
-      "full_explanation": "どのくらい（＝どれくらい）（どのくらいどれくらい）：多少。例：駅からここまでどのくらいかかりますか。",
+      "full_explanation": "どのくらい（＝どれくらい）（どのくらい）：多少。例：駅からここまでどのくらいかかりますか。",
       "example_chinese": "詢問了關於多少的事。"
     },
     {
@@ -3726,9 +3726,9 @@
     {
       "id": "vocab-n5-0466",
       "japanese": "どれくらい（＝どのくらい）",
-      "hiragana": "どれくらいどのくらい",
+      "hiragana": "どれくらい",
       "simple_chinese": "多少",
-      "full_explanation": "どれくらい（＝どのくらい）（どれくらいどのくらい）：多少。例：この宿にどれくらい泊まりますか。",
+      "full_explanation": "どれくらい（＝どのくらい）（どれくらい）：多少。例：この宿にどれくらい泊まりますか。",
       "example_chinese": "詢問了關於多少的事。"
     },
     {
@@ -3750,9 +3750,9 @@
     {
       "id": "vocab-n5-0469",
       "japanese": "（お金が）ない",
-      "hiragana": "かねおがない",
+      "hiragana": "（おかねが）ない",
       "simple_chinese": "無，沒有（錢）",
-      "full_explanation": "（お金が）ない（かねおがない）：無，沒有（錢）。例：この店はお金がないです。",
+      "full_explanation": "（お金が）ない（（おかねが）ない）：無，沒有（錢）。例：この店はお金がないです。",
       "example_chinese": "是無。"
     },
     {
@@ -3774,9 +3774,9 @@
     {
       "id": "vocab-n5-0472",
       "japanese": "（建物の）中",
-      "hiragana": "たてものなか",
+      "hiragana": "（たてものの）なか",
       "simple_chinese": "（建築物的）裡面",
-      "full_explanation": "（建物の）中（たてものなか）：（建築物的）裡面。例：建物の中をなくしてしまって、困りました。",
+      "full_explanation": "（建物の）中（（たてものの）なか）：（建築物的）裡面。例：建物の中をなくしてしまって、困りました。",
       "example_chinese": "弄丟了（建築物的）裡面，很困擾。"
     },
     {
@@ -3806,9 +3806,9 @@
     {
       "id": "vocab-n5-0476",
       "japanese": "なぜ（＝どうして）",
-      "hiragana": "なぜどうして",
+      "hiragana": "なぜ",
       "simple_chinese": "為什麼",
-      "full_explanation": "なぜ（＝どうして）（なぜどうして）：為什麼。例：なぜ遅れたんですか。",
+      "full_explanation": "なぜ（＝どうして）（なぜ）：為什麼。例：なぜ遅れたんですか。",
       "example_chinese": "詢問了關於為什麼的事。"
     },
     {
@@ -3878,9 +3878,9 @@
     {
       "id": "vocab-n5-0485",
       "japanese": "なんで（＝どうやって）",
-      "hiragana": "なんでどうやって",
+      "hiragana": "なんで",
       "simple_chinese": "如何（做）",
-      "full_explanation": "なんで（＝どうやって）（なんでどうやって）：如何（做）。例：なんで遅れたんですか。",
+      "full_explanation": "なんで（＝どうやって）（なんで）：如何（做）。例：なんで遅れたんですか。",
       "example_chinese": "詢問了關於如何（做）的事。"
     },
     {
@@ -3910,9 +3910,9 @@
     {
       "id": "vocab-n5-0489",
       "japanese": "日 （＝日曜日）",
-      "hiragana": "にちにちようび",
+      "hiragana": "にち",
       "simple_chinese": "星期天，週日",
-      "full_explanation": "日 （＝日曜日）（にちにちようび）：星期天，週日。例：時間割の「日」は日曜日のことです。",
+      "full_explanation": "日 （＝日曜日）（にち）：星期天，週日。例：時間割の「日」は日曜日のことです。",
       "example_chinese": "是星期天。"
     },
     {
@@ -4038,9 +4038,9 @@
     {
       "id": "vocab-n5-0505",
       "japanese": "飲み物",
-      "hiragana": "のもの",
+      "hiragana": "のみもの",
       "simple_chinese": "飲料，喝的東西",
-      "full_explanation": "飲み物（のもの）：飲料，喝的東西。例：今朝、図書館で飲み物を食べました。",
+      "full_explanation": "飲み物（のみもの）：飲料，喝的東西。例：今朝、図書館で飲み物を食べました。",
       "example_chinese": "今天早上在圖書館吃了飲料。"
     },
     {
@@ -4078,33 +4078,33 @@
     {
       "id": "vocab-n5-0510",
       "japanese": "バイト（＝アルバイト）",
-      "hiragana": "ばいとあるばいと",
+      "hiragana": "ばいと",
       "simple_chinese": "打工，兼職",
-      "full_explanation": "バイト（＝アルバイト）（ばいとあるばいと）：打工，兼職。例：大学の近くのカフェでバイトをしています。",
+      "full_explanation": "バイト（＝アルバイト）（ばいと）：打工，兼職。例：大学の近くのカフェでバイトをしています。",
       "example_chinese": "正在打工。"
     },
     {
       "id": "vocab-n5-0511",
       "japanese": "（おふろに）入ります①",
-      "hiragana": "はいおふろにります",
+      "hiragana": "（おふろに）はいります",
       "simple_chinese": "入（浴）",
-      "full_explanation": "（おふろに）入ります①（はいおふろにります）：入（浴）。例：夜はおふろに入ってから寝ます。",
+      "full_explanation": "（おふろに）入ります①（（おふろに）はいります）：入（浴）。例：夜はおふろに入ってから寝ます。",
       "example_chinese": "進行和入（浴）相關的事。"
     },
     {
       "id": "vocab-n5-0512",
       "japanese": "（部屋に）入ります②",
-      "hiragana": "へやはい",
+      "hiragana": "（へやに）はいります",
       "simple_chinese": "進（房間）",
-      "full_explanation": "（部屋に）入ります②（へやはい）：進（房間）。例：どうぞ、この部屋に入ってください。",
+      "full_explanation": "（部屋に）入ります②（（へやに）はいります）：進（房間）。例：どうぞ、この部屋に入ってください。",
       "example_chinese": "請進（房間）。"
     },
     {
       "id": "vocab-n5-0513",
       "japanese": "（くつ／ズボンを）はきます",
-      "hiragana": "くつずぼんをはきます",
+      "hiragana": "（くつ／ずぼんを）はきます",
       "simple_chinese": "穿（鞋子／褲子）",
-      "full_explanation": "（くつ／ズボンを）はきます（くつずぼんをはきます）：穿（鞋子／褲子）。例：来週、コンビニでくつをはきます。",
+      "full_explanation": "（くつ／ズボンを）はきます（（くつ／ずぼんを）はきます）：穿（鞋子／褲子）。例：来週、コンビニでくつをはきます。",
       "example_chinese": "進行和穿（鞋子／褲子）相關的事。"
     },
     {
@@ -4158,9 +4158,9 @@
     {
       "id": "vocab-n5-0520",
       "japanese": "走ります",
-      "hiragana": "ります",
+      "hiragana": "はしります",
       "simple_chinese": "跑，跑步",
-      "full_explanation": "走ります（ります）：跑，跑步。例：バスに間に合わなくて、駅まで走りました。",
+      "full_explanation": "走ります（はしります）：跑，跑步。例：バスに間に合わなくて、駅まで走りました。",
       "example_chinese": "跑了。"
     },
     {
@@ -4262,9 +4262,9 @@
     {
       "id": "vocab-n5-0533",
       "japanese": "（お金を）はらいます",
-      "hiragana": "かねおをはらいます",
+      "hiragana": "（おかねを）はらいます",
       "simple_chinese": "付（錢）",
-      "full_explanation": "（お金を）はらいます（かねおをはらいます）：付（錢）。例：夜、家でお金をはらいます。",
+      "full_explanation": "（お金を）はらいます（（おかねを）はらいます）：付（錢）。例：夜、家でお金をはらいます。",
       "example_chinese": "進行和付（錢）相關的事。"
     },
     {
@@ -4302,9 +4302,9 @@
     {
       "id": "vocab-n5-0538",
       "japanese": "半 （＝30分）",
-      "hiragana": "はんぷん",
+      "hiragana": "はん",
       "simple_chinese": "半，半點（30 分鐘）",
-      "full_explanation": "半 （＝30分）（はんぷん）：半，半點（30 分鐘）。例：九時半に駅の前で会いましょう。",
+      "full_explanation": "半 （＝30分）（はん）：半，半點（30 分鐘）。例：九時半に駅の前で会いましょう。",
       "example_chinese": "一起半吧。"
     },
     {
@@ -4318,9 +4318,9 @@
     {
       "id": "vocab-n5-0540",
       "japanese": "晩ご飯",
-      "hiragana": "ばんはん",
+      "hiragana": "ばんごはん",
       "simple_chinese": "晚飯，晚餐",
-      "full_explanation": "晩ご飯（ばんはん）：晚飯，晚餐。例：昨日、コンビニで晩ご飯を食べました。",
+      "full_explanation": "晩ご飯（ばんごはん）：晚飯，晚餐。例：昨日、コンビニで晩ご飯を食べました。",
       "example_chinese": "昨天在便利商店吃了晚飯。"
     },
     {
@@ -4334,9 +4334,9 @@
     {
       "id": "vocab-n5-0542",
       "japanese": "パン屋",
-      "hiragana": "やぱん",
+      "hiragana": "ぱんや",
       "simple_chinese": "麵包店",
-      "full_explanation": "パン屋（やぱん）：麵包店。例：昨日、スーパーでパン屋を食べました。",
+      "full_explanation": "パン屋（ぱんや）：麵包店。例：昨日、スーパーでパン屋を食べました。",
       "example_chinese": "昨天在超市吃了麵包店。"
     },
     {
@@ -4366,9 +4366,9 @@
     {
       "id": "vocab-n5-0546",
       "japanese": "（ギター／ピアノを）ひきます",
-      "hiragana": "ぎたーぴあのをひきます",
+      "hiragana": "（ぎたー／ぴあのを）ひきます",
       "simple_chinese": "彈（吉他／鋼琴）",
-      "full_explanation": "（ギター／ピアノを）ひきます（ぎたーぴあのをひきます）：彈（吉他／鋼琴）。例：午後、学校でピアノをひきます。",
+      "full_explanation": "（ギター／ピアノを）ひきます（（ぎたー／ぴあのを）ひきます）：彈（吉他／鋼琴）。例：午後、学校でピアノをひきます。",
       "example_chinese": "進行和彈（吉他／鋼琴）相關的事。"
     },
     {
@@ -4382,9 +4382,9 @@
     {
       "id": "vocab-n5-0548",
       "japanese": "びじゅつ館",
-      "hiragana": "かんびじゅつ",
+      "hiragana": "びじゅつかん",
       "simple_chinese": "美術館",
-      "full_explanation": "びじゅつ館（かんびじゅつ）：美術館。例：公園でびじゅつ館を見つけました。",
+      "full_explanation": "びじゅつ館（びじゅつかん）：美術館。例：公園でびじゅつ館を見つけました。",
       "example_chinese": "美術館了。"
     },
     {
@@ -4454,9 +4454,9 @@
     {
       "id": "vocab-n5-0557",
       "japanese": "昼ご飯",
-      "hiragana": "ひるはん",
+      "hiragana": "ひるごはん",
       "simple_chinese": "午飯，午餐",
-      "full_explanation": "昼ご飯（ひるはん）：午飯，午餐。例：今朝、図書館で昼ご飯を食べました。",
+      "full_explanation": "昼ご飯（ひるごはん）：午飯，午餐。例：今朝、図書館で昼ご飯を食べました。",
       "example_chinese": "今天早上在圖書館吃了午飯。"
     },
     {
@@ -4534,9 +4534,9 @@
     {
       "id": "vocab-n5-0567",
       "japanese": "（雨が）降ります",
-      "hiragana": "あめふ",
+      "hiragana": "（あめが）ふります",
       "simple_chinese": "下（雨）",
-      "full_explanation": "（雨が）降ります（あめふ）：下（雨）。例：昼、雨が降ります。",
+      "full_explanation": "（雨が）降ります（（あめが）ふります）：下（雨）。例：昼、雨が降ります。",
       "example_chinese": "進行和下（雨）相關的事。"
     },
     {
@@ -4654,9 +4654,9 @@
     {
       "id": "vocab-n5-0582",
       "japanese": "ほかの人",
-      "hiragana": "ひとほかの",
+      "hiragana": "ほかのひと",
       "simple_chinese": "其他人",
-      "full_explanation": "ほかの人（ひとほかの）：其他人。例：あの人はほかの人です。",
+      "full_explanation": "ほかの人（ほかのひと）：其他人。例：あの人はほかの人です。",
       "example_chinese": "是其他人。"
     },
     {
@@ -4966,17 +4966,17 @@
     {
       "id": "vocab-n5-0621",
       "japanese": "もう少し",
-      "hiragana": "すこもうし",
+      "hiragana": "もうすこし",
       "simple_chinese": "再稍許，再一點",
-      "full_explanation": "もう少し（すこもうし）：再稍許，再一點。例：もう少しゆっくり話してください。",
+      "full_explanation": "もう少し（もうすこし）：再稍許，再一點。例：もう少しゆっくり話してください。",
       "example_chinese": "請再稍許。"
     },
     {
       "id": "vocab-n5-0622",
       "japanese": "木 （＝木曜日）",
-      "hiragana": "もくもくようび",
+      "hiragana": "もく",
       "simple_chinese": "星期四，週四",
-      "full_explanation": "木 （＝木曜日）（もくもくようび）：星期四，週四。例：時間割の「木」は木曜日のことです。",
+      "full_explanation": "木 （＝木曜日）（もく）：星期四，週四。例：時間割の「木」は木曜日のことです。",
       "example_chinese": "是星期四。"
     },
     {
@@ -4998,9 +4998,9 @@
     {
       "id": "vocab-n5-0625",
       "japanese": "持っていきます",
-      "hiragana": "っていきます",
+      "hiragana": "もっていきます",
       "simple_chinese": "拿去",
-      "full_explanation": "持っていきます（っていきます）：拿去。例：雨が降りそうなので、かさを持っていきます。",
+      "full_explanation": "持っていきます（もっていきます）：拿去。例：雨が降りそうなので、かさを持っていきます。",
       "example_chinese": "因為拿去，所以做了某件事。"
     },
     {
@@ -5086,17 +5086,17 @@
     {
       "id": "vocab-n5-0636",
       "japanese": "（映画を）やります①",
-      "hiragana": "えいがをやります",
+      "hiragana": "（えいがを）やります",
       "simple_chinese": "（電影）上映",
-      "full_explanation": "（映画を）やります①（えいがをやります）：（電影）上映。例：今夜テレビで映画をやります。",
+      "full_explanation": "（映画を）やります①（（えいがを）やります）：（電影）上映。例：今夜テレビで映画をやります。",
       "example_chinese": "進行和（電影）上映相關的事。"
     },
     {
       "id": "vocab-n5-0637",
       "japanese": "（宿題／ゲームを）やります②",
-      "hiragana": "しゅくだいげーむをやります",
+      "hiragana": "（しゅくだい／げーむを）やります",
       "simple_chinese": "做（作業／遊戲）",
-      "full_explanation": "（宿題／ゲームを）やります②（しゅくだいげーむをやります）：做（作業／遊戲）。例：夕飯のあとで宿題をやります。",
+      "full_explanation": "（宿題／ゲームを）やります②（（しゅくだい／げーむを）やります）：做（作業／遊戲）。例：夕飯のあとで宿題をやります。",
       "example_chinese": "進行和做（作業／遊戲）相關的事。"
     },
     {

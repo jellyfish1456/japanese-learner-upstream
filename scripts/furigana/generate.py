@@ -9,6 +9,9 @@ import re
 
 import fugashi
 
+import numbers_ja as numbers
+import phrases
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MAP = os.path.join(ROOT, "src", "lib", "furigana-map.json")
 TEXTS = os.path.join(ROOT, "scripts", "furigana", "texts.json")
@@ -67,30 +70,105 @@ def ruby_word(surface, reading):
     return esc(surface[:pre]) + f"<ruby>{esc(core)}<rt>{core_r}</rt></ruby>" + esc(surface[len(surface) - suf:])
 
 
-def furigana(text):
+def text_after(words, i):
+    return "".join(x.surface for x in words[i:])
+
+
+def rubies(words, before=""):
+    """Analyser words → ruby html, with number + counter read as one unit: 3日 みっか, 六本 ろっぽん."""
     out = []
-    for w in tagger(text):
+    i = 0
+    while i < len(words):
+        w = words[i]
+        k = i
+        while k < len(words) and (numbers.NUM.match(words[k].surface) or (k == i and words[k].surface in "何数")):
+            k += 1
+            if words[k - 1].surface in "何数":
+                break
+        if i < k < len(words):
+            num = "".join(x.surface for x in words[i:k])
+            best = None
+            for m in (2, 1):  # longest counter first: か|月, 番|線, 回|目
+                c = "".join(x.surface for x in words[k:k + m])
+                if len(words[k:k + m]) == m and c in numbers.COUNTERS:
+                    best = (m, c)
+                    break
+            rest = text_after(words, k + (best[0] if best else 0))
+            fraction = best and best[1] == "分" and re.match(r"の[一二三四五六七八九0-9]", rest)
+            if best and not fraction:
+                prev = before + "".join(x.surface for x in words[:i])
+                r = numbers.reading(num, best[1], prev.endswith("月"), bool(re.search(r"[0-9０-９一二三四五六七八九]、$", prev)))
+                if r:
+                    tail = best[1] if best[1] == "パーセント" else ""  # katakana needs no ruby
+                    r = r[:-len(tail)] if tail else r
+                    out.append(f"<ruby>{num}{'' if tail else best[1]}<rt>{r}</rt></ruby>{tail}" + "")
+                    i = k + best[0]
+                    continue
         kana = getattr(w.feature, "kana", None) or ""
         if kana == "*":
             kana = ""
         out.append(ruby_word(w.surface, hira(kana)))
-        if w.white_space:
-            out.append(w.white_space)
-    html = "".join(out)
+        i += 1
+    return "".join(out)
+
+
+def furigana(text):
+    """Ruby html for a sentence; its plain text is always exactly `text` (also spaces)."""
+    words, pos = [], 0
+    for w in tagger(text):
+        at = text.index(w.surface, pos)
+        words.append((at, at + len(w.surface), w))
+        pos = at + len(w.surface)
+    fixed = phrases.find(text)
+    out, pos = "", 0
+    for a, b, r in fixed + [(len(text), len(text), "")]:
+        # analyser words between two fixed spans; a word cut by a span is analysed again on its own
+        inside = [(s, e, w) for s, e, w in words if s >= pos and e <= a]
+        p = pos
+        run = []
+        for s, e, w in inside + [(a, a, None)]:
+            if s > p:
+                if run:
+                    out += rubies(run, text[:pos])
+                    run = []
+                gap = text[p:s]
+                core = gap.strip()
+                lead = gap[:len(gap) - len(gap.lstrip())]
+                out += gap if not core else lead + rubies(list(tagger(core)), text[:p]) + gap[len(lead) + len(core):]
+            if w:
+                run.append(w)
+            p = max(p, e)
+        if run:
+            out += rubies(run, text[:pos])
+        if r:
+            out += ruby_word(text[a:b], r)
+        pos = b
     for pat, rep in POST:
-        html = pat.sub(rep, html)
-    return html
+        out = pat.sub(rep, out)
+    return out
 
 
 READINGS = os.path.join(ROOT, "scripts", "furigana", "readings.json")
-readings = json.load(open(READINGS, encoding="utf-8")) if os.path.exists(READINGS) else {}
+readings = json.load(open(READINGS, encoding="utf-8"))
+
+
+def card_ruby(word, reading):
+    """A vocab word with the reading printed on its card, or None if the two don't line up."""
+    parts = re.findall(r"[一-鿿々]+|[^一-鿿々]+", word)
+    m = re.fullmatch("".join("(.+?)" if KANJI.search(x) else re.escape(hira(x)) for x in parts), reading)
+    if not m:
+        return None
+    got = iter(m.groups())
+    return "".join(f"<ruby>{x}<rt>{next(got)}</rt></ruby>" if KANJI.search(x) else x for x in parts)
+
+
 fmap = json.load(open(MAP, encoding="utf-8"))
 texts = json.load(open(TEXTS, encoding="utf-8"))
 added = changed = 0
 for t in texts:
     if not KANJI.search(t):
         continue
-    html = ruby_word(t, readings[t]) if t in readings else furigana(t)
+    html = (card_ruby(t, readings[t]) if t in readings else None) or furigana(t)
     if t not in fmap:
         added += 1
     elif fmap[t] != html:
