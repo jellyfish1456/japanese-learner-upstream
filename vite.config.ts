@@ -76,11 +76,11 @@ export default defineConfig({
           },
           {
             // 中文 meanings for 🏋️ /gym
-            urlPattern: ({ url }) => url.pathname.includes('/audio/zh/'),
+            urlPattern: ({ url }) => /\/audio\/zh(-de)?\//.test(url.pathname),
             handler: 'CacheFirst',
             options: {
               cacheName: 'zh-audio',
-              expiration: { maxEntries: 4000 },
+              expiration: { maxEntries: 6000 },
               cacheableResponse: { statuses: [200] },
             },
           },

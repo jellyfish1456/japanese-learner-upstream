@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import SpeakButton from "../components/SpeakButton";
+import { ContinueCard, PrevNext } from "../components/ReadingPosition";
+import { getReadState, markRead } from "../lib/lastRead";
 import { findGermanDialogue, getGermanDialogues, type GermanDialogue } from "../data/germanDialogues";
 import { GERMAN_LEVELS } from "../data/germanSections";
 import { voiceForSpeaker } from "../lib/deAudio";
@@ -21,6 +23,11 @@ function DialogueDetail({ d, level }: { d: GermanDialogue; level: string }) {
   const [current, setCurrent] = useState(-1);
   const runId = useRef(0);
   const timer = useRef<number | undefined>(undefined);
+
+  const all = getGermanDialogues(level);
+  const idx = all.findIndex((x) => x.id === d.id);
+  const near = (i: number) => (all[i] ? { id: all[i].id, title: all[i].title, n: i + 1 } : undefined);
+  useEffect(() => markRead(`dlg-de-${level.toLowerCase()}`, d.id), [d.id, level]);
 
   const stop = () => {
     runId.current++;
@@ -68,7 +75,10 @@ function DialogueDetail({ d, level }: { d: GermanDialogue; level: string }) {
     <div className="pb-28">
       <div className="text-center pt-2">
         <div className="text-5xl">{d.emoji}</div>
-        <h2 className="mt-2 text-2xl font-bold text-gray-900 dark:text-gray-50">{d.title}</h2>
+        <h2 className="mt-2 text-2xl font-bold text-gray-900 dark:text-gray-50">
+          {d.title} <span className="text-orange-500 tabular-nums">{idx + 1}</span>
+          <span className="ml-1 text-sm font-medium text-gray-400 tabular-nums">/ {all.length}</span>
+        </h2>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{d.scene}</p>
       </div>
 
@@ -106,6 +116,7 @@ function DialogueDetail({ d, level }: { d: GermanDialogue; level: string }) {
       >
         🗣️ 用短句特訓練這段（看中文說德文）
       </button>
+      <PrevNext prev={near(idx - 1)} next={near(idx + 1)} onGo={(id) => navigate(`/de/dialogue/${level}/${id}`, { replace: true })} />
 
       <div className="fixed bottom-0 inset-x-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur border-t border-gray-200 dark:border-gray-700 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="max-w-2xl mx-auto grid grid-cols-2 gap-3">
@@ -144,6 +155,8 @@ export default function GermanDialoguePage() {
   }
 
   const dialogues = getGermanDialogues(level);
+  const { last, read } = getReadState(`dlg-de-${level.toLowerCase()}`);
+  const lastIdx = dialogues.findIndex((d) => d.id === last);
   return (
     <div className="pb-12">
       <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-50">💬 德文日常對話</h2>
@@ -164,18 +177,21 @@ export default function GermanDialoguePage() {
       </div>
 
       <div className="mt-4 space-y-2">
-        {dialogues.map((d) => (
+        {lastIdx >= 0 && (
+          <ContinueCard title={dialogues[lastIdx].title} n={lastIdx + 1} total={dialogues.length} onClick={() => navigate(`/de/dialogue/${level}/${dialogues[lastIdx].id}`)} />
+        )}
+        {dialogues.map((d, i) => (
           <button
             key={d.id}
             onClick={() => navigate(`/de/dialogue/${level}/${d.id}`)}
-            className="w-full bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center gap-3 text-left tap-active"
+            className={`w-full bg-white dark:bg-gray-800 rounded-xl border ${i === lastIdx ? "border-orange-400" : "border-gray-200 dark:border-gray-700"} px-4 py-3 flex items-center gap-3 text-left tap-active`}
           >
             <span className="text-2xl w-8 text-center">{d.emoji}</span>
             <div className="flex-1 min-w-0">
-              <div className="font-semibold text-gray-900 dark:text-gray-50">{d.title}</div>
+              <div className="font-semibold text-gray-900 dark:text-gray-50">{d.title} <span className="text-orange-500 tabular-nums">{i + 1}</span></div>
               <div className="text-sm text-gray-500 dark:text-gray-400 truncate">{d.scene}</div>
             </div>
-            <span className="text-xs text-gray-400">{d.lines.length} 句</span>
+            <span className="text-xs text-gray-400">{read.has(d.id) && <span className="text-emerald-600 dark:text-emerald-400">✓ </span>}{d.lines.length} 句</span>
           </button>
         ))}
       </div>

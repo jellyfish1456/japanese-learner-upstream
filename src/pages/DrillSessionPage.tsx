@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { findTopic, getDrillLevels, TOPIC_GROUPS, topicGroup, type DrillSentence, type TopicGroup } from "../data/drill";
+import { findTopic, getDrillLevels, TOPIC_GROUPS, topicGroup, topicNumber, type DrillSentence, type TopicGroup } from "../data/drill";
 import CopyButton from "../components/CopyButton";
 import { SentenceStar } from "../components/SentenceTools";
+import { markRead } from "../lib/lastRead";
 import { loadSettings } from "../lib/storage";
 import Furigana from "../components/Furigana";
 import { loadPhraseStars } from "../lib/speakingProgress";
@@ -337,6 +338,13 @@ function Session({ lang, level, topicId, group, mode }: { lang: Lang; level: str
     setIdx((i) => i + 1);
   };
 
+  const found = topicId ? findTopic(lang, topicId) : null;
+  const foundLevel = found && getDrillLevels(lang).find((l) => l.level === found.level);
+  const foundName = found?.level;
+  useEffect(() => {
+    if (topicId && foundName) markRead(`drill-${lang}-${foundName}`, topicId);
+  }, [lang, topicId, foundName]);
+
   const topicTitle = topicId === `star-${lang}`
     ? "⭐ 我的星號句子"
     : topicId?.startsWith("note-star-")
@@ -346,7 +354,7 @@ function Session({ lang, level, topicId, group, mode }: { lang: Lang; level: str
     : topicId?.startsWith("dvx-") && topicId.endsWith("*")
     ? `${level} 單字例句`
     : topicId
-    ? findTopic(lang, topicId)?.topic.title
+    ? [found?.topic.title, foundLevel && topicNumber(foundLevel, topicId)].filter(Boolean).join(" ")
     : group
     ? TOPIC_GROUPS.find((g) => g.id === group)?.label
     : null;

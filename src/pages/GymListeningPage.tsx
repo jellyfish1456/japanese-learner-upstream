@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import Furigana from "../components/Furigana";
 import { getDrillLevels, topicGroup } from "../data/drill";
 import { SCENES, sceneTopicId } from "../data/scenePhrases";
 import { starredSentences } from "../data/starPool";
-import { buildTrack, itemAt, type GymMode, type GymSentence, type GymTrack } from "../lib/gymTrack";
+import { buildTrack, itemAt, type GymLang, type GymMode, type GymSentence, type GymTrack } from "../lib/gymTrack";
+import { useLanguage } from "../lib/language";
 import { isSentenceStarred, toggleSentenceStar } from "../lib/sentenceStars";
 import { stopSpeaking } from "../lib/speech";
 import { recordAction } from "../lib/streak";
 
-const PREF_KEY = "jp-learner:gym";
+const prefKey = (lang: GymLang) => (lang === "ja" ? "jp-learner:gym" : "jp-learner:gym-de");
 
 interface Prefs {
   source: string;
@@ -17,22 +19,23 @@ interface Prefs {
   rate: number;
 }
 
-const MODES: { id: GymMode; label: string; desc: string }[] = [
-  { id: "listen", label: "🎧 輕鬆聽", desc: "日文 → 中文 → 日文（跑步、飛輪）" },
-  { id: "recall", label: "🧠 先想再聽", desc: "中文 → 留時間想 → 日文兩次（重訓組間）" },
-  { id: "shadow", label: "🗣️ 跟著唸", desc: "中文 → 日文 → 留時間跟唸，兩次" },
+const NAME: Record<GymLang, string> = { ja: "日文", de: "德文" };
+const modes = (l: string): { id: GymMode; label: string; desc: string }[] => [
+  { id: "listen", label: "🎧 輕鬆聽", desc: `${l} → 中文 → ${l}（跑步、飛輪）` },
+  { id: "recall", label: "🧠 先想再聽", desc: `中文 → 留時間想 → ${l}兩次（重訓組間）` },
+  { id: "shadow", label: "🗣️ 跟著唸", desc: `中文 → ${l} → 留時間跟唸，兩次` },
 ];
 const MINUTES = [10, 20, 30, 45];
 const RATES = [0.8, 0.9, 1, 1.15];
-const LEVELS = ["N5", "N4", "N3"];
+const LEVELS: Record<GymLang, string[]> = { ja: ["N5", "N4", "N3"], de: ["A1", "A2", "B1"] };
 
-function loadPrefs(): Prefs {
+function loadPrefs(lang: GymLang): Prefs {
   const d: Prefs = { source: "scenes", mode: "listen", minutes: 20, rate: 0.9 };
   try {
-    const v = JSON.parse(localStorage.getItem(PREF_KEY) ?? "{}") as Partial<Prefs>;
+    const v = JSON.parse(localStorage.getItem(prefKey(lang)) ?? "{}") as Partial<Prefs>;
     return {
       source: typeof v.source === "string" ? v.source : d.source,
-      mode: MODES.some((m) => m.id === v.mode) ? v.mode! : d.mode,
+      mode: modes("").some((m) => m.id === v.mode) ? v.mode! : d.mode,
       minutes: MINUTES.includes(v.minutes ?? 0) ? v.minutes! : d.minutes,
       rate: RATES.includes(v.rate ?? 0) ? v.rate! : d.rate,
     };
@@ -51,11 +54,11 @@ function shuffle<T>(a: T[]): T[] {
 }
 
 /** Topics in random order (a different set every workout), lines inside a topic in their own order. */
-function sentencesFor(source: string): GymSentence[] {
-  if (source === "stars") return shuffle(starredSentences("ja"));
-  const topics = getDrillLevels("ja").flatMap((l) => l.topics.map((t) => ({ t, level: l.level, group: topicGroup(t.id) })));
+function sentencesFor(lang: GymLang, source: string): GymSentence[] {
+  if (source === "stars") return shuffle(starredSentences(lang));
+  const topics = getDrillLevels(lang).flatMap((l) => l.topics.map((t) => ({ t, level: l.level, group: topicGroup(t.id) })));
   const pick = topics.filter(({ t, level, group }) =>
-    source === "scenes" ? group === "scene" : source === "speak" ? group === "speak" : source.startsWith("dlg-") ? group === "dialogue" && level === source.slice(4) : t.id === source,
+    source === "scenes" ? group === "scene" : source === "speak" || source === "life" ? group === source : source.startsWith("dlg-") ? group === "dialogue" && level === source.slice(4) : t.id === source,
   );
   return shuffle(pick).flatMap((x) => x.t.sentences);
 }
@@ -66,7 +69,15 @@ const chip = (on: boolean) =>
 
 /** 🏋️ 健身聽力: pick once, then no need to touch or look at the phone (one long track, see lib/gymTrack). */
 export default function GymListeningPage() {
-  const [prefs, setPrefs] = useState(loadPrefs);
+  const appLang = useLanguage();
+  const [params, setParams] = useSearchParams();
+  const p = params.get("lang");
+  const lang: GymLang = p === "de" || p === "ja" ? p : appLang;
+  return <Gym key={lang} lang={lang} setLang={(l) => setParams({ lang: l }, { replace: true })} />;
+}
+
+function Gym({ lang, setLang }: { lang: GymLang; setLang: (l: GymLang) => void }) {
+  const [prefs, setPrefs] = useState(() => loadPrefs(lang));
   const [progress, setProgress] = useState<number | null>(null);
   const [err, setErr] = useState("");
   const [track, setTrack] = useState<(GymTrack & { url: string }) | null>(null);
@@ -82,14 +93,14 @@ export default function GymListeningPage() {
     const next = { ...prefs, ...p };
     setPrefs(next);
     try {
-      localStorage.setItem(PREF_KEY, JSON.stringify(next));
+      localStorage.setItem(prefKey(lang), JSON.stringify(next));
     } catch {
       /* ignore */
     }
   };
   const setRate = (rate: number) => set({ rate });
 
-  const stars = starredSentences("ja").length;
+  const stars = starredSentences(lang).length;
   // a remembered ⭐ choice is useless once every star is gone
   const source = prefs.source === "stars" && !stars ? "scenes" : prefs.source;
 
@@ -100,7 +111,7 @@ export default function GymListeningPage() {
     const ctl = new AbortController();
     abort.current = ctl;
     try {
-      const t = await buildTrack(sentencesFor(source), prefs.mode, prefs.minutes * 60 * prefs.rate, setProgress, ctl.signal);
+      const t = await buildTrack(lang, sentencesFor(lang, source), prefs.mode, prefs.minutes * 60 * prefs.rate, setProgress, ctl.signal);
       setTrack({ ...t, url: URL.createObjectURL(t.blob) });
     } catch (e) {
       if (!ctl.signal.aborted) setErr((e as Error).message === "empty" ? "這個內容沒有錄音，換一個試試" : "下載失敗，檢查網路再按一次");
@@ -109,12 +120,13 @@ export default function GymListeningPage() {
     }
   };
 
-  if (track) return <Player track={track} rate={prefs.rate} setRate={setRate} onBack={() => setTrack(null)} />;
+  if (track) return <Player lang={lang} track={track} rate={prefs.rate} setRate={setRate} onBack={() => setTrack(null)} />;
 
   const sources = [
     { id: "scenes", label: "🎬 全部場景" },
     { id: "speak", label: "🎙️ 口說情境" },
-    ...LEVELS.map((l) => ({ id: `dlg-${l}`, label: `💬 ${l} 對話` })),
+    ...(lang === "de" ? [{ id: "life", label: "🌱 生活短句" }] : []),
+    ...LEVELS[lang].map((l) => ({ id: `dlg-${l}`, label: `💬 ${l} 對話` })),
     ...(stars ? [{ id: "stars", label: `⭐ 我的星號 ${stars}` }] : []),
   ];
   const oneScene = sources.some((s) => s.id === source) ? "" : source;
@@ -122,7 +134,19 @@ export default function GymListeningPage() {
   return (
     <div className="pb-12">
       <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-50">🏋️ 健身聽力</h2>
-      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">選好按一次，手機鎖屏放口袋就能一直聽。</p>
+      <div className="mt-3 flex gap-1.5">
+        {(["ja", "de"] as const).map((l) => (
+          <button
+            key={l}
+            onClick={() => setLang(l)}
+            aria-pressed={lang === l}
+            className={`flex-1 py-2 rounded-lg text-sm font-bold tap-active ${lang === l ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300"}`}
+          >
+            {l === "ja" ? "🇯🇵" : "🇩🇪"} {NAME[l]}
+          </button>
+        ))}
+      </div>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">選好按一次，手機鎖屏放口袋就能一直聽。</p>
 
       <h3 className="mt-5 mb-2 font-bold text-gray-900 dark:text-gray-50">聽什麼</h3>
       <div className="grid grid-cols-2 gap-2">
@@ -140,7 +164,7 @@ export default function GymListeningPage() {
       >
         <option value="">或只聽一個場景⋯</option>
         {SCENES.map((s) => (
-          <option key={s.id} value={sceneTopicId("ja", s.id)}>
+          <option key={s.id} value={sceneTopicId(lang, s.id)}>
             {s.emoji} {s.title}
           </option>
         ))}
@@ -148,7 +172,7 @@ export default function GymListeningPage() {
 
       <h3 className="mt-5 mb-2 font-bold text-gray-900 dark:text-gray-50">怎麼聽</h3>
       <div className="space-y-2">
-        {MODES.map((m) => (
+        {modes(NAME[lang]).map((m) => (
           <button key={m.id} onClick={() => set({ mode: m.id })} aria-pressed={prefs.mode === m.id} className={`w-full px-4 py-3 text-left ${chip(prefs.mode === m.id)}`}>
             {m.label}
             <span className="block text-xs font-normal opacity-80">{m.desc}</span>
@@ -174,7 +198,7 @@ export default function GymListeningPage() {
   );
 }
 
-function Player({ track, rate, setRate, onBack }: { track: GymTrack & { url: string }; rate: number; setRate: (r: number) => void; onBack: () => void }) {
+function Player({ lang, track, rate, setRate, onBack }: { lang: GymLang; track: GymTrack & { url: string }; rate: number; setRate: (r: number) => void; onBack: () => void }) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const [i, setI] = useState(0);
   const [sec, setSec] = useState(0);
@@ -236,7 +260,7 @@ function Player({ track, rate, setRate, onBack }: { track: GymTrack & { url: str
       navigator.mediaSession.metadata = new MediaMetadata({ title: item.text, artist: item.zh, album: "🏋️ 健身聽力" });
   }, [item]);
 
-  const starred = isSentenceStarred("ja", item.text);
+  const starred = isSentenceStarred(lang, item.text);
   return (
     <div className="pb-12 text-center">
       <audio
@@ -269,8 +293,8 @@ function Player({ track, rate, setRate, onBack }: { track: GymTrack & { url: str
       </div>
 
       <div className="mt-6 min-h-[12rem] flex flex-col items-center justify-center rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-5">
-        <div className="text-3xl leading-relaxed font-serif font-semibold text-gray-900 dark:text-gray-50">
-          <Furigana text={item.text} />
+        <div className={`text-3xl leading-relaxed font-semibold text-gray-900 dark:text-gray-50 ${lang === "ja" ? "font-serif" : ""}`}>
+          {lang === "ja" ? <Furigana text={item.text} /> : item.text}
         </div>
         <div className="mt-3 text-lg text-gray-500 dark:text-gray-400">{item.zh}</div>
       </div>
@@ -293,7 +317,7 @@ function Player({ track, rate, setRate, onBack }: { track: GymTrack & { url: str
 
       <button
         onClick={() => {
-          toggleSentenceStar("ja", item.text);
+          toggleSentenceStar(lang, item.text);
           setStarTick((n) => n + 1);
         }}
         className={`mt-6 w-full py-4 rounded-2xl text-lg font-bold tap-active ${starred ? "bg-amber-400 text-gray-900" : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200"}`}

@@ -210,6 +210,17 @@ export function topicGroup(topicId: string): TopicGroup {
   return "dialogue";
 }
 
+/**
+ * A topic's number in its group (「約朋友出去 10」, same number as in the 日常對話 list). Null for
+ * titles that carry their own number (文法句型 3, 單字例句 2) and for 我的筆記.
+ */
+export function topicNumber(level: DrillLevel, topicId: string): number | null {
+  const g = topicGroup(topicId);
+  if (g === "grammar" || g === "vocab" || topicId.startsWith("note-")) return null;
+  const i = level.topics.filter((t) => topicGroup(t.id) === g && !t.id.startsWith("note-")).findIndex((t) => t.id === topicId);
+  return i < 0 ? null : i + 1;
+}
+
 /** 🎬 場景短句 as their own first level「場景」. */
 function sceneLevel(lang: Lang): DrillLevel {
   const l = lang;

@@ -1,7 +1,7 @@
 """Generate neural-voice MP3s for scripts/{lang}-audio/jobs.json into public/audio/{lang}/.
 
 Requires: pip install edge-tts ; ffmpeg on PATH.
-Usage: python3 scripts/de-audio/generate.py [de|ja|zh]   (default de; skips files that already exist)
+Usage: python3 scripts/de-audio/generate.py [de|ja|zh|zh-de]   (default de; skips files that already exist)
 """
 import asyncio
 import json
@@ -18,8 +18,8 @@ OUT = os.path.join(ROOT, "public", "audio", LANG)
 JOBS = os.path.join(ROOT, "scripts", f"{LANG}-audio", "jobs.json")
 CONCURRENCY = 8
 # Japanese clips are short and numerous: 24 kbps mono keeps the repo small and still sounds clean.
-# ja + zh must share one format (24 kHz, 24 kbps mono): /gym joins their frames into one track.
-BITRATE = "32k" if LANG == "de" else "24k"
+# /gym joins clips into one track, so each pair shares a format: ja + zh = 24 kbps, de + zh-de = 32 kbps.
+BITRATE = "32k" if LANG in ("de", "zh-de") else "24k"
 
 
 # What text each existing clip was spoken from: a clip is regenerated when the job's text

@@ -130,7 +130,7 @@ export default function JapaneseHomePage() {
         </div>
       )}
 
-      <GymEntry />
+      <GymEntry lang="ja" />
 
       {/* 每日練習 */}
       <div className="mt-8">

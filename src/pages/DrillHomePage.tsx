@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getDrillLevels, TOPIC_GROUPS, topicGroup, type TopicGroup } from "../data/drill";
+import { getDrillLevels, TOPIC_GROUPS, topicGroup, topicNumber, type TopicGroup } from "../data/drill";
+import { getReadState } from "../lib/lastRead";
 import { LANG_META, useLanguage } from "../lib/language";
 import { MASTERED_BOX, isDue, loadDailyCount, loadDrill, loadDrillMode, saveDrillMode, today, type DrillMode } from "../lib/drillProgress";
 import { canRecognize } from "../lib/speech";
@@ -48,6 +49,15 @@ export default function DrillHomePage() {
   const activeGroup = groups.some((g) => g.id === group) ? group : null;
   const groupTopics = activeGroup ? level.topics.filter((t) => topicGroup(t.id) === activeGroup) : level.topics;
   const visibleTopics = showAll ? groupTopics : groupTopics.slice(0, 15);
+
+  const lastTopic = level.topics.find((t) => t.id === getReadState(`drill-${lang}-${level.level}`).last);
+  // the number stays visible when a long title is cut off
+  const numbered = (t: { id: string; title: string }) => (
+    <span className="flex gap-1.5">
+      <span className="truncate">{t.title}</span>
+      <span className="flex-shrink-0 text-orange-500 tabular-nums">{topicNumber(level, t.id)}</span>
+    </span>
+  );
 
   const pickLevel = (l: string) => {
     setLevelPick(l);
@@ -178,6 +188,21 @@ export default function DrillHomePage() {
           ▶️ 只練「{groups.find((g) => g.id === activeGroup)?.label}」10 句
         </button>
       )}
+      {lastTopic && (
+        <button
+          onClick={() => start(lastTopic.id)}
+          className="mb-2 w-full rounded-xl bg-orange-50 dark:bg-orange-900/20 border border-orange-300 dark:border-orange-700 px-4 py-3 flex items-center gap-3 text-left tap-active"
+        >
+          <span className="text-2xl w-8 text-center">📍</span>
+          <span className="flex-1 min-w-0">
+            <span className="block text-xs text-orange-600 dark:text-orange-400">
+              上次練到（{lastTopic.sentences.filter((s) => cards[s.id]).length}/{lastTopic.sentences.length} 句）
+            </span>
+            <span className="block font-bold text-gray-900 dark:text-gray-50">{numbered(lastTopic)}</span>
+          </span>
+          <span className="text-sm font-bold text-orange-600 dark:text-orange-400">繼續 ›</span>
+        </button>
+      )}
       <div className="space-y-2">
         {visibleTopics.map((t) => {
           const n = t.sentences.length;
@@ -191,7 +216,7 @@ export default function DrillHomePage() {
             >
               <span className="text-2xl w-8 text-center">{t.emoji}</span>
               <div className="flex-1 min-w-0">
-                <div className="font-semibold text-gray-900 dark:text-gray-50 truncate">{t.title}</div>
+                <div className="font-semibold text-gray-900 dark:text-gray-50">{numbered(t)}</div>
                 <div className="mt-1 h-1 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden flex">
                   <div className="h-full bg-emerald-500" style={{ width: `${(m / n) * 100}%` }} />
                   <div className="h-full bg-blue-300 dark:bg-blue-700" style={{ width: `${((l - m) / n) * 100}%` }} />

@@ -1,6 +1,8 @@
-import { useState, useCallback } from "react";
-import { useParams } from "react-router-dom";
-import { useDialogueById } from "../hooks/useDialogues";
+import { useState, useCallback, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { PrevNext } from "../components/ReadingPosition";
+import { markRead } from "../lib/lastRead";
+import { useDialogueById, useDialoguesByLevel } from "../hooks/useDialogues";
 import SpeakButton from "../components/SpeakButton";
 import RubyText from "../components/RubyText";
 
@@ -117,6 +119,16 @@ export default function DialoguePage() {
   const upperLevel = (level ?? "").toUpperCase();
   const dialogue = useDialogueById(upperLevel, dialogueId ?? "");
 
+  const navigate = useNavigate();
+  const all = useDialoguesByLevel(upperLevel);
+  const idx = all.findIndex((d) => d.id === dialogueId);
+  const near = (i: number) => (all[i] ? { id: all[i].id, title: all[i].title, n: i + 1 } : undefined);
+
+  const found = !!dialogue;
+  useEffect(() => {
+    if (found && dialogueId) markRead(`dlg-${upperLevel.toLowerCase()}`, dialogueId);
+  }, [found, dialogueId, upperLevel]);
+
   const colors = levelColors[upperLevel] ?? levelColors["N5"];
 
   if (!dialogue) {
@@ -137,7 +149,8 @@ export default function DialoguePage() {
             {upperLevel}
           </span>
           <h2 className="text-xl font-bold text-gray-900 dark:text-gray-50">
-            {dialogue.title}
+            {dialogue.title} <span className="text-orange-500 tabular-nums">{idx + 1}</span>
+            <span className="ml-1 text-sm font-medium text-gray-400 tabular-nums">/ {all.length}</span>
           </h2>
         </div>
         <p className="text-sm text-gray-400 dark:text-gray-500 font-medium mb-2">
@@ -183,6 +196,8 @@ export default function DialoguePage() {
           </p>
         </div>
       )}
+
+      <PrevNext prev={near(idx - 1)} next={near(idx + 1)} onGo={(id) => navigate(`/dialogue/${level}/${id}`, { replace: true })} />
     </div>
   );
 }
