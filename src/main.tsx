@@ -5,6 +5,8 @@ import './index.css'
 import App from './App.tsx'
 
 registerSW({ immediate: true })
+// clips re-recorded on 2026-12-13 kept their file names: drop the cache that still holds the old readings
+if ('caches' in window) void caches.delete('ja-audio').catch(() => {})
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

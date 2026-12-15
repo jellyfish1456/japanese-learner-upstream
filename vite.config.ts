@@ -75,10 +75,21 @@ export default defineConfig({
             },
           },
           {
+            // 中文 meanings for 🏋️ /gym
+            urlPattern: ({ url }) => url.pathname.includes('/audio/zh/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'zh-audio',
+              expiration: { maxEntries: 4000 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
             urlPattern: ({ url }) => url.pathname.includes('/audio/ja/'),
             handler: 'CacheFirst',
             options: {
-              cacheName: 'ja-audio',
+              // bump the name (and delete the old one in main.tsx) when clips are re-recorded under the same file name
+              cacheName: 'ja-audio-v2',
               expiration: { maxEntries: 4000 },
               rangeRequests: true,
               cacheableResponse: { statuses: [200] },

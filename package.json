@@ -16,6 +16,8 @@
     "audio:generate": "python3 scripts/de-audio/generate.py",
     "audio:ja:collect": "vite build --ssr scripts/ja-audio/collect.ts --outDir node_modules/.ja-audio --emptyOutDir --logLevel error && node node_modules/.ja-audio/collect.js",
     "audio:ja:generate": "python3 scripts/de-audio/generate.py ja",
+    "audio:zh:collect": "vite build --ssr scripts/zh-audio/collect.ts --outDir node_modules/.zh-audio --emptyOutDir --logLevel error && node node_modules/.zh-audio/collect.js",
+    "audio:zh:generate": "python3 scripts/de-audio/generate.py zh",
     "furigana": "vite build --ssr scripts/furigana/collect.ts --outDir node_modules/.furigana --emptyOutDir --logLevel error && node node_modules/.furigana/collect.js && python3 scripts/furigana/generate.py"
   },
   "dependencies": {

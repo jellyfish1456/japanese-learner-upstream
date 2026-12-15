@@ -8,6 +8,7 @@ import FilterBar from "../components/FilterBar";
 import { loadReviewList } from "../lib/storage";
 import StreakBar from "../components/StreakBar";
 import DailyGrammar from "../components/DailyGrammar";
+import GymEntry from "../components/GymEntry";
 import ScenesEntry from "../components/ScenesEntry";
 import StarsEntry from "../components/StarsEntry";
 
@@ -128,6 +129,8 @@ export default function JapaneseHomePage() {
           ))}
         </div>
       )}
+
+      <GymEntry />
 
       {/* 每日練習 */}
       <div className="mt-8">
