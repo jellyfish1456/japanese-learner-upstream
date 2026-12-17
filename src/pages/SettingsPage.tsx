@@ -3,7 +3,7 @@ import { useSettings } from "../hooks/useSettings";
 
 declare const __BUILD_TIME__: string;
 
-const APP_VERSION = "CH20261217-3";
+const APP_VERSION = "CH20261218-1";
 const HAS_CAPTION_PROXY = Boolean(import.meta.env.VITE_CAPTION_PROXY_URL);
 
 function formatBuildTime(iso: string): string {
@@ -26,7 +26,7 @@ function ToggleSwitch({ checked, onChange }: { checked: boolean; onChange: () =>
       role="switch"
       aria-checked={checked}
       onClick={onChange}
-      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+      className={`relative ml-3 flex-shrink-0 inline-flex h-6 w-11 items-center rounded-full transition-colors ${
         checked ? "bg-blue-500" : "bg-gray-300 dark:bg-gray-600"
       }`}
     >
@@ -148,6 +148,17 @@ export default function SettingsPage() {
           <ToggleSwitch
             checked={settings.showGenderButton}
             onChange={() => updateSettings({ showGenderButton: !settings.showGenderButton })}
+          />
+        </div>
+
+        <div className="flex items-center justify-between py-4 px-4 bg-white dark:bg-gray-800 border border-t-0 border-gray-200 dark:border-gray-700">
+          <div>
+            <div className="font-medium text-gray-900 dark:text-gray-50">Ｄ／Ｊ 日德對照按鈕</div>
+            <div className="text-sm text-gray-500 dark:text-gray-400">日文句子旁邊有 D：看德文；德文句子旁邊有 J：看日文</div>
+          </div>
+          <ToggleSwitch
+            checked={settings.showTransButton}
+            onChange={() => updateSettings({ showTransButton: !settings.showTransButton })}
           />
         </div>
 

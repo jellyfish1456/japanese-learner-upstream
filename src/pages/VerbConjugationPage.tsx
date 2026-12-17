@@ -40,7 +40,7 @@ function VerbDetailCard({ verb, onClose }: { verb: ConjugatedVerb; onClose: () =
                   <td className="py-3 px-2 font-bold text-gray-900 dark:text-gray-50 text-base">
                     <div className="flex items-center gap-1.5 has-ruby">
                       <RubyText text={verb.forms[form.key]} />
-                      <SpeakButton text={verb.forms[form.key]} />
+                      <SpeakButton text={verb.forms[form.key]} noTrans={form.key !== "dict"} />
                     </div>
                   </td>
                   <td className="py-3 px-4 text-gray-400 dark:text-gray-500 text-xs leading-snug">
@@ -106,7 +106,7 @@ function GroupPanel({ group }: { group: VerbGroup }) {
                         className="px-2 py-3 text-center text-sm text-gray-700 dark:text-gray-200 whitespace-nowrap">
                       <div className="has-ruby flex items-center justify-center gap-1">
                         <RubyText text={rule.forms[f.key]} />
-                        <SpeakButton text={rule.forms[f.key]} className="opacity-50" />
+                        <SpeakButton text={rule.forms[f.key]} noTrans={f.key !== "dict"} className="opacity-50" />
                       </div>
                     </td>
                   ))}

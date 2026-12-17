@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { findTopic, getDrillLevels, TOPIC_GROUPS, topicGroup, topicNumber, type DrillSentence, type TopicGroup } from "../data/drill";
 import CopyButton from "../components/CopyButton";
 import GenderButton from "../components/GenderButton";
+import TransButton from "../components/TransButton";
 import { SentenceStar } from "../components/SentenceTools";
 import { markRead } from "../lib/lastRead";
 import { loadSettings } from "../lib/storage";
@@ -276,6 +277,7 @@ function DrillCard({
             <SpeakerIcon />
           </button>
           {lang === "de" && <GenderButton text={s.text} />}
+          <TransButton text={s.text} lang={lang} />
           <CopyButton text={s.text} className="p-2" />
           {loadSettings().showStarButton && <SentenceStar text={s.text} lang={lang} />}
           <button onClick={() => play(0.6)} className="p-2 rounded-full text-gray-400 tap-active text-sm" aria-label="慢速">
@@ -384,6 +386,7 @@ function Session({ lang, level, topicId, group, mode }: { lang: Lang; level: str
                     <p className="text-sm text-gray-500 dark:text-gray-400">{s.zh}</p>
                   </div>
                   {lang === "de" && <GenderButton text={s.text} />}
+                  <TransButton text={s.text} lang={lang} />
                   <CopyButton text={s.text} />
                   {loadSettings().showStarButton && <SentenceStar text={s.text} lang={lang} />}
                   <button onClick={() => speak(s.text, lang)} className="p-2 text-blue-500 tap-active" aria-label="播放">

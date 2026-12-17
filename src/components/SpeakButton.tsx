@@ -2,6 +2,7 @@ import { useState } from "react";
 import { speak, speakLive, type SpeechLang } from "../lib/speech";
 import CopyButton from "./CopyButton";
 import GenderButton from "./GenderButton";
+import TransButton from "./TransButton";
 import FollowSayButton from "./FollowSayButton";
 import { EyeButton, SentenceStar } from "./SentenceTools";
 import { useHideGerman } from "../lib/hideGerman";
@@ -20,11 +21,13 @@ interface SpeakButtonProps {
   noStar?: boolean;
   /** answers the learner has just worked for: 一鍵遮住所有德文 leaves them open */
   keepShown?: boolean;
+  /** the other language already stands beside it (日德並排) → no D / J */
+  noTrans?: boolean;
   /** 👁️ also for a live text (AI chat messages) */
   liveEye?: boolean;
 }
 
-export default function SpeakButton({ text, className, rateOverride, lang = "ja", live = false, tools = true, noStar = false, keepShown = false, liveEye = false }: SpeakButtonProps) {
+export default function SpeakButton({ text, className, rateOverride, lang = "ja", live = false, tools = true, noStar = false, keepShown = false, noTrans = false, liveEye = false }: SpeakButtonProps) {
   const [speaking, setSpeaking] = useState(false);
   const settings = loadSettings();
   const hideAll = useHideGerman() && lang === "de" && !keepShown;
@@ -60,6 +63,7 @@ export default function SpeakButton({ text, className, rateOverride, lang = "ja"
       {tools && !live && settings.showFollowSay && <FollowSayButton text={text} lang={lang} />}
       {tools && (!live || liveEye) && (settings.showEyeButton || hideAll) && <EyeButton text={text} lang={lang} keepShown={keepShown} />}
       {lang === "de" && <GenderButton text={text} />}
+      {!live && !noTrans && <TransButton text={text} lang={lang} />}
       <CopyButton text={text} />
       {tools && !noStar && !live && settings.showStarButton && <SentenceStar text={text} lang={lang} />}
     </span>

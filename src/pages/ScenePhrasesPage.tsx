@@ -104,7 +104,7 @@ export default function ScenePhrasesPage() {
                   {l === "ja" ? <Furigana text={p.ja} /> : p.de}
                 </div>
                 <span className="ml-auto inline-flex items-center">
-                  <SpeakButton text={l === "ja" ? p.ja : p.de} lang={l} />
+                  <SpeakButton text={l === "ja" ? p.ja : p.de} lang={l} noTrans={show === "both"} />
                 </span>
               </div>
             ))}

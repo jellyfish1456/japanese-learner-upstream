@@ -1,5 +1,6 @@
 import CopyButton from "../components/CopyButton";
 import GenderButton from "../components/GenderButton";
+import TransButton from "../components/TransButton";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getDrillLevels } from "../data/drill";
@@ -145,6 +146,7 @@ export default function GermanListeningPage() {
           <div className="mt-4 flex items-center justify-center gap-1 text-lg font-semibold text-gray-900 dark:text-gray-50">
             {q.de}
             <GenderButton text={q.de} />
+            <TransButton text={q.de} lang="de" />
             <CopyButton text={q.de} />
           </div>
         )}

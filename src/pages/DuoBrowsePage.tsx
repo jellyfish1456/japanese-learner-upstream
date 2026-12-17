@@ -64,7 +64,7 @@ function Blocks() {
             <Zone lang="de">
               <div className="flex items-start gap-1">
                 <SegLine segs={it.de} lang="de" />
-                <SpeakButton text={deText(it.de)} lang="de" noStar />
+                <SpeakButton text={deText(it.de)} lang="de" noStar noTrans />
               </div>
               <div className="mt-1.5">
                 <GermanHelp text={deText(it.de)} segs={it.de} />
@@ -73,7 +73,7 @@ function Blocks() {
             <Zone lang="ja">
               <div className="flex items-start gap-1">
                 <SegLine segs={it.ja} lang="ja" />
-                <SpeakButton text={jaText(it.ja)} lang="ja" noStar />
+                <SpeakButton text={jaText(it.ja)} lang="ja" noStar noTrans />
               </div>
             </Zone>
             {it.note && <div className="text-sm text-gray-700 dark:text-gray-200">💡 {it.note}</div>}
@@ -104,7 +104,7 @@ function Radar() {
             <div className="mt-1 grid grid-cols-2 gap-2">
               <Zone lang="de">
                 <div className="flex items-center gap-1 font-bold text-lg">
-                  {f.de} <SpeakButton text={f.de} lang="de" noStar />
+                  {f.de} <SpeakButton text={f.de} lang="de" noStar noTrans />
                 </div>
                 <div className="text-sm font-sans">{f.deMean}</div>
                 <div className="mt-1">
@@ -113,7 +113,7 @@ function Radar() {
               </Zone>
               <Zone lang="ja">
                 <div className="flex items-center gap-1 font-bold text-lg">
-                  {f.ja} <SpeakButton text={f.ja} lang="ja" noStar />
+                  {f.ja} <SpeakButton text={f.ja} lang="ja" noStar noTrans />
                 </div>
                 <div className="text-sm font-sans">{f.jaMean}</div>
               </Zone>
@@ -157,7 +157,7 @@ function Polite() {
               </div>
               <Zone lang="de">
                 <div className="flex flex-wrap items-center gap-1 text-lg">
-                  {de} <SpeakButton text={de} lang="de" noStar />
+                  {de} <SpeakButton text={de} lang="de" noStar noTrans />
                 </div>
                 <div className="mt-1">
                   <GermanHelp text={de} />
@@ -165,7 +165,7 @@ function Polite() {
               </Zone>
               <Zone lang="ja">
                 <div className="flex flex-wrap items-center gap-1 text-lg">
-                  <Furigana text={ja} /> <SpeakButton text={ja} lang="ja" noStar />
+                  <Furigana text={ja} /> <SpeakButton text={ja} lang="ja" noStar noTrans />
                 </div>
               </Zone>
             </div>

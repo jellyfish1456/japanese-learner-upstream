@@ -17,6 +17,7 @@ describe("useSettings", () => {
       showEyeButton: true,
       showStarButton: true,
       showGenderButton: true,
+      showTransButton: true,
     });
   });
 

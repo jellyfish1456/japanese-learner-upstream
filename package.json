@@ -18,7 +18,9 @@
     "audio:ja:generate": "python3 scripts/de-audio/generate.py ja",
     "audio:zh:collect": "vite build --ssr scripts/zh-audio/collect.ts --outDir node_modules/.zh-audio --emptyOutDir --logLevel error && node node_modules/.zh-audio/collect.js",
     "audio:zh:generate": "python3 scripts/de-audio/generate.py zh && python3 scripts/de-audio/generate.py zh-de",
-    "furigana": "vite build --ssr scripts/furigana/collect.ts --outDir node_modules/.furigana --emptyOutDir --logLevel error && node node_modules/.furigana/collect.js && python3 scripts/furigana/generate.py"
+    "furigana": "vite build --ssr scripts/furigana/collect.ts --outDir node_modules/.furigana --emptyOutDir --logLevel error && node node_modules/.furigana/collect.js && python3 scripts/furigana/generate.py",
+    "trans:missing": "vite build --ssr scripts/trans/missing.ts --outDir node_modules/.trans --emptyOutDir --logLevel error && node node_modules/.trans/missing.js",
+    "trans:furigana": "python3 scripts/trans/furigana.py"
   },
   "dependencies": {
     "@mlc-ai/web-llm": "^0.2.89",

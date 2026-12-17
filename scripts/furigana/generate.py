@@ -162,17 +162,18 @@ def card_ruby(word, reading):
     return "".join(f"<ruby>{x}<rt>{next(got)}</rt></ruby>" if KANJI.search(x) else x for x in parts)
 
 
-fmap = json.load(open(MAP, encoding="utf-8"))
-texts = json.load(open(TEXTS, encoding="utf-8"))
-added = changed = 0
-for t in texts:
-    if not KANJI.search(t):
-        continue
-    html = (card_ruby(t, readings[t]) if t in readings else None) or furigana(t)
-    if t not in fmap:
-        added += 1
-    elif fmap[t] != html:
-        changed += 1
-    fmap[t] = html
-json.dump(fmap, open(MAP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-print(f"added {added}, updated {changed}; map now {len(fmap)}")
+if __name__ == "__main__":
+    fmap = json.load(open(MAP, encoding="utf-8"))
+    texts = json.load(open(TEXTS, encoding="utf-8"))
+    added = changed = 0
+    for t in texts:
+        if not KANJI.search(t):
+            continue
+        html = (card_ruby(t, readings[t]) if t in readings else None) or furigana(t)
+        if t not in fmap:
+            added += 1
+        elif fmap[t] != html:
+            changed += 1
+        fmap[t] = html
+    json.dump(fmap, open(MAP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"added {added}, updated {changed}; map now {len(fmap)}")

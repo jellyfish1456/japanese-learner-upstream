@@ -36,6 +36,8 @@ export interface AppSettings {
   showStarButton: boolean;
   /** ❗ der/die/das of every noun, next to every German 🔊 */
   showGenderButton: boolean;
+  /** D / J: the German of a Japanese sentence, the Japanese of a German one */
+  showTransButton: boolean;
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -46,6 +48,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   showEyeButton: true,
   showStarButton: true,
   showGenderButton: true,
+  showTransButton: true,
 };
 
 export function loadSettings(): AppSettings {

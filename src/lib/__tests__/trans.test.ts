@@ -1,0 +1,26 @@
+import { describe, expect, it } from "vitest";
+import { collectTexts } from "../../../scripts/trans/texts";
+import deJa from "../../data/trans/de-ja.json";
+import jaDe from "../../data/trans/ja-de.json";
+import { transKey, transParts, transPlain } from "../trans";
+
+describe("D / J translations", () => {
+  it("ignores punctuation, block marks and reading marks in the key", () => {
+    expect(transKey("ja", "【明日《あした》】、|行きます。")).toBe("明日行きます");
+    expect(transKey("de", "Wie geht's, |Anna?")).toBe("Wie geht's Anna");
+  });
+  it("reads the [漢字|かな] marks", () => {
+    expect(transPlain("[私|わたし]は[猫|ねこ]が")).toBe("私は猫が");
+    expect(transParts("お[茶|ちゃ]を")).toEqual([{ text: "お" }, { text: "茶", reading: "ちゃ" }, { text: "を" }]);
+  });
+  // new content: `npm run trans:missing` lists what to add to src/data/trans/*.json
+  it("has an entry for every sentence on the site", () => {
+    const all = collectTexts();
+    expect(all.ja.size).toBeGreaterThan(10000);
+    expect([...all.ja.keys()].filter((k) => !(k in jaDe))).toEqual([]);
+    expect([...all.de.keys()].filter((k) => !(k in deJa))).toEqual([]);
+  }, 30000);
+  it("keeps the readings well-formed", () => {
+    expect(Object.values(deJa).filter((v) => /[[\]|]/.test(transPlain(v)))).toEqual([]);
+  });
+});
