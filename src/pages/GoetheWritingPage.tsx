@@ -144,7 +144,7 @@ function TextTask({ w }: { w: WritingTask }) {
         <div className="mt-3 space-y-2">
           <div className="flex items-start gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-4">
             <p className="flex-1 whitespace-pre-line text-base text-gray-900 dark:text-gray-50">{w.model}</p>
-            <SpeakButton text={w.model} lang="de" />
+            <SpeakButton text={w.model} lang="de" keepShown />
           </div>
           <p className="whitespace-pre-line text-sm text-gray-500 dark:text-gray-400 px-1">{w.modelZh}</p>
         </div>

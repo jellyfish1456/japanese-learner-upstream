@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { speak, speakLive, type SpeechLang } from "../lib/speech";
 import CopyButton from "./CopyButton";
 import GenderButton from "./GenderButton";
 import FollowSayButton from "./FollowSayButton";
 import { EyeButton, SentenceStar } from "./SentenceTools";
+import { useHideGerman } from "../lib/hideGerman";
 import { loadSettings } from "../lib/storage";
 
 interface SpeakButtonProps {
@@ -17,12 +18,16 @@ interface SpeakButtonProps {
   tools?: boolean;
   /** hide the ☆ where the page already has its own star system (duo items, notes, scenario phrases) */
   noStar?: boolean;
+  /** answers the learner has just worked for: 一鍵遮住所有德文 leaves them open */
+  keepShown?: boolean;
+  /** 👁️ also for a live text (AI chat messages) */
+  liveEye?: boolean;
 }
 
-export default function SpeakButton({ text, className, rateOverride, lang = "ja", live = false, tools = true, noStar = false }: SpeakButtonProps) {
+export default function SpeakButton({ text, className, rateOverride, lang = "ja", live = false, tools = true, noStar = false, keepShown = false, liveEye = false }: SpeakButtonProps) {
   const [speaking, setSpeaking] = useState(false);
-  const group = useRef<HTMLSpanElement | null>(null);
   const settings = loadSettings();
+  const hideAll = useHideGerman() && lang === "de" && !keepShown;
 
   const handleSpeak = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -50,10 +55,10 @@ export default function SpeakButton({ text, className, rateOverride, lang = "ja"
   // flashcards / warm-up: exactly the original bare 🔊 (no wrapper — the card must stay tappable to flip)
   if (!tools) return button;
   return (
-    <span ref={group} className={`fl-keep inline-flex items-center flex-shrink-0 ${tools && !live ? "fl-tools" : ""}`}>
+    <span className={`fl-keep inline-flex items-center flex-shrink-0 ${tools && !live ? "fl-tools" : ""}`}>
       {button}
       {tools && !live && settings.showFollowSay && <FollowSayButton text={text} lang={lang} />}
-      {tools && !live && settings.showEyeButton && <EyeButton anchor={group} text={text} />}
+      {tools && (!live || liveEye) && (settings.showEyeButton || hideAll) && <EyeButton text={text} lang={lang} keepShown={keepShown} />}
       {lang === "de" && <GenderButton text={text} />}
       <CopyButton text={text} />
       {tools && !noStar && !live && settings.showStarButton && <SentenceStar text={text} lang={lang} />}

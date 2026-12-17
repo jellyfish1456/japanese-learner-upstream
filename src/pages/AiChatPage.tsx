@@ -38,6 +38,7 @@ import {
   type Msg,
 } from "../lib/aiChat";
 import { canRecognize, listenLong, speakLive, unlockSpeech, stopSpeaking, type ListenHandle } from "../lib/speech";
+import { useHideGerman } from "../lib/hideGerman";
 import { recordAction } from "../lib/streak";
 import { markSpeakingDone } from "../lib/speakingProgress";
 import { addSpokenSentence, loadMemory, loadTeacher, memoryPrompt, splitFix, usedPhrase, type Teacher } from "../lib/speakingCoach";
@@ -279,17 +280,18 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
 // ── one AI message ───────────────────────────────────────────────────────────
 function AiBubble({ raw, done, lang, rate, avatar }: { raw: string; done: boolean; lang: "ja" | "de"; rate: number; avatar?: string }) {
   const p = parseReply(raw, lang);
+  const hideAll = useHideGerman() && lang === "de";
   const [showZh, setShowZh] = useState(false);
   const [saved, setSaved] = useState(() => hasChatNote(lang, p.text));
   return (
     <div className="max-w-[88%] flex items-start gap-1.5">
       {avatar && <div className="w-8 h-8 shrink-0 rounded-full bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center text-lg">{avatar}</div>}
       <div className="min-w-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl rounded-tl-sm px-3.5 py-2.5">
-        <div className="text-lg text-gray-900 dark:text-gray-50 leading-loose">{p.text ? <JaText text={p.marked} lang={lang} /> : "⋯"}</div>
+        <div className="text-lg text-gray-900 dark:text-gray-50 leading-loose">{p.text && (done || !hideAll) ? <JaText text={p.marked} lang={lang} /> : "⋯"}</div>
         {done && p.zh && (showZh ? <div className="mt-1 text-sm text-gray-500 dark:text-gray-400">{p.zh}</div> : null)}
         {done && p.text && (
           <div className="mt-1.5 flex items-center gap-1 -ml-1.5">
-            <SpeakButton text={p.text} lang={lang} rateOverride={rate} live />
+            <SpeakButton text={p.text} lang={lang} rateOverride={rate} live liveEye />
             {p.zh && (
               <button onClick={() => setShowZh((v) => !v)} className="px-2 py-1 text-xs font-bold rounded-lg text-blue-600 dark:text-blue-400 tap-active">
                 {showZh ? "隱藏中文" : "中文"}

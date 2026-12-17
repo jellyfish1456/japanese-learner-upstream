@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import GermanCover from "../components/GermanCover";
 import SpeakButton from "../components/SpeakButton";
 import { recordAction } from "../lib/streak";
 import { speak } from "../lib/speech";
@@ -249,14 +250,16 @@ export default function GermanVerbsPage() {
                   {v.inf} <span className="text-xs font-normal text-gray-400">{v.level}</span>
                 </div>
                 <div className="text-sm text-gray-500 dark:text-gray-400 truncate">
-                  {v.zh}・er {v.present[2]}
+                  {v.zh}<span data-hide-with>・er {v.present[2]}</span>
                 </div>
               </button>
               <SpeakButton text={v.inf} lang="de" />
             </div>
             {open === v.id && (
               <div className="px-4 pb-4">
-                <ConjTable v={v} />
+                <GermanCover>
+                  <ConjTable v={v} />
+                </GermanCover>
               </div>
             )}
           </div>

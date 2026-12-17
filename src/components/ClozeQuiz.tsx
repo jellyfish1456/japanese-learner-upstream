@@ -105,7 +105,7 @@ export default function ClozeQuiz({ items: all, size = 10, onExit }: { items: Cl
         <div className="mt-4 space-y-3">
           <div className="text-sm bg-sky-50 dark:bg-sky-900/20 text-sky-800 dark:text-sky-200 rounded-xl px-4 py-3 flex items-start gap-2">
             <span className="flex-1">💡 {it.why}</span>
-            <SpeakButton text={full} lang="de" />
+            <SpeakButton text={full} lang="de" keepShown />
           </div>
           <button
             onClick={() => {

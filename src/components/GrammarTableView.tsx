@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SpeakButton from "./SpeakButton";
+import { useHideGerman, useHideGermanEpoch } from "../lib/hideGerman";
 import type { GrammarTable } from "../data/germanTables";
 
 const GENDER_COLOR = [
@@ -23,11 +24,15 @@ function Cell({ text }: { text: string }) {
 
 /** A grammar table with an optional "cover and recall" mode: cells are hidden until tapped. */
 export default function GrammarTableView({ t, compact = false }: { t: GrammarTable; compact?: boolean }) {
-  const [quiz, setQuiz] = useState(false);
+  // 一鍵遮住所有德文 also covers the tables; the button here overrides it
+  const hideAll = useHideGerman();
+  const epoch = useHideGermanEpoch();
+  const [own, setOwn] = useState<{ epoch: number; quiz: boolean } | null>(null);
+  const quiz = own?.epoch === epoch ? own.quiz : hideAll;
   const [shown, setShown] = useState<Set<string>>(new Set());
 
   const toggleQuiz = () => {
-    setQuiz((q) => !q);
+    setOwn({ epoch, quiz: !quiz });
     setShown(new Set());
   };
   const reveal = (key: string) =>

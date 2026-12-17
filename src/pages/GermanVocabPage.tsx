@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import GermanCover from "../components/GermanCover";
 import SpeakButton from "../components/SpeakButton";
 import { ARTICLE_STYLE, getGermanVocab, KIND_LABEL, nounLabel, type GermanWord } from "../data/germanVocab";
 import { DE_VOCAB_KEY, gradeCard, isDue, loadDrill, MASTERED_BOX, today } from "../lib/drillProgress";
@@ -35,21 +36,22 @@ function WordTitle({ w, className = "" }: { w: GermanWord; className?: string })
   return <span className={className}>{nounLabel(w)}</span>;
 }
 
-function WordDetails({ w }: { w: GermanWord }) {
+function WordDetails({ w, keepShown = false }: { w: GermanWord; keepShown?: boolean }) {
+  const forms = (
+    <div className="text-sm text-gray-500 dark:text-gray-400">
+      {w.plural && <>複數：die {w.plural}</>}
+      {w.forms && <>{w.kind === "verb" ? "變化：" : "比較級："}{w.forms}</>}
+    </div>
+  );
   return (
     <div className="space-y-3">
-      {(w.plural || w.forms) && (
-        <div className="text-sm text-gray-500 dark:text-gray-400">
-          {w.plural && <>複數：die {w.plural}</>}
-          {w.forms && <>{w.kind === "verb" ? "變化：" : "比較級："}{w.forms}</>}
-        </div>
-      )}
+      {(w.plural || w.forms) && (keepShown ? forms : <GermanCover>{forms}</GermanCover>)}
       <div className="bg-gray-50 dark:bg-gray-900/40 rounded-xl p-3 flex items-start gap-2">
         <div className="flex-1 min-w-0">
           <div className="text-base text-gray-900 dark:text-gray-50">{w.ex}</div>
           <div className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{w.exZh}</div>
         </div>
-        <SpeakButton text={w.ex} lang="de" />
+        <SpeakButton text={w.ex} lang="de" keepShown={keepShown} />
       </div>
     </div>
   );
@@ -159,7 +161,7 @@ function Session({ words, onExit }: { words: GermanWord[]; onExit: () => void })
           {dir === "de2zh" || flipped ? (
             <div className="flex items-center gap-2">
               <WordTitle w={w} className="text-3xl font-bold text-gray-900 dark:text-gray-50" />
-              <SpeakButton text={nounLabel(w)} lang="de" />
+              <SpeakButton text={nounLabel(w)} lang="de" keepShown />
             </div>
           ) : null}
           {dir === "zh2de" || flipped ? (
@@ -169,7 +171,7 @@ function Session({ words, onExit }: { words: GermanWord[]; onExit: () => void })
             <div className="mt-3 text-sm text-gray-400 dark:text-gray-500">先開口說出德文{w.kind === "noun" ? "（連冠詞）" : ""}，再翻面</div>
           )}
         </div>
-        {flipped && <WordDetails w={w} />}
+        {flipped && <WordDetails w={w} keepShown />}
       </div>
 
       {!flipped ? (

@@ -185,7 +185,7 @@ function Quiz({ level, onlyMisses, onExit }: { level: string | null; onlyMisses:
               <div className="text-base text-gray-900 dark:text-gray-50">{n.ex}</div>
               <div className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{n.exZh}</div>
             </div>
-            <SpeakButton text={n.ex} lang="de" />
+            <SpeakButton text={n.ex} lang="de" keepShown />
           </div>
           <button onClick={next} className="w-full py-3.5 rounded-xl font-bold bg-blue-500 hover:bg-blue-600 text-white tap-active">
             下一題

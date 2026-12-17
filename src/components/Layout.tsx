@@ -1,5 +1,6 @@
 import { useLayoutEffect } from "react";
 import { useNavigate, useLocation, useNavigationType } from "react-router-dom";
+import { HideGermanHeaderButton } from "./HideGermanToggle";
 import FastScroll from "./FastScroll";
 import { useDarkMode } from "../hooks/useDarkMode";
 import { LANG_META, useLanguage } from "../lib/language";
@@ -45,11 +46,13 @@ export default function Layout({ children }: LayoutProps) {
             </button>
           )}
           <h1
-            className="flex-1 text-lg font-bold text-gray-900 dark:text-gray-50 cursor-pointer"
+            className="flex-1 min-w-0 truncate text-lg font-bold text-gray-900 dark:text-gray-50 cursor-pointer"
             onClick={() => navigate("/")}
           >
             {LANG_META[lang].title}
           </h1>
+
+          <HideGermanHeaderButton />
 
           {/* Home button */}
           {!isHome && (

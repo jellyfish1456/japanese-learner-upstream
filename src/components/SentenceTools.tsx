@@ -1,4 +1,5 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { registerGermanEye, useHideGerman, useHideGermanEpoch } from "../lib/hideGerman";
 import { SENT_STAR_EVENT, isSentenceStarred, plainSentence, toggleSentenceStar } from "../lib/sentenceStars";
 import type { SpeechLang } from "../lib/speech";
 
@@ -50,26 +51,42 @@ function findTargets(container: Element, group: Element, sentence: string): Elem
  * Hides only the element(s) showing this sentence (`.fl-hide-el`); if the sentence is loose
  * text in its line, hides the line (`.fl-hidden`, the 🔊 tools stay visible).
  */
-export function EyeButton({ anchor, text }: { anchor: RefObject<HTMLSpanElement | null>; text: string }) {
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => {
-    const group = anchor.current;
+export function EyeButton({ text, lang, keepShown = false }: { text: string; lang: SpeechLang; keepShown?: boolean }) {
+  const btn = useRef<HTMLButtonElement | null>(null);
+  // 一鍵遮住所有德文 decides until this eye is tapped; switching it again resets every eye
+  const follows = lang === "de" && !keepShown;
+  const hideAll = useHideGerman() && follows;
+  const epoch = useHideGermanEpoch();
+  const [own, setOwn] = useState<{ epoch: number; hidden: boolean } | null>(null);
+  const hidden = own && (own.epoch === epoch || !follows) ? own.hidden : hideAll;
+  useEffect(() => (follows ? registerGermanEye() : undefined), [follows]);
+  useLayoutEffect(() => {
+    // own ref, not one from SpeakButton: a parent's ref is still empty in the first layout effect
+    const group = btn.current?.closest(".fl-keep");
     let parent = group?.parentElement ?? null;
     // climb past wrappers that hold nothing but the 🔊 tools, up to the element with the sentence
     const own = group?.textContent ?? "";
     while (parent && parent.parentElement && (parent.textContent ?? "").trim() === own.trim()) parent = parent.parentElement;
     if (!parent || !group || !hidden) return;
+    // tools in their own row under the sentence (AI chat): go up to the box that has the sentence
+    const S = norm(plainSentence(text));
+    for (let p: HTMLElement | null = parent, i = 0; p && i < 3; p = p.parentElement, i++)
+      if (norm(plainOf(p, group)).includes(S)) {
+        parent = p;
+        break;
+      }
     const targets = findTargets(parent, group, text);
-    const els = targets ?? [parent];
+    const els = [...(targets ?? [parent]), ...parent.querySelectorAll("[data-hide-with]")];
     const cls = targets ? "fl-hide-el" : "fl-hidden";
     els.forEach((e) => e.classList.add(cls));
     return () => els.forEach((e) => e.classList.remove(cls));
   });
   return (
     <button
+      ref={btn}
       onClick={(e) => {
         e.stopPropagation();
-        setHidden((v) => !v);
+        setOwn({ epoch, hidden: !hidden });
       }}
       aria-label={hidden ? "顯示句子" : "隱藏句子"}
       title={hidden ? "顯示句子" : "隱藏句子，先自己想"}

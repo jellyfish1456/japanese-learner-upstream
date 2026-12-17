@@ -149,14 +149,14 @@ function CaseCard({ card, onDone }: { card: Extract<DuoCard, { kind: "case" }>; 
           )}
           {res && (res.ok[l] && stage !== "recall" ? (
             <div className="mt-1 flex items-center gap-1 text-xs text-gray-400 font-sans -ml-1.5">
-              <SpeakButton text={l === "ja" ? jaText(it.ja) : deText(it.de)} lang={l} noStar /> 聽一次
+              <SpeakButton text={l === "ja" ? jaText(it.ja) : deText(it.de)} lang={l} noStar keepShown /> 聽一次
             </div>
           ) : (
             <div className="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700">
               <div className="text-[11px] text-gray-400 font-sans">正確答案</div>
               <div className="flex items-start gap-1">
                 <SegLine segs={segsOf(l)} lang={l} />
-                <SpeakButton text={l === "ja" ? jaText(it.ja) : deText(it.de)} lang={l} noStar />
+                <SpeakButton text={l === "ja" ? jaText(it.ja) : deText(it.de)} lang={l} noStar keepShown />
               </div>
             </div>
           ))}
@@ -226,7 +226,7 @@ function FFCard({ card, onDone }: { card: Extract<DuoCard, { kind: "ff" }>; onDo
           <div className="grid grid-cols-2 gap-2">
             <Zone lang="de">
               <div className="flex items-center gap-1 font-bold text-lg">
-                {f.de} <SpeakButton text={f.de} lang="de" noStar />
+                {f.de} <SpeakButton text={f.de} lang="de" noStar keepShown />
               </div>
               <div className="text-sm font-sans">{f.deMean}</div>
               <div className="mt-1">
@@ -235,7 +235,7 @@ function FFCard({ card, onDone }: { card: Extract<DuoCard, { kind: "ff" }>; onDo
             </Zone>
             <Zone lang="ja">
               <div className="flex items-center gap-1 font-bold text-lg">
-                {f.ja} <SpeakButton text={f.ja} lang="ja" noStar />
+                {f.ja} <SpeakButton text={f.ja} lang="ja" noStar keepShown />
               </div>
               <div className="text-sm font-sans">{f.jaMean}</div>
             </Zone>
@@ -289,7 +289,7 @@ function PoliteCard({ card, onDone }: { card: Extract<DuoCard, { kind: "polite" 
         <>
           <Zone lang="de">
             <div className="flex items-center gap-1 text-lg font-bold">
-              {de} <SpeakButton text={de} lang="de" noStar />
+              {de} <SpeakButton text={de} lang="de" noStar keepShown />
             </div>
             <div className="text-xs text-gray-400 font-sans">{polite ? `對朋友：${p.du}` : `對長輩：${p.sie}`}</div>
             <div className="mt-1">
@@ -298,7 +298,7 @@ function PoliteCard({ card, onDone }: { card: Extract<DuoCard, { kind: "polite" 
           </Zone>
           <Zone lang="ja">
             <div className="flex items-center gap-1 text-lg font-bold">
-              <Furigana text={ja} /> <SpeakButton text={ja} lang="ja" noStar />
+              <Furigana text={ja} /> <SpeakButton text={ja} lang="ja" noStar keepShown />
             </div>
             <div className="text-xs text-gray-400 font-sans">{polite ? `對朋友：${p.casual}` : `對長輩：${p.polite}`}</div>
           </Zone>
@@ -324,7 +324,7 @@ function WordCard({ card, onDone }: { card: Extract<DuoCard, { kind: "word" }>; 
         <Zone lang={card.via}>
           <div className="text-3xl font-bold flex items-center gap-1">
             {card.via === "ja" ? <Furigana text={w.ja} /> : w.de}
-            <SpeakButton text={card.via === "ja" ? w.ja : w.de} lang={card.via} noStar />
+            <SpeakButton text={card.via === "ja" ? w.ja : w.de} lang={card.via} noStar keepShown />
           </div>
           <button onClick={() => setPeek(true)} className="mt-1 text-xs text-gray-400 font-sans underline">
             {peek ? w.zh : "卡住了？偷看中文"}
@@ -344,7 +344,7 @@ function WordCard({ card, onDone }: { card: Extract<DuoCard, { kind: "word" }>; 
           <Zone lang={card.lang}>
             <div className="text-3xl font-bold flex items-center gap-1">
               {card.lang === "ja" ? <Furigana text={answer} /> : answer}
-              <SpeakButton text={answer} lang={card.lang} noStar />
+              <SpeakButton text={answer} lang={card.lang} noStar keepShown />
             </div>
             {card.via !== "zh" && <div className="text-xs text-gray-400 font-sans">{w.zh}</div>}
             {card.lang === "de" && (

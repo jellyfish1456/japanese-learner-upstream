@@ -4,6 +4,7 @@ import StreakBar from "../components/StreakBar";
 import { EXAMS } from "../data/goethe";
 import { loadScores } from "../lib/goetheProgress";
 import { GERMAN_GROUPS, GERMAN_LEVELS, type GermanSection } from "../data/germanSections";
+import HideGermanCard from "../components/HideGermanToggle";
 import GymEntry from "../components/GymEntry";
 import ScenesEntry from "../components/ScenesEntry";
 import StarsEntry from "../components/StarsEntry";
@@ -109,6 +110,8 @@ export default function GermanHomePage() {
           每天先做上面的「短句特訓」10 句，再背單字、看一課文法。所有例句、對話和口說句都會自動進入短句特訓。
         </p>
       </div>
+
+      <HideGermanCard />
 
       <GymEntry lang="de" />
 

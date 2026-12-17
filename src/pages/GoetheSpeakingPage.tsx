@@ -42,7 +42,7 @@ function CardDeck({ s }: { s: SpeakingTask }) {
                 <div className="text-base text-gray-900 dark:text-gray-50">{x.de}</div>
                 <div className="text-sm text-gray-500 dark:text-gray-400">{x.zh}</div>
               </div>
-              <SpeakButton text={x.de} lang="de" />
+              <SpeakButton text={x.de} lang="de" keepShown />
             </div>
           ))}
         </div>

@@ -5,11 +5,13 @@ import SpeakButton from "../components/SpeakButton";
 import { findTable, LESSON_TABLES } from "../data/germanTables";
 import { getGermanLessons } from "../data/germanGrammar";
 import { GERMAN_LEVELS } from "../data/germanSections";
+import { useHideGerman } from "../lib/hideGerman";
 
 export default function GermanGrammarPage() {
   const { level = "a1" } = useParams<{ level: string }>();
   const navigate = useNavigate();
   const lessons = getGermanLessons(level);
+  const hideAll = useHideGerman();
   const [open, setOpen] = useState<string | null>(null);
 
   useEffect(() => {
@@ -55,7 +57,7 @@ export default function GermanGrammarPage() {
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="font-semibold text-gray-900 dark:text-gray-50">{l.title}</div>
-                  <div className="text-sm text-gray-500 dark:text-gray-400 truncate">{l.point}</div>
+                  <div className="text-sm text-gray-500 dark:text-gray-400 truncate">{hideAll && !isOpen ? "🙈" : l.point}</div>
                 </div>
                 <span className={`text-gray-400 transition-transform ${isOpen ? "rotate-90" : ""}`}>›</span>
               </button>
