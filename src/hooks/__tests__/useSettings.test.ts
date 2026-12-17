@@ -16,6 +16,7 @@ describe("useSettings", () => {
       showFollowSay: true,
       showEyeButton: true,
       showStarButton: true,
+      showGenderButton: true,
     });
   });
 

@@ -34,6 +34,8 @@ export interface AppSettings {
   showEyeButton: boolean;
   /** ☆ star next to every 🔊 */
   showStarButton: boolean;
+  /** ❗ der/die/das of every noun, next to every German 🔊 */
+  showGenderButton: boolean;
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -43,6 +45,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   showFollowSay: true,
   showEyeButton: true,
   showStarButton: true,
+  showGenderButton: true,
 };
 
 export function loadSettings(): AppSettings {

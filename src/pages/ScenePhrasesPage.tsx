@@ -98,7 +98,7 @@ export default function ScenePhrasesPage() {
           <div key={p.zh} className="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-2">
             <div className="text-xs text-gray-500 dark:text-gray-400">{p.zh}</div>
             {langs.map((l) => (
-              <div key={l} className="flex flex-wrap items-center gap-x-1 mt-0.5">
+              <div key={l} className="fl-row flex flex-wrap items-center gap-x-1 mt-0.5">
                 <span className="text-xs w-5 flex-shrink-0">{l === "ja" ? "🇯🇵" : "🇩🇪"}</span>
                 <div className={`flex-1 min-w-[60%] text-lg font-semibold text-gray-900 dark:text-gray-50 ${l === "ja" ? "font-serif" : ""}`}>
                   {l === "ja" ? <Furigana text={p.ja} /> : p.de}

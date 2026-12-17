@@ -49,7 +49,7 @@ export default function StarredSentencesPage() {
         {list.map((s) => (
           <div key={s.id} className="rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-2">
             <div className="text-xs text-gray-500 dark:text-gray-400">{s.zh}</div>
-            <div className="flex flex-wrap items-center gap-x-1">
+            <div className="fl-row flex flex-wrap items-center gap-x-1">
               <div className={`flex-1 min-w-[60%] text-lg font-semibold text-gray-900 dark:text-gray-50 ${lang === "ja" ? "font-serif" : ""}`}>
                 {lang === "ja" ? <Furigana text={s.text} /> : s.text}
               </div>

@@ -114,16 +114,18 @@ ruby rt {
   .fl-tools {
     flex-wrap: wrap;
     justify-content: flex-end;
-    max-width: 5.75rem;
-    min-width: 5.75rem;
+    max-width: 6.75rem;
+    min-width: 6.75rem;
   }
-  .fl-tools > button:not(:first-child),
+  /* rows where the tools sit under the sentence anyway: one line of buttons */
+  .fl-row .fl-tools {
+    flex-wrap: nowrap;
+    max-width: none;
+    min-width: 0;
+  }
+  .fl-tools > button,
   .fl-tools > span > button {
-    padding: 0.25rem;
-  }
-  .fl-tools > button:not(:first-child) svg,
-  .fl-tools > span > button svg {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 2.25rem;
+    height: 2.25rem;
   }
 }

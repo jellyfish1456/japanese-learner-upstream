@@ -3,7 +3,7 @@ import { useSettings } from "../hooks/useSettings";
 
 declare const __BUILD_TIME__: string;
 
-const APP_VERSION = "CH20261215-5";
+const APP_VERSION = "CH20261217-1";
 const HAS_CAPTION_PROXY = Boolean(import.meta.env.VITE_CAPTION_PROXY_URL);
 
 function formatBuildTime(iso: string): string {
@@ -137,6 +137,17 @@ export default function SettingsPage() {
           <ToggleSwitch
             checked={settings.showStarButton}
             onChange={() => updateSettings({ showStarButton: !settings.showStarButton })}
+          />
+        </div>
+
+        <div className="flex items-center justify-between py-4 px-4 bg-white dark:bg-gray-800 border border-t-0 border-gray-200 dark:border-gray-700">
+          <div>
+            <div className="font-medium text-gray-900 dark:text-gray-50">❗ 德文詞性按鈕</div>
+            <div className="text-sm text-gray-500 dark:text-gray-400">每個德文 🔊 旁邊顯示驚嘆號：看句子裡的名詞是 der、die 還是 das</div>
+          </div>
+          <ToggleSwitch
+            checked={settings.showGenderButton}
+            onChange={() => updateSettings({ showGenderButton: !settings.showGenderButton })}
           />
         </div>
 

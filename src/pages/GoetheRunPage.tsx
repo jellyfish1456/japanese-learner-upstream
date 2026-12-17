@@ -1,4 +1,5 @@
 import CopyButton from "../components/CopyButton";
+import GenderButton from "../components/GenderButton";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { findTeile } from "../data/goethe";
@@ -70,7 +71,8 @@ function Transcript({ script }: { script: ScriptLine[] }) {
             <span className="text-xs font-bold text-gray-400 mr-1">{l.sp}</span>
             {l.text}
           </span>
-          <CopyButton text={l.text} className="!p-0.5" />
+          <GenderButton text={l.text} />
+          <CopyButton text={l.text} />
         </div>
       ))}
     </div>
