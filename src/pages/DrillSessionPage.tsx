@@ -263,8 +263,8 @@ function DrillCard({
 
       {/* Answer */}
       {revealed && (
-        <div className="mt-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-4 py-3 flex items-start gap-2">
-          <div className="flex-1">
+        <div className="mt-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-4 py-3 flex flex-wrap sm:flex-nowrap items-start justify-end gap-x-1 sm:gap-2">
+          <div className="w-full sm:w-auto sm:flex-1">
             {mode === "order" && (
               <p className={`text-sm font-bold mb-1 ${orderCorrect ? "text-emerald-600" : "text-red-500"}`}>
                 {orderCorrect ? "✓ 排對了！" : "✗ 正確順序："}
@@ -380,8 +380,8 @@ function Session({ lang, level, topicId, group, mode }: { lang: Lang; level: str
             <h3 className="mb-2 text-sm font-semibold text-gray-500 dark:text-gray-400">再念幾遍這些句子</h3>
             <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 divide-y divide-gray-100 dark:divide-gray-700">
               {again.map((s) => (
-                <div key={s.id} className="flex items-center gap-2 px-4 py-3">
-                  <div className="flex-1">
+                <div key={s.id} className="flex flex-wrap sm:flex-nowrap items-center justify-end gap-x-1 sm:gap-2 px-4 py-3">
+                  <div className="w-full sm:w-auto sm:flex-1">
                     <p className="text-base font-medium text-gray-900 dark:text-gray-50 leading-loose">{lang === "ja" ? <Furigana text={s.text} /> : s.text}</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">{s.zh}</p>
                   </div>
