@@ -1,5 +1,7 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { getDrillLevels } from "../../data/drill";
+import { getGermanDialogues } from "../../data/germanDialogues";
+import { EXAMS } from "../../data/goethe";
 import { lookupNoun, NOT_NOUNS, nounsIn } from "../../data/germanNouns";
 
 const art = (t: string) => nounsIn(t).map((n) => `${n.genders.join("")} ${n.lemma}`);
@@ -20,10 +22,13 @@ describe("German noun genders", () => {
     expect(lookupNoun("Haustürschlüssel")?.genders).toEqual(["m"]);
     expect(lookupNoun("Goethestraße")?.genders).toEqual(["f"]);
   });
-  it("covers every noun in the recorded German content", () => {
-    const jobs: { text: string }[] = JSON.parse(readFileSync("scripts/de-audio/jobs.json", "utf8"));
+  it("covers every noun in the German content", () => {
+    const texts = getDrillLevels("de").flatMap((l) => l.topics.flatMap((t) => t.sentences.map((x) => x.text)));
+    for (const l of ["A1", "A2", "B1"]) for (const d of getGermanDialogues(l)) texts.push(...d.lines.map((x) => x.de));
+    for (const e of EXAMS) for (const t of e.teile) for (const it of t.items) if (it.script) texts.push(...it.script.map((x) => x.text));
+    expect(texts.length).toBeGreaterThan(1500);
     const missing = new Set<string>();
-    for (const { text } of jobs)
+    for (const text of texts)
       for (const m of text.matchAll(/(?<=[\p{L},;0-9] )\p{Lu}[\p{L}'’-]*/gu)) {
         const w = m[0].replace(/[-'’]+$/, "");
         if (!NOT_NOUNS.has(w) && !lookupNoun(w)) missing.add(w);
