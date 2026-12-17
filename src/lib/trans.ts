@@ -13,6 +13,10 @@ export function transKey(lang: SpeechLang, text: string): string {
     : text.replace(/[|.,!?…„“"»«;:]/g, "").replace(/\s+/g, " ").trim();
 }
 
+/** exact text first: 「元気？」 (Wie geht's?) is not the word 元気 (gesund) although both have the same key */
+export const lookup = (map: Record<string, string>, lang: SpeechLang, text: string): string | undefined =>
+  map[text.trim()] ?? map[transKey(lang, text)];
+
 const maps: Partial<Record<SpeechLang, Record<string, string>>> = {};
 const loading: Partial<Record<SpeechLang, Promise<void>>> = {};
 const subs = new Set<() => void>();
@@ -40,7 +44,7 @@ export function useTrans(lang: SpeechLang, text: string, enabled: boolean): stri
   useEffect(() => {
     if (enabled) loadTrans(lang);
   }, [lang, enabled]);
-  return (enabled && map?.[transKey(lang, text)]) || "";
+  return (enabled && map && lookup(map, lang, text)) || "";
 }
 
 const RUBY = /\[([^|\]]+)\|([^\]]+)\]/g;

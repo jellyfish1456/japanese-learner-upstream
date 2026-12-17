@@ -33,8 +33,12 @@ export function collectTexts(): Record<Lang, Map<string, { text: string; zh: str
   };
   const files = import.meta.glob<any>("../../data/**/*.json", { eager: true, import: "default" });
   for (const [p, d] of Object.entries(files)) {
-    if (/data\/n\d_vocab/.test(p)) for (const i of d.data) add("ja", i.japanese, i.simple_chinese);
-    else if (/data\/grammar-n\d/.test(p))
+    if (/data\/n\d_vocab/.test(p)) {
+      for (const i of d.data) {
+        add("ja", i.japanese, i.simple_chinese);
+        add("ja", i.full_explanation?.match(/例[：:]\s*(.+)/)?.[1], i.example_chinese); // as LearnCard shows it
+      }
+    } else if (/data\/grammar-n\d/.test(p))
       for (const i of d.data) {
         for (const e of i.examples ?? []) add("ja", e.sentence, e.translation ?? e.chinese);
         for (const g of i.similar_grammar ?? []) add("ja", g.example);

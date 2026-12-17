@@ -46,7 +46,7 @@ POST = [
     (re.compile(r"<ruby>一<rt>いち</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby>"), "<ruby>一週間<rt>いっしゅうかん</rt></ruby>"),
     (re.compile(r"<ruby>何<rt>なん</rt></ruby>(?=する)"), "<ruby>何<rt>なに</rt></ruby>"),
     # ついたち only after a month (「四月一日」); otherwise 一日 = いちにち (「一日三回」, 2026-12-13)
-    (re.compile(r"(?<!がつ</rt></ruby>)(?<!月)<ruby>一日<rt>ついたち</rt></ruby>"), "<ruby>一日<rt>いちにち</rt></ruby>"),
+    (re.compile(r"(?<!がつ</rt></ruby>)(?<!まいつき</rt></ruby>)(?<!月)<ruby>一日<rt>ついたち</rt></ruby>"), "<ruby>一日<rt>いちにち</rt></ruby>"),
 ]
 
 

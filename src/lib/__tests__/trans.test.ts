@@ -2,12 +2,16 @@ import { describe, expect, it } from "vitest";
 import { collectTexts } from "../../../scripts/trans/texts";
 import deJa from "../../data/trans/de-ja.json";
 import jaDe from "../../data/trans/ja-de.json";
-import { transKey, transParts, transPlain } from "../trans";
+import { lookup, transKey, transParts, transPlain } from "../trans";
 
 describe("D / J translations", () => {
   it("ignores punctuation, block marks and reading marks in the key", () => {
     expect(transKey("ja", "【明日《あした》】、|行きます。")).toBe("明日行きます");
     expect(transKey("de", "Wie geht's, |Anna?")).toBe("Wie geht's Anna");
+  });
+  it("prefers the exact text to the key", () => {
+    expect(lookup(jaDe, "ja", "元気？")).toBe("Wie geht's dir?");
+    expect(lookup(jaDe, "ja", "元気")).toContain("gesund");
   });
   it("reads the [漢字|かな] marks", () => {
     expect(transPlain("[私|わたし]は[猫|ねこ]が")).toBe("私は猫が");
