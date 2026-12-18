@@ -14,6 +14,7 @@ import { getGermanVocab } from "../../src/data/germanVocab";
 import { EXAMS } from "../../src/data/goethe";
 import { notesFor } from "../../src/data/notes";
 import { audioName, DE_DEFAULT_VOICE, normalizeDe, voiceForSpeaker } from "../../src/lib/deAudio";
+import jaDe from "../../src/data/trans/ja-de.json";
 import { CASE_ITEMS, DUO_WORDS, FALSE_FRIENDS, POLITE_ITEMS, deText } from "../../src/data/duo";
 
 interface Verb {
@@ -100,6 +101,9 @@ for (const s of scripts) {
   const speakers = [...new Set(s.map((x) => x.sp))];
   for (const line of s) add(line.text, voiceForSpeaker(line.sp, speakers));
 }
+
+// D button (2026-12-18): the German of every Japanese sentence and word
+for (const v of Object.values(jaDe as Record<string, string>)) add(v);
 
 const out = [...jobs.values()];
 writeFileSync("scripts/de-audio/jobs.json", JSON.stringify(out));

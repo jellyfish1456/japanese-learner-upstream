@@ -1,7 +1,9 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { collectTexts } from "../../../scripts/trans/texts";
 import deJa from "../../data/trans/de-ja.json";
 import jaDe from "../../data/trans/ja-de.json";
+import { audioName, jaAudioName } from "../deAudio";
 import { lookup, transKey, transParts, transPlain } from "../trans";
 
 describe("D / J translations", () => {
@@ -26,5 +28,12 @@ describe("D / J translations", () => {
   }, 30000);
   it("keeps the readings well-formed", () => {
     expect(Object.values(deJa).filter((v) => /[[\]|]/.test(transPlain(v)))).toEqual([]);
+  });
+  // the 🔊 in the D / J popup plays a recording: npm run audio:collect / audio:ja:collect, then generate
+  it("has a recording for every translation", () => {
+    const de = [...new Set(Object.values(jaDe).filter(Boolean))].filter((t) => !existsSync(`public/audio/de/${audioName(t)}`));
+    const ja = [...new Set(Object.values(deJa).map(transPlain))].filter((t) => !existsSync(`public/audio/ja/${jaAudioName(t)}`));
+    expect(ja).toEqual([]);
+    expect(de.length).toBe(0);
   });
 });

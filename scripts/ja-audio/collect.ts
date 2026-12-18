@@ -13,6 +13,7 @@ import { shadowingArticles } from "../../src/data/shadowing";
 import { getSpeakingScenarios } from "../../src/data/speakingIndex";
 import { VERB_GROUPS } from "../../src/data/verbConjugation";
 import { JA_DEFAULT_VOICE, jaAudioName, normalizeJa } from "../../src/lib/deAudio";
+import deJa from "../../src/data/trans/de-ja.json";
 import { CASE_ITEMS, DUO_WORDS, FALSE_FRIENDS, POLITE_ITEMS, jaText } from "../../src/data/duo";
 
 const lessons = import.meta.glob<{ examples: { ja: string }[] }[]>("../../data/grammar-lessons/*.json", { eager: true, import: "default" });
@@ -96,6 +97,9 @@ for (const f of Object.values(dialogues)) walk(f, new Set(["japanese"]));
 for (const a of shadowingArticles) walk(a, new Set(["text"]));
 walk(getSpeakingScenarios("ja"), new Set(["text"]));
 walk(VERB_GROUPS, new Set(["dictionary", "forms"]));
+
+// J button (2026-12-18): the Japanese of every German sentence, spoken from the popup without its [漢字|かな] marks
+for (const v of Object.values(deJa as Record<string, string>)) add(v.replace(/\[([^|\]]+)\|[^\]]+\]/g, "$1"));
 
 // The TTS engine picks kanji readings itself. Where recordings were heard to differ from the furigana
 // (scripts/ja-audio/check/), respell.json lists [regex on the displayed text, kana to send instead].
