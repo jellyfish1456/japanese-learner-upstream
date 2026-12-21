@@ -1,0 +1,8 @@
+[
+  ["\\+ ?Akk\\.", "plus Akkusativ"],
+  ["\\+ ?Dat\\.", "plus Dativ"],
+  ["^-\\(e\\)(\\w+)$", "Endung e$1"],
+  ["^-(\\w+)$", "Endung $1"],
+  ["([a-zäöü]+)→([a-zäöü]+)", "$1 wird zu $2"],
+  ["\\bChen\\b", "Tschen"]
+]

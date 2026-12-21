@@ -3,7 +3,7 @@
  * ([{ file, voice, text }]). Built with Vite SSR so import.meta.glob works:
  *   npm run audio:collect   (then: npm run audio:generate)
  */
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { getDrillLevels } from "../../src/data/drill";
 import { getGermanDialogues } from "../../src/data/germanDialogues";
 import { GOETHE } from "../../src/data/germanGoethe";
@@ -104,6 +104,12 @@ for (const s of scripts) {
 
 // D button (2026-12-18): the German of every Japanese sentence and word
 for (const v of Object.values(jaDe as Record<string, string>)) add(v);
+
+// Grammar notation the voice reads badly ("+ Akk." as "und a k", "be-, emp-" letter by letter),
+// heard with Whisper 2026-12-21: respell.json lists [regex on the shown text, text to send instead].
+// The file name stays the hash of the shown text; said.json makes generate.py re-record changed clips.
+const respell = (JSON.parse(readFileSync("scripts/de-audio/respell.json", "utf8")) as [string, string][]).map(([p, r]) => [new RegExp(p, "g"), r] as const);
+for (const j of jobs.values()) j.text = respell.reduce((t, [p, r]) => t.replace(p, r), j.text);
 
 const out = [...jobs.values()];
 writeFileSync("scripts/de-audio/jobs.json", JSON.stringify(out));

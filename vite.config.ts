@@ -68,7 +68,7 @@ export default defineConfig({
             urlPattern: ({ url }) => url.pathname.includes('/audio/de/'),
             handler: 'CacheFirst',
             options: {
-              cacheName: 'de-audio',
+              cacheName: 'de-audio-v2',
               expiration: { maxEntries: 6000 },
               rangeRequests: true,
               cacheableResponse: { statuses: [0, 200] },
