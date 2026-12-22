@@ -35,7 +35,7 @@ for (const w of DUO_WORDS) texts.add(w.ja);
 // Everything that has a recording gets an exact furigana entry, so the reading shown and the
 // voice (scripts/ja-audio/collect.ts reads this map) come from the same analysis.
 const JOBS = "scripts/ja-audio/jobs.json";
-if (existsSync(JOBS)) for (const j of JSON.parse(readFileSync(JOBS, "utf8")) as { src?: string }[]) if (j.src) texts.add(j.src);
+if (existsSync(JOBS)) for (const j of JSON.parse(readFileSync(JOBS, "utf8")) as { src?: string; j?: boolean }[]) if (j.src && !j.j) texts.add(j.src);
 
 // Vocab cards: the word's own hiragana is the reading to show (and to speak)
 const vocab = import.meta.glob<{ data: { japanese: string; hiragana: string }[] }>("../../data/n*_vocab.json", { eager: true, import: "default" });

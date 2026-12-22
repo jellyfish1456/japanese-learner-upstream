@@ -112,8 +112,40 @@ def rubies(words, before=""):
     return "".join(out)
 
 
+# Chinese explanations in grammar cards 「もらう（得到）」 get no Japanese readings (到 いたる was shown until
+# 2026-12-22). Keep in step with NOTE in scripts/ja-audio/collect.ts, which leaves them unspoken.
+NOTE = re.compile(r"((?<!残業)(?<!医療)（(?!＝|人・物|兄・弟|姉・妹|男性|笑|\d+分)[^）ぁ-んァ-ヶ]*[一-鿿][^）ぁ-んァ-ヶ]*）)")
+
+
 def furigana(text):
-    """Ruby html for a sentence; its plain text is always exactly `text` (also spaces)."""
+    """Ruby html for a sentence, Chinese notes left plain."""
+    return "".join(esc(x) if i % 2 else furigana_ja(x) for i, x in enumerate(NOTE.split(text)) if x)
+
+
+def furigana_ja(text):
+    """【】 marks the grammar point and often cuts a word (寒【くなる】 was read かん until 2026-12-22):
+    read the sentence without the brackets, then put them back."""
+    if "【" not in text:
+        return furigana_plain(text)
+    marks, plain = {}, ""
+    for c in text:
+        if c in "【】":
+            marks[len(plain)] = marks.get(len(plain), "") + c
+        else:
+            plain += c
+    out, n = "", 0
+    for tok in re.findall(r"<ruby>.*?</ruby>|&[a-z]+;|.", furigana_plain(plain), re.S):
+        size = len(re.match(r"<ruby>(.*?)<rt>", tok)[1]) if tok.startswith("<ruby>") else 1
+        out += marks.pop(n, "")
+        if any(n < k < n + size for k in marks):  # a bracket inside one reading: keep the text as it is cut
+            return furigana_plain(text)
+        out += tok
+        n += size
+    return out + marks.pop(n, "")
+
+
+def furigana_plain(text):
+    """Its plain text is always exactly `text` (also spaces)."""
     words, pos = [], 0
     for w in tagger(text):
         at = text.index(w.surface, pos)

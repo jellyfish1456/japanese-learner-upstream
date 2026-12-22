@@ -21,13 +21,18 @@ const vocab = import.meta.glob<{ data: { japanese: string; hiragana: string; ful
 const grammar = import.meta.glob<{ data: unknown[] }>("../../data/grammar-n*.json", { eager: true, import: "default" });
 const dialogues = import.meta.glob<unknown>("../../data/dialogues/*.json", { eager: true, import: "default" });
 
-const jobs = new Map<string, { file: string; voice: string; text: string; src: string }>();
+const jobs = new Map<string, { file: string; voice: string; text: string; src: string; j?: boolean }>();
 const JA = /[぀-ヿ一-鿿]/;
 
 /** What the voice actually reads: drop pattern placeholders (～, V/N/A/B slots, ＋ → ⇔) so
  *  「Vて＋すぐに」 isn't read as "から…プラス". The file name still hashes the displayed text. */
+/** Chinese explanations in grammar cards 「旅行しよう【と思う】（剛想到）」: the Japanese voice read them as gibberish (found 2026-12-22). Keep in step with NOTE in scripts/furigana/generate.py. */
+const NOTE = /(?<!残業|医療)（(?!＝|人・物|兄・弟|姉・妹|男性|笑|\d+分)[^）ぁ-んァ-ヶ]*[一-鿿][^）ぁ-んァ-ヶ]*）/g;
+
 function ttsText(t: string): string {
   return t
+    .replace(NOTE, "")
+    .replace(/\s*(?:vs|≒|≈)\s*/g, "、")
     .replace(/[～〜~①-⑩]/g, "")
     .replace(/（\d{4}-\d{4}）/g, "")
     .replace(/(?<![A-Za-z])[VNAB][0-9１２]?(?![A-Za-z])/g, "")
@@ -99,7 +104,10 @@ walk(getSpeakingScenarios("ja"), new Set(["text"]));
 walk(VERB_GROUPS, new Set(["dictionary", "forms"]));
 
 // J button (2026-12-18): the Japanese of every German sentence, spoken from the popup without its [漢字|かな] marks
+// (j: only there, so scripts/furigana/collect.ts keeps it out of the bundled map)
+const others = new Set(jobs.keys());
 for (const v of Object.values(deJa as Record<string, string>)) add(v.replace(/\[([^|\]]+)\|[^\]]+\]/g, "$1"));
+for (const [f, j] of jobs) if (!others.has(f)) j.j = true;
 
 // The TTS engine picks kanji readings itself. Where recordings were heard to differ from the furigana
 // (scripts/ja-audio/check/), respell.json lists [regex on the displayed text, kana to send instead].
