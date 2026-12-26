@@ -7,6 +7,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { getDrillLevels } from "../../src/data/drill";
+import { DRAMA_CLIPS } from "../../src/data/drama";
 import { kanaList } from "../../src/data/kana";
 import { notesFor } from "../../src/data/notes";
 import { shadowingArticles } from "../../src/data/shadowing";
@@ -71,6 +72,9 @@ for (const b of notesFor("ja")) for (const it of b.items) {
   add(it.text);
   add(it.ex);
 }
+
+// 🎥 Learn from Drama: word list (the sentences come with the drill)
+for (const c of DRAMA_CLIPS) for (const [ja] of c.words) add(ja);
 
 // 五十音
 // 🇯🇵🇩🇪 雙語同步

@@ -1,6 +1,7 @@
 /** Every sentence / word on the site that has a D or J button: text → 中文, for scripts/trans and trans.test.ts. */
 import { CASE_ITEMS, DUO_WORDS, FALSE_FRIENDS, POLITE_ITEMS, deText, jaText } from "../../src/data/duo";
 import { getDrillLevels } from "../../src/data/drill";
+import { DRAMA_CLIPS } from "../../src/data/drama";
 import { getGermanDialogues } from "../../src/data/germanDialogues";
 import { getGermanLessons } from "../../src/data/germanGrammar";
 import { GRAMMAR_TABLES } from "../../src/data/germanTables";
@@ -64,6 +65,7 @@ export function collectTexts(): Record<Lang, Map<string, { text: string; zh: str
     for (const w of e.writing as any[]) add("de", w.model, w.modelZh);
     for (const t of e.teile) for (const it of t.items) for (const x of it.script ?? []) add("de", x.text);
   }
+  for (const c of DRAMA_CLIPS) for (const [ja, zh] of c.words) add("ja", ja, zh);
   for (const s of SCENES) for (const p of s.phrases) { add("ja", p.ja, p.zh); add("de", p.de, p.zh); }
   for (const c of CASE_ITEMS) { add("ja", jaText(c.ja)); add("de", deText(c.de)); }
   for (const w of DUO_WORDS) { add("ja", w.ja); add("de", w.de); }

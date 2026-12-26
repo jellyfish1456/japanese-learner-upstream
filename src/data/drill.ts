@@ -6,6 +6,7 @@ import { getGermanLessons } from "./germanGrammar";
 import { GOETHE } from "./germanGoethe";
 import { TRAVEL } from "./germanTravel";
 import { notesFor } from "./notes";
+import { DRAMA_CLIPS, dramaTopicId } from "./drama";
 import { SCENES, sceneSentenceId, sceneTopicId } from "./scenePhrases";
 import { getGermanVocab, KIND_LABEL, type GermanWord } from "./germanVocab";
 
@@ -190,10 +191,11 @@ function buildGerman(): DrillLevel[] {
     .sort((a, b) => DE_ORDER.indexOf(a.level) - DE_ORDER.indexOf(b.level));
 }
 
-export type TopicGroup = "scene" | "speak" | "life" | "grammar" | "dialogue" | "vocab";
+export type TopicGroup = "scene" | "drama" | "speak" | "life" | "grammar" | "dialogue" | "vocab";
 
 export const TOPIC_GROUPS: { id: TopicGroup; label: string }[] = [
   { id: "scene", label: "🎬 場景短句" },
+  { id: "drama", label: "🎥 日劇片段" },
   { id: "speak", label: "🎙️ 口說情境" },
   { id: "life", label: "🌱 生活短句" },
   { id: "grammar", label: "📐 文法句型" },
@@ -203,6 +205,7 @@ export const TOPIC_GROUPS: { id: TopicGroup; label: string }[] = [
 
 export function topicGroup(topicId: string): TopicGroup {
   if (topicId.startsWith("sc-")) return "scene";
+  if (topicId.startsWith("dr-")) return "drama";
   if (topicId.startsWith("sp-") || topicId.startsWith("gt-") || topicId.startsWith("note-")) return "speak";
   if (topicId.startsWith("gx-") || topicId.startsWith("dgx-")) return "grammar";
   if (topicId.startsWith("vx-") || topicId.startsWith("dvx-")) return "vocab";
@@ -235,6 +238,19 @@ function sceneLevel(lang: Lang): DrillLevel {
   };
 }
 
+/** 🎥 Learn from Drama: the sentences that go with each clip (Japanese only). */
+function dramaLevel(): DrillLevel {
+  return {
+    level: "日劇",
+    topics: DRAMA_CLIPS.map((c) => ({
+      id: dramaTopicId(c.id),
+      emoji: c.emoji,
+      title: `${c.dramaZh}：${c.title}`,
+      sentences: c.lines.map(([zh, ja], i) => ({ id: `${dramaTopicId(c.id)}-${i}`, text: ja, zh })),
+    })),
+  };
+}
+
 const CACHE: Partial<Record<Lang, DrillLevel[]>> = {};
 
 /** The user's own notes (data/notes) as one topic at the first level. IDs: note-{itemId}[-ex]. */
@@ -253,6 +269,7 @@ export function getDrillLevels(lang: Lang): DrillLevel[] {
     const levels = lang === "ja" ? buildJapanese() : buildGerman();
     const notes = notesTopic(lang);
     if (notes.sentences.length > 0 && levels[0]) levels[0].topics.unshift(notes);
+    if (lang === "ja") levels.unshift(dramaLevel());
     levels.unshift(sceneLevel(lang));
     CACHE[lang] = levels;
   }

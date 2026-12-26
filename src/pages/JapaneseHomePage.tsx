@@ -10,6 +10,7 @@ import StreakBar from "../components/StreakBar";
 import DailyGrammar from "../components/DailyGrammar";
 import GymEntry from "../components/GymEntry";
 import HideLangCard from "../components/HideLangToggle";
+import DramaEntry from "../components/DramaEntry";
 import ScenesEntry from "../components/ScenesEntry";
 import StarsEntry from "../components/StarsEntry";
 
@@ -82,6 +83,8 @@ export default function JapaneseHomePage() {
         </span>
         <span className="text-gray-400">›</span>
       </button>
+
+      <DramaEntry />
 
       <DailyGrammar />
 
