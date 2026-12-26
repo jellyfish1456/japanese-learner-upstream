@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import GermanCover from "../components/GermanCover";
+import HideCover from "../components/HideCover";
 import SpeakButton from "../components/SpeakButton";
 import { ARTICLE_STYLE, getGermanVocab, KIND_LABEL, nounLabel, type GermanWord } from "../data/germanVocab";
 import { DE_VOCAB_KEY, gradeCard, isDue, loadDrill, MASTERED_BOX, today } from "../lib/drillProgress";
@@ -45,7 +45,7 @@ function WordDetails({ w, keepShown = false }: { w: GermanWord; keepShown?: bool
   );
   return (
     <div className="space-y-3">
-      {(w.plural || w.forms) && (keepShown ? forms : <GermanCover>{forms}</GermanCover>)}
+      {(w.plural || w.forms) && (keepShown ? forms : <HideCover lang="de">{forms}</HideCover>)}
       <div className="bg-gray-50 dark:bg-gray-900/40 rounded-xl p-3 flex items-start gap-2">
         <div className="flex-1 min-w-0">
           <div className="text-base text-gray-900 dark:text-gray-50">{w.ex}</div>

@@ -5,7 +5,7 @@ import GenderButton from "./GenderButton";
 import TransButton from "./TransButton";
 import FollowSayButton from "./FollowSayButton";
 import { EyeButton, SentenceStar } from "./SentenceTools";
-import { useHideGerman } from "../lib/hideGerman";
+import { useHideLang } from "../lib/hideLang";
 import { loadSettings } from "../lib/storage";
 
 interface SpeakButtonProps {
@@ -19,7 +19,7 @@ interface SpeakButtonProps {
   tools?: boolean;
   /** hide the ☆ where the page already has its own star system (duo items, notes, scenario phrases) */
   noStar?: boolean;
-  /** answers the learner has just worked for: 一鍵遮住所有德文 leaves them open */
+  /** answers the learner has just worked for: 一鍵遮住 leaves them open */
   keepShown?: boolean;
   /** the other language already stands beside it (日德並排) → no D / J */
   noTrans?: boolean;
@@ -30,7 +30,7 @@ interface SpeakButtonProps {
 export default function SpeakButton({ text, className, rateOverride, lang = "ja", live = false, tools = true, noStar = false, keepShown = false, noTrans = false, liveEye = false }: SpeakButtonProps) {
   const [speaking, setSpeaking] = useState(false);
   const settings = loadSettings();
-  const hideAll = useHideGerman() && lang === "de" && !keepShown;
+  const hideAll = useHideLang(lang) && !keepShown;
 
   const handleSpeak = (e: React.MouseEvent) => {
     e.stopPropagation();

@@ -2,6 +2,7 @@ import { speak, stopSpeaking } from "../lib/speech";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { shadowingArticles } from "../data/shadowing";
+import HideCover from "../components/HideCover";
 import RubyTextAuto from "../components/RubyTextAuto";
 
 const SPEEDS = [0.5, 0.75, 1.0, 1.25] as const;
@@ -229,7 +230,7 @@ export default function NewsReaderPage() {
                   </span>
                   <div className="flex-1 min-w-0">
                     <p className={`text-base font-medium leading-[2.4] ${isActive ? "text-blue-900 dark:text-blue-100" : "text-gray-900 dark:text-gray-100"}`}>
-                      {showFurigana ? <RubyTextAuto text={seg.text} /> : seg.text}
+                      <HideCover lang="ja">{showFurigana ? <RubyTextAuto text={seg.text} /> : seg.text}</HideCover>
                     </p>
                     {showTranslation && (
                       <p className={`text-xs mt-0.5 ${isActive ? "text-blue-600 dark:text-blue-400" : "text-gray-400 dark:text-gray-500"}`}>

@@ -9,6 +9,7 @@ import { loadReviewList } from "../lib/storage";
 import StreakBar from "../components/StreakBar";
 import DailyGrammar from "../components/DailyGrammar";
 import GymEntry from "../components/GymEntry";
+import HideLangCard from "../components/HideLangToggle";
 import ScenesEntry from "../components/ScenesEntry";
 import StarsEntry from "../components/StarsEntry";
 
@@ -64,6 +65,10 @@ export default function JapaneseHomePage() {
             </li>
           ))}
         </ol>
+      </div>
+
+      <div className="mb-4">
+        <HideLangCard lang="ja" />
       </div>
 
       <button

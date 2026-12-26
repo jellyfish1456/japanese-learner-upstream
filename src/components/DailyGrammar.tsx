@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from "react";
 import Furigana from "./Furigana";
+import HideCover from "./HideCover";
 import type { GrammarLesson } from "../hooks/useGrammarLessons";
 import { speak as speakText } from "../lib/speech";
 
@@ -60,7 +61,7 @@ function ExampleRow({ ja, en }: { ja: string; en: string }) {
   return (
     <div className="flex items-start gap-2">
       <div className="flex-1 min-w-0">
-        <p className="text-base text-gray-900 dark:text-gray-50 font-medium leading-loose"><Furigana text={ja} /></p>
+        <p className="text-base text-gray-900 dark:text-gray-50 font-medium leading-loose"><HideCover lang="ja"><Furigana text={ja} /></HideCover></p>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{en}</p>
       </div>
       <div className="flex items-center gap-1 flex-shrink-0 pt-0.5">

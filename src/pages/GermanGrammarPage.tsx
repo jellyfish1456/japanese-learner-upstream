@@ -5,13 +5,13 @@ import SpeakButton from "../components/SpeakButton";
 import { findTable, LESSON_TABLES } from "../data/germanTables";
 import { getGermanLessons } from "../data/germanGrammar";
 import { GERMAN_LEVELS } from "../data/germanSections";
-import { useHideGerman } from "../lib/hideGerman";
+import { useHideLang } from "../lib/hideLang";
 
 export default function GermanGrammarPage() {
   const { level = "a1" } = useParams<{ level: string }>();
   const navigate = useNavigate();
   const lessons = getGermanLessons(level);
-  const hideAll = useHideGerman();
+  const hideAll = useHideLang("de");
   const [open, setOpen] = useState<string | null>(null);
 
   useEffect(() => {

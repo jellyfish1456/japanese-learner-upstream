@@ -3,6 +3,7 @@ import { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } fr
 import { useParams } from "react-router-dom";
 import { shadowingArticles } from "../data/shadowing";
 import type { ShadowingSegment, BreakdownPhrase } from "../data/shadowing";
+import HideCover from "../components/HideCover";
 import RubyText from "../components/RubyText";
 import RubyTextAuto from "../components/RubyTextAuto";
 import YouTubePlayer from "../components/YouTubePlayer";
@@ -396,7 +397,7 @@ export default function ShadowingPage() {
                 : "hover:bg-gray-100 dark:hover:bg-gray-700"
             }`}
           >
-            {ytCaptions ? <RubyTextAuto text={seg.text} /> : <RubyText text={seg.text} />}
+            <HideCover lang="ja" inline>{ytCaptions ? <RubyTextAuto text={seg.text} /> : <RubyText text={seg.text} />}</HideCover>
             {isActive && showZH && seg.zh && (
               <span className="text-sm text-blue-600 dark:text-blue-300 font-normal ml-1">
                 （{seg.zh}）
@@ -676,7 +677,7 @@ export default function ShadowingPage() {
                   {/* Sentence header */}
                   <div className="px-4 py-2.5 bg-gray-50 dark:bg-gray-750 border-b border-gray-200 dark:border-gray-700">
                     <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">
-                      {article.segments[sIdx]?.text}
+                      <HideCover lang="ja">{article.segments[sIdx]?.text}</HideCover>
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                       {article.segments[sIdx]?.zh}
@@ -695,8 +696,8 @@ export default function ShadowingPage() {
                         key={pIdx}
                         className="grid grid-cols-[1fr_1fr_1fr_1.2fr] px-4 py-3 text-sm gap-x-2 items-start"
                       >
-                        <span className="font-semibold text-gray-900 dark:text-gray-100">{p.jp}</span>
-                        <span className="text-gray-600 dark:text-gray-400">{p.kana}</span>
+                        <span className="font-semibold text-gray-900 dark:text-gray-100"><HideCover lang="ja" inline>{p.jp}</HideCover></span>
+                        <span className="text-gray-600 dark:text-gray-400"><HideCover lang="ja" inline>{p.kana}</HideCover></span>
                         <span className="text-gray-700 dark:text-gray-300">{p.zh}</span>
                         <span className="text-gray-500 dark:text-gray-400 text-xs leading-relaxed">{p.note}</span>
                       </div>

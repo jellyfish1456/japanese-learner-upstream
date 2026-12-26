@@ -57,7 +57,7 @@ function ItemRow({ it, lang, starred, onStar, onDelete }: { it: NoteItem; lang: 
           <div className="text-lg font-bold text-gray-900 dark:text-gray-50 leading-loose">
             {lang === "ja" && !it.reading ? <Furigana text={it.text} /> : it.text}
           </div>
-          {it.reading && <div className="text-sm text-gray-500 dark:text-gray-400">{it.reading}</div>}
+          {it.reading && <div data-hide-with className="text-sm text-gray-500 dark:text-gray-400">{it.reading}</div>}
           <div className="text-base text-gray-700 dark:text-gray-200">{it.zh}</div>
           {it.note && <div className="mt-1 text-sm text-amber-700 dark:text-amber-300 whitespace-pre-line">💡 {it.note}</div>}
         </div>

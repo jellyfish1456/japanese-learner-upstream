@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { registerGermanEye, useHideGerman, useHideGermanEpoch } from "../lib/hideGerman";
+import { registerEye, useHideEpoch, useHideLang } from "../lib/hideLang";
 import { SENT_STAR_EVENT, isSentenceStarred, plainSentence, toggleSentenceStar } from "../lib/sentenceStars";
 import type { SpeechLang } from "../lib/speech";
 
@@ -53,13 +53,13 @@ function findTargets(container: Element, group: Element, sentence: string): Elem
  */
 export function EyeButton({ text, lang, keepShown = false }: { text: string; lang: SpeechLang; keepShown?: boolean }) {
   const btn = useRef<HTMLButtonElement | null>(null);
-  // 一鍵遮住所有德文 decides until this eye is tapped; switching it again resets every eye
-  const follows = lang === "de" && !keepShown;
-  const hideAll = useHideGerman() && follows;
-  const epoch = useHideGermanEpoch();
+  // 一鍵遮住 decides until this eye is tapped; switching it again resets every eye
+  const follows = !keepShown;
+  const hideAll = useHideLang(lang) && follows;
+  const epoch = useHideEpoch(lang);
   const [own, setOwn] = useState<{ epoch: number; hidden: boolean } | null>(null);
   const hidden = own && (own.epoch === epoch || !follows) ? own.hidden : hideAll;
-  useEffect(() => (follows ? registerGermanEye() : undefined), [follows]);
+  useEffect(() => (follows ? registerEye(lang) : undefined), [follows, lang]);
   useLayoutEffect(() => {
     // own ref, not one from SpeakButton: a parent's ref is still empty in the first layout effect
     const group = btn.current?.closest(".fl-keep");

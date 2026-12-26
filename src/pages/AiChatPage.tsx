@@ -38,7 +38,7 @@ import {
   type Msg,
 } from "../lib/aiChat";
 import { canRecognize, listenLong, speakLive, unlockSpeech, stopSpeaking, type ListenHandle } from "../lib/speech";
-import { useHideGerman } from "../lib/hideGerman";
+import { useHideLang } from "../lib/hideLang";
 import { recordAction } from "../lib/streak";
 import { markSpeakingDone } from "../lib/speakingProgress";
 import { addSpokenSentence, loadMemory, loadTeacher, memoryPrompt, splitFix, usedPhrase, type Teacher } from "../lib/speakingCoach";
@@ -280,7 +280,7 @@ function Setup({ settings, setSettings, onReady }: { settings: AiSettings; setSe
 // ── one AI message ───────────────────────────────────────────────────────────
 function AiBubble({ raw, done, lang, rate, avatar }: { raw: string; done: boolean; lang: "ja" | "de"; rate: number; avatar?: string }) {
   const p = parseReply(raw, lang);
-  const hideAll = useHideGerman() && lang === "de";
+  const hideAll = useHideLang(lang);
   const [showZh, setShowZh] = useState(false);
   const [saved, setSaved] = useState(() => hasChatNote(lang, p.text));
   return (

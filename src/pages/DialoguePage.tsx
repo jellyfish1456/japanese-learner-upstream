@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { PrevNext } from "../components/ReadingPosition";
 import { markRead } from "../lib/lastRead";
 import { useDialogueById, useDialoguesByLevel } from "../hooks/useDialogues";
+import HideCover from "../components/HideCover";
 import SpeakButton from "../components/SpeakButton";
 import RubyText from "../components/RubyText";
 
@@ -154,7 +155,7 @@ export default function DialoguePage() {
           </h2>
         </div>
         <p className="text-sm text-gray-400 dark:text-gray-500 font-medium mb-2">
-          {dialogue.titleJp}
+          <HideCover lang="ja" inline>{dialogue.titleJp}</HideCover>
         </p>
         {/* Situation */}
         <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-4 py-3">

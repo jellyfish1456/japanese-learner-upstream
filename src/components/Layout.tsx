@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react";
 import { useNavigate, useLocation, useNavigationType } from "react-router-dom";
-import { HideGermanHeaderButton } from "./HideGermanToggle";
+import { HideLangHeaderButton } from "./HideLangToggle";
 import FastScroll from "./FastScroll";
 import { useDarkMode } from "../hooks/useDarkMode";
 import { LANG_META, useLanguage } from "../lib/language";
@@ -52,7 +52,8 @@ export default function Layout({ children }: LayoutProps) {
             {LANG_META[lang].title}
           </h1>
 
-          <HideGermanHeaderButton />
+          <HideLangHeaderButton lang="ja" />
+          <HideLangHeaderButton lang="de" />
 
           {/* Home button */}
           {!isHome && (

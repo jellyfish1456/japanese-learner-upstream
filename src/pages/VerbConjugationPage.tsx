@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { VERB_GROUPS, FORMS, FORM_DETAILS, type VerbGroup, type ConjugatedVerb } from "../data/verbConjugation";
+import HideCover from "../components/HideCover";
+import { useHideLang } from "../lib/hideLang";
 import SpeakButton from "../components/SpeakButton";
 import RubyText from "../components/RubyText";
 
@@ -59,6 +61,7 @@ function VerbDetailCard({ verb, onClose }: { verb: ConjugatedVerb; onClose: () =
 // ─── Group panel ──────────────────────────────────────────────────────────────
 function GroupPanel({ group }: { group: VerbGroup }) {
   const [selectedVerb, setSelectedVerb] = useState<ConjugatedVerb | null>(null);
+  const hideJa = useHideLang("ja");
 
   return (
     <div>
@@ -97,7 +100,7 @@ function GroupPanel({ group }: { group: VerbGroup }) {
                     className="border-t border-gray-100 dark:border-gray-700">
                   <td className="px-3 py-3 font-bold text-gray-900 dark:text-gray-50 whitespace-nowrap text-base">
                     <div className="has-ruby">
-                      <RubyText text={rule.example} />
+                      <HideCover lang="ja" inline><RubyText text={rule.example} /></HideCover>
                     </div>
                     <div className="text-xs font-normal text-gray-400 dark:text-gray-500 mt-0.5">〜{rule.ending}</div>
                   </td>
@@ -136,7 +139,8 @@ function GroupPanel({ group }: { group: VerbGroup }) {
               <SpeakButton text={verb.dictionary} />
             </div>
             <div className="text-xs text-blue-600 dark:text-blue-400 mt-0.5">{verb.chinese}</div>
-            <div className="flex gap-1.5 mt-1.5 flex-wrap">
+            {/* 一鍵遮住: these would give the covered verb away */}
+            <div className={`gap-1.5 mt-1.5 flex-wrap ${hideJa ? "hidden" : "flex"}`}>
               <span className="text-xs bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 px-1.5 py-0.5 rounded">
                 {verb.forms["te"]}
               </span>

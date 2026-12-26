@@ -4,7 +4,7 @@ import StreakBar from "../components/StreakBar";
 import { EXAMS } from "../data/goethe";
 import { loadScores } from "../lib/goetheProgress";
 import { GERMAN_GROUPS, GERMAN_LEVELS, type GermanSection } from "../data/germanSections";
-import HideGermanCard from "../components/HideGermanToggle";
+import HideLangCard from "../components/HideLangToggle";
 import GymEntry from "../components/GymEntry";
 import ScenesEntry from "../components/ScenesEntry";
 import StarsEntry from "../components/StarsEntry";
@@ -111,7 +111,7 @@ export default function GermanHomePage() {
         </p>
       </div>
 
-      <HideGermanCard />
+      <HideLangCard lang="de" />
 
       <GymEntry lang="de" />
 

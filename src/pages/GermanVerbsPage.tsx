@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import GermanCover from "../components/GermanCover";
+import HideCover from "../components/HideCover";
 import SpeakButton from "../components/SpeakButton";
 import { recordAction } from "../lib/streak";
 import { speak } from "../lib/speech";
@@ -257,9 +257,9 @@ export default function GermanVerbsPage() {
             </div>
             {open === v.id && (
               <div className="px-4 pb-4">
-                <GermanCover>
+                <HideCover lang="de">
                   <ConjTable v={v} />
-                </GermanCover>
+                </HideCover>
               </div>
             )}
           </div>
