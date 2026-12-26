@@ -47,7 +47,8 @@ test.describe("Home Page", () => {
 
   test("words marked for review are a group in 我的筆記", async ({ page }) => {
     await page.evaluate(() => localStorage.setItem("jp-learner:review-n5_vocab", JSON.stringify(["vocab-n5-0001"])));
-    await page.goto("/notes?lang=ja");
+    await page.reload();
+    await page.getByRole("button", { name: /我的筆記/ }).click();
     await page.getByRole("button", { name: /再複習詞彙/ }).click();
     await expect(page.getByText("冰淇淋", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "取消星號" }).first().click();
