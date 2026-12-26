@@ -304,7 +304,7 @@ test.describe("Mobile Screenshots - Visual Verification", () => {
     await page.evaluate(() => localStorage.clear());
 
     // Enable dark mode
-    await page.locator("header button").first().tap();
+    await page.getByRole("button", { name: /切換.色模式/ }).tap();
     await expect(page.locator("html")).toHaveClass(/dark/);
 
     await page.screenshot({

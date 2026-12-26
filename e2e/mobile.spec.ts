@@ -170,7 +170,7 @@ test.describe("Mobile - Touch Targets", () => {
   test("header buttons are tappable (min 32px touch area)", async ({ page }) => {
     await page.goto("/");
     // Dark mode toggle and settings button
-    const darkBtn = page.locator("header button").nth(0);
+    const darkBtn = page.getByRole("button", { name: /切換.色模式/ });
     const settingsBtn = page.getByRole("button", { name: "設定" });
 
     const darkBox = await darkBtn.boundingBox();
@@ -182,6 +182,8 @@ test.describe("Mobile - Touch Targets", () => {
     expect(darkBox!.width).toBeGreaterThanOrEqual(30);
     expect(settingsBox!.height).toBeGreaterThanOrEqual(30);
     expect(settingsBox!.width).toBeGreaterThanOrEqual(30);
+    const hideBox = await page.getByRole("button", { name: "遮住所有日文" }).boundingBox();
+    expect(hideBox!.height).toBeGreaterThanOrEqual(32);
   });
 });
 
@@ -500,7 +502,7 @@ test.describe("Mobile - Learn Mode", () => {
 test.describe("Mobile - Dark Mode", () => {
   test("dark mode toggle works with tap", async ({ page }) => {
     await page.goto("/");
-    const darkBtn = page.locator("header button").first();
+    const darkBtn = page.getByRole("button", { name: /切換.色模式/ });
     await darkBtn.tap();
     await expect(page.locator("html")).toHaveClass(/dark/);
 
@@ -512,7 +514,7 @@ test.describe("Mobile - Dark Mode", () => {
   test("dark mode persists across mobile navigation", async ({ page }) => {
     await page.goto("/");
     // Enable dark mode
-    await page.locator("header button").first().tap();
+    await page.getByRole("button", { name: /切換.色模式/ }).tap();
     await expect(page.locator("html")).toHaveClass(/dark/);
 
     // Navigate to setup

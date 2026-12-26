@@ -14,7 +14,7 @@ export function HideLangHeaderButton({ lang }: { lang: Lang }) {
       aria-pressed={on}
       aria-label={`${on ? "顯示" : "遮住"}所有${name}`}
       title={on ? `顯示所有${name}` : `遮住所有${name}（每句可以自己按眼睛打開）`}
-      className={`flex-shrink-0 whitespace-nowrap mr-1 px-2 py-1 rounded-full text-sm font-bold transition-colors tap-active ${
+      className={`flex-shrink-0 whitespace-nowrap mr-1 px-2.5 py-1.5 rounded-full text-sm font-bold transition-colors tap-active ${
         on ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300"
       }`}
     >
