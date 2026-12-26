@@ -37,4 +37,20 @@ test.describe("Home Page", () => {
       await expect(page.getByRole("heading", { name: "Test 文法" })).not.toBeVisible();
     }
   });
+
+  test("hides the card sets when they are switched off (the default on the site)", async ({ page }) => {
+    await page.evaluate(() => localStorage.setItem("jp-learner:settings", JSON.stringify({ showDatasets: false })));
+    await page.reload();
+    await expect(page.getByText("我的筆記")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "學習集" })).toHaveCount(0);
+  });
+
+  test("words marked for review are a group in 我的筆記", async ({ page }) => {
+    await page.evaluate(() => localStorage.setItem("jp-learner:review-n5_vocab", JSON.stringify(["vocab-n5-0001"])));
+    await page.goto("/notes?lang=ja");
+    await page.getByRole("button", { name: /再複習詞彙/ }).click();
+    await expect(page.getByText("冰淇淋", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "取消星號" }).first().click();
+    await expect(page.getByRole("button", { name: /再複習詞彙/ })).toHaveCount(0);
+  });
 });

@@ -38,6 +38,8 @@ export interface AppSettings {
   showGenderButton: boolean;
   /** D / J: the German of a Japanese sentence, the Japanese of a German one */
   showTransButton: boolean;
+  /** 學習集 (vocab / grammar card sets) on the Japanese home */
+  showDatasets: boolean;
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -49,6 +51,8 @@ const DEFAULT_SETTINGS: AppSettings = {
   showStarButton: true,
   showGenderButton: true,
   showTransButton: true,
+  // the e2e tests start from the card sets (playwright.config.ts sets this)
+  showDatasets: import.meta.env.VITE_SHOW_DATASETS === "1",
 };
 
 export function loadSettings(): AppSettings {

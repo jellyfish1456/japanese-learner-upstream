@@ -18,6 +18,7 @@ describe("useSettings", () => {
       showStarButton: true,
       showGenderButton: true,
       showTransButton: true,
+      showDatasets: false,
     });
   });
 

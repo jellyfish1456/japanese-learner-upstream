@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import CopyButton from "../components/CopyButton";
 import Furigana from "../components/Furigana";
 import SpeakButton from "../components/SpeakButton";
 import { CHAT_GROUP, loadNoteStars, noteGroups, removeChatNote, toggleNoteStar, type NoteItem, type NoteLang } from "../data/notes";
+import { useDatasets } from "../hooks/useDatasets";
+import { REVIEW_GROUP, reviewDatasetId, reviewGroup } from "../lib/reviewVocab";
+import { toggleReviewItem } from "../lib/storage";
 
 const PER_PAGE = 20;
 
@@ -70,7 +72,6 @@ function ItemRow({ it, lang, starred, onStar, onDelete }: { it: NoteItem; lang: 
           {starred ? "★" : "☆"}
         </button>
         <SpeakButton text={it.text} lang={lang} noStar />
-        {lang === "ja" && <CopyButton text={it.text} />}
         {onDelete && (
           <button onClick={onDelete} aria-label="刪除" className="p-1.5 text-base leading-none text-gray-300 dark:text-gray-600 tap-active">
             🗑
@@ -84,7 +85,6 @@ function ItemRow({ it, lang, starred, onStar, onDelete }: { it: NoteItem; lang: 
             {it.exZh && <div className="text-sm text-gray-500 dark:text-gray-400">{it.exZh}</div>}
           </div>
           <SpeakButton text={it.ex} lang={lang} noStar />
-          {lang === "ja" && <CopyButton text={it.ex} />}
         </div>
       )}
     </div>
@@ -98,16 +98,22 @@ export default function NotesPage() {
   const [q, setQ] = useState("");
   // Each upload (one photo set / video / playlist) is its own section — never mixed.
   const [chatRev, setChatRev] = useState(0);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const groups = useMemo(() => noteGroups(lang), [lang, chatRev]);
+  const datasets = useDatasets();
+  const groups = useMemo(() => {
+    const review = lang === "ja" ? reviewGroup(datasets) : null;
+    return review ? [...noteGroups(lang), review] : noteGroups(lang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang, chatRev, datasets]);
   const gKey = params.get("g");
   const group = useMemo(() => groups.find((g) => g.key === gKey) ?? groups[0], [groups, gKey]);
+  const isReview = group?.key === REVIEW_GROUP;
   const batches = useMemo(() => group?.batches ?? [], [group]);
   const total = group?.count ?? 0;
 
   const [page, setPage] = useState(0);
   const [stars, setStars] = useState(() => loadNoteStars());
-  const [onlyStar, setOnlyStar] = useState(false);
+  const [starFilter, setOnlyStar] = useState(false);
+  const onlyStar = starFilter && !isReview;
   const starCount = useMemo(() => batches.reduce((n, b) => n + b.items.filter((it) => stars.has(it.id)).length, 0), [batches, stars]);
 
   useEffect(() => {
@@ -174,10 +180,10 @@ export default function NotesPage() {
               }}
               className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left tap-active border ${g.key === group?.key ? "bg-blue-500 border-blue-500 text-white" : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100"}`}
             >
-              <span className="text-lg">{g.key === CHAT_GROUP ? "💬" : g.label.startsWith("YouTube") ? "📺" : "📝"}</span>
+              <span className="text-lg">{g.key === REVIEW_GROUP ? "⭐" : g.key === CHAT_GROUP ? "💬" : g.label.startsWith("YouTube") ? "📺" : "📝"}</span>
               <span className="flex-1 min-w-0 font-bold text-sm truncate">{g.label}</span>
               <span className={`text-xs tabular-nums whitespace-nowrap ${g.key === group?.key ? "text-blue-100" : "text-gray-400"}`}>
-                {g.uploaded.slice(5, 10).replace("-", "/")} 上傳・{g.count} 條
+                {g.key === REVIEW_GROUP ? `${g.count} 個單字` : `${g.uploaded.slice(5, 10).replace("-", "/")} 上傳・${g.count} 條`}
               </span>
             </button>
           ))}
@@ -199,17 +205,35 @@ export default function NotesPage() {
                 setQ(e.target.value);
                 setPage(0);
               }}
-              placeholder={`搜尋 ${total} 條筆記⋯`}
+              placeholder={`搜尋 ${total} ${isReview ? "個單字" : "條筆記"}⋯`}
               className="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-50"
             />
-            <button
-              onClick={() => navigate(`/drill/session?lang=${lang}&level=${lang === "ja" ? "N5" : "A1"}&topic=note-${lang}&mode=speak`)}
-              className="px-3 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-orange-500 to-pink-500 text-white tap-active whitespace-nowrap"
-            >
-              🗣️ 特訓
-            </button>
+            {!isReview && (
+              <button
+                onClick={() => navigate(`/drill/session?lang=${lang}&level=${lang === "ja" ? "N5" : "A1"}&topic=note-${lang}&mode=speak`)}
+                className="px-3 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-orange-500 to-pink-500 text-white tap-active whitespace-nowrap"
+              >
+                🗣️ 特訓
+              </button>
+            )}
           </div>
-          <div className="mt-2 flex items-center gap-2">
+          {isReview && (
+            <>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {batches.map((b) => (
+                  <button
+                    key={b.id}
+                    onClick={() => navigate(`/learn/${reviewDatasetId(b.id)}/session`, { state: { planType: "all", reviewOnly: true } })}
+                    className="px-3 py-1.5 rounded-full text-sm font-bold tap-active bg-gradient-to-r from-amber-400 to-orange-500 text-white"
+                  >
+                    🃏 {b.title}卡片複習（{b.items.length}）
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-gray-400">記住了就按 ★，單字會從這裡移除</p>
+            </>
+          )}
+          <div className={`mt-2 items-center gap-2 ${isReview ? "hidden" : "flex"}`}>
             <button
               onClick={() => {
                 setOnlyStar((v) => !v);
@@ -245,7 +269,13 @@ export default function NotesPage() {
               </div>
               <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 divide-y divide-gray-100 dark:divide-gray-700">
                 {rows.map(({ it }) => (
-                  <ItemRow key={it.id} it={it} lang={lang} starred={stars.has(it.id)} onStar={() => setStars(toggleNoteStar(it.id))}
+                  <ItemRow key={it.id} it={it} lang={lang} starred={isReview || stars.has(it.id)}
+                    onStar={() => {
+                      if (isReview) {
+                        toggleReviewItem(reviewDatasetId(b.id), it.id);
+                        setChatRev((r) => r + 1);
+                      } else setStars(toggleNoteStar(it.id));
+                    }}
                     onDelete={
                       b.id === "chat"
                         ? () => {

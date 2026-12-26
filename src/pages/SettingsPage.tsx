@@ -3,7 +3,7 @@ import { useSettings } from "../hooks/useSettings";
 
 declare const __BUILD_TIME__: string;
 
-const APP_VERSION = "CH20261226-4";
+const APP_VERSION = "CH20261226-5";
 const HAS_CAPTION_PROXY = Boolean(import.meta.env.VITE_CAPTION_PROXY_URL);
 
 function formatBuildTime(iso: string): string {
@@ -170,6 +170,17 @@ export default function SettingsPage() {
           <ToggleSwitch
             checked={settings.showFollowSay}
             onChange={() => updateSettings({ showFollowSay: !settings.showFollowSay })}
+          />
+        </div>
+
+        <div className="flex items-center justify-between py-4 px-4 bg-white dark:bg-gray-800 border border-t-0 border-gray-200 dark:border-gray-700">
+          <div>
+            <div className="font-medium text-gray-900 dark:text-gray-50">📚 日文首頁的學習集</div>
+            <div className="text-sm text-gray-500 dark:text-gray-400">N5〜N3 單字卡、文法卡和「新增學習集」。預設關閉</div>
+          </div>
+          <ToggleSwitch
+            checked={settings.showDatasets}
+            onChange={() => updateSettings({ showDatasets: !settings.showDatasets })}
           />
         </div>
 

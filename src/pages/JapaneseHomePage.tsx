@@ -5,7 +5,8 @@ import { useDialogueDatasets } from "../hooks/useDialogues";
 import { getArticlesByLevel } from "../data/shadowing";
 import DatasetCard from "../components/DatasetCard";
 import FilterBar from "../components/FilterBar";
-import { loadReviewList } from "../lib/storage";
+import { reviewGroup } from "../lib/reviewVocab";
+import { loadSettings } from "../lib/storage";
 import StreakBar from "../components/StreakBar";
 import DailyGrammar from "../components/DailyGrammar";
 import GymEntry from "../components/GymEntry";
@@ -21,12 +22,9 @@ export default function JapaneseHomePage() {
   const metas = useDatasetMetas(categoryFilter || undefined, levelFilter || undefined);
   const navigate = useNavigate();
 
-  // Review list counts per vocab dataset
-  const vocabReviews = useMemo(() => [
-    { level: "N5", datasetId: "n5_vocab", count: loadReviewList("n5_vocab").length },
-    { level: "N4", datasetId: "n4_vocab", count: loadReviewList("n4_vocab").length },
-    { level: "N3", datasetId: "n3_vocab", count: loadReviewList("n3_vocab").length },
-  ].filter((r) => r.count > 0), []);
+  // 學習集 is off by default (user request 2026-12-26), switch in 設定
+  const showDatasets = loadSettings().showDatasets;
+  const reviewCount = useMemo(() => reviewGroup(datasets)?.count ?? 0, [datasets]);
 
   // Extract unique categories and levels for filter bar
   const dialogueDatasets = useDialogueDatasets();
@@ -45,29 +43,6 @@ export default function JapaneseHomePage() {
       {/* Streak + Daily Grammar + Quick Quiz */}
       <StreakBar />
 
-      {/* Beginner path */}
-      <div className="bg-gradient-to-r from-amber-50 to-red-50 dark:from-amber-900/20 dark:to-red-900/20 rounded-2xl border border-amber-200 dark:border-amber-800 p-4 mb-4">
-        <div className="flex items-center gap-2">
-          <span className="text-xl">💡</span>
-          <span className="text-sm font-bold text-amber-700 dark:text-amber-300">建議學習順序</span>
-        </div>
-        <ol className="mt-2 space-y-1.5 text-sm text-gray-700 dark:text-gray-200">
-          {[
-            { n: "1", t: "零基礎先學五十音", to: "/kana", b: "あ 五十音" },
-            { n: "2", t: "每天短句特訓 10 句（上方）", to: "/drill", b: "🗣️ 開始" },
-            { n: "3", t: "背 N5 單字、看 N5 文法辭典", to: "/grammar-lessons/n5", b: "📖 文法" },
-          ].map((s) => (
-            <li key={s.n} className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">{s.n}</span>
-              <span className="flex-1">{s.t}</span>
-              <button onClick={() => navigate(s.to)} className="text-xs font-bold px-2.5 py-1 rounded-full bg-white dark:bg-gray-800 border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300 tap-active">
-                {s.b}
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
-
       <div className="mb-4">
         <HideLangCard lang="ja" />
       </div>
@@ -79,7 +54,7 @@ export default function JapaneseHomePage() {
         <span className="text-3xl">📒</span>
         <span className="text-left flex-1 min-w-0">
           <span className="block font-bold text-gray-900 dark:text-gray-50">我的筆記</span>
-          <span className="block text-xs text-gray-500 dark:text-gray-400">手寫筆記整理成一條一條，可聽、可複製、可特訓</span>
+          <span className="block text-xs text-gray-500 dark:text-gray-400">手寫筆記整理成一條一條，可聽、可複製、可特訓{reviewCount > 0 && `・⭐ 再複習詞彙 ${reviewCount} 個`}</span>
         </span>
         <span className="text-gray-400">›</span>
       </button>
@@ -103,39 +78,43 @@ export default function JapaneseHomePage() {
         </svg>
       </button>
 
-      <div className="mb-6">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-gray-50 mb-1">學習集</h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400">選擇一個學習集開始複習</p>
-      </div>
+      {showDatasets && (
+        <>
+          <div className="mb-6">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-gray-50 mb-1">學習集</h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400">選擇一個學習集開始複習</p>
+          </div>
 
-      {/* Create new dataset button */}
-      <button
-        onClick={() => navigate("/manage/new")}
-        className="w-full mb-4 py-3 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 font-semibold hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors tap-active"
-      >
-        + 新增學習集
-      </button>
+          {/* Create new dataset button */}
+          <button
+            onClick={() => navigate("/manage/new")}
+            className="w-full mb-4 py-3 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 font-semibold hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors tap-active"
+          >
+            + 新增學習集
+          </button>
 
-      <FilterBar
-        categories={categories}
-        levels={levels}
-        selectedCategory={categoryFilter}
-        selectedLevel={levelFilter}
-        onCategoryChange={setCategoryFilter}
-        onLevelChange={setLevelFilter}
-      />
+          <FilterBar
+            categories={categories}
+            levels={levels}
+            selectedCategory={categoryFilter}
+            selectedLevel={levelFilter}
+            onCategoryChange={setCategoryFilter}
+            onLevelChange={setLevelFilter}
+          />
 
-      {metas.length === 0 ? (
-        <div className="text-center py-12 text-gray-400 dark:text-gray-500">
-          <div className="text-4xl mb-3">📚</div>
-          <p>沒有找到符合條件的學習集</p>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {metas.map((meta) => (
-            <DatasetCard key={meta.id} dataset={meta} />
-          ))}
-        </div>
+          {metas.length === 0 ? (
+            <div className="text-center py-12 text-gray-400 dark:text-gray-500">
+              <div className="text-4xl mb-3">📚</div>
+              <p>沒有找到符合條件的學習集</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {metas.map((meta) => (
+                <DatasetCard key={meta.id} dataset={meta} />
+              ))}
+            </div>
+          )}
+        </>
       )}
 
       <GymEntry lang="ja" />
@@ -181,36 +160,6 @@ export default function JapaneseHomePage() {
           </svg>
         </button>
       </div>
-
-      {/* 再複習詞彙 */}
-      {vocabReviews.length > 0 && (
-        <div className="mt-8">
-          <div className="mb-4">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-gray-50 mb-1">⭐ 再複習詞彙</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">已標記待複習的單字</p>
-          </div>
-          <div className="grid grid-cols-3 gap-3">
-            {vocabReviews.map(({ level, datasetId, count }) => {
-              const colors: Record<string, string> = {
-                N5: "bg-amber-400 hover:bg-amber-500",
-                N4: "bg-amber-500 hover:bg-amber-600",
-                N3: "bg-amber-600 hover:bg-amber-700",
-              };
-              return (
-                <button
-                  key={level}
-                  onClick={() => navigate(`/learn/${datasetId}/session`, { state: { planType: "all", reviewOnly: true } })}
-                  className={`${colors[level] ?? "bg-amber-500"} text-white rounded-2xl p-4 text-center transition-colors tap-active shadow-sm`}
-                >
-                  <div className="text-2xl mb-1">⭐</div>
-                  <div className="text-lg font-bold">{level}</div>
-                  <div className="text-xs opacity-90 mt-0.5">{count} 個單字</div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
 
       {/* Daily Dialogue + Listening sections */}
       {dialogueDatasets.length > 0 && (

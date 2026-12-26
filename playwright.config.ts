@@ -24,6 +24,7 @@ export default defineConfig({
     },
   ],
   webServer: {
+    env: { VITE_SHOW_DATASETS: "1" },
     command: `npx vite --port ${E2E_PORT}`,
     url: `http://127.0.0.1:${E2E_PORT}/japanese-learner-upstream/`,
     reuseExistingServer: false,
