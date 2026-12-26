@@ -1,6 +1,7 @@
 import type { SpeechLang } from "../lib/speech";
 import { loadSettings } from "../lib/storage";
 import { transParts, transPlain, useTrans } from "../lib/trans";
+import CopyButton from "./CopyButton";
 import SentencePopup from "./SentencePopup";
 import SpeakButton from "./SpeakButton";
 
@@ -34,6 +35,7 @@ export default function TransButton({ text, lang }: { text: string; lang: Speech
               )}
         </div>
         <SpeakButton text={transPlain(trans)} lang={toGerman ? "de" : "ja"} tools={false} />
+        <CopyButton text={transPlain(trans)} />
       </div>
     </SentencePopup>
   );
