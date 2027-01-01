@@ -49,7 +49,7 @@ export default function GermanGoethePage() {
       <div className="mt-4 bg-gradient-to-r from-rose-500 to-pink-600 text-white rounded-2xl p-4">
         <div className="font-bold">{exam.name}</div>
         <div className="text-sm opacity-90 mt-1">{exam.pass}</div>
-        <div className="text-[11px] opacity-75 mt-1">題目為本站依官方題型自編的練習題，考試細節以歌德學院公告為準</div>
+        <div className="text-2xs opacity-75 mt-1">題目為本站依官方題型自編的練習題，考試細節以歌德學院公告為準</div>
       </div>
 
       {exam.modules.map((m) => {

@@ -360,7 +360,7 @@ function QuizSession({ level, section }: { level: string; section: string }) {
               <div key={i} className={`rounded-xl border-2 p-4 ${a.correct ? "bg-green-50 dark:bg-green-900/10 border-green-200 dark:border-green-800" : "bg-red-50 dark:bg-red-900/10 border-red-200 dark:border-red-800"}`}>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-lg">{a.correct ? "✅" : "❌"}</span>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${c.bg} ${c.text}`}>
+                  <span className={`text-3xs font-bold px-1.5 py-0.5 rounded ${c.bg} ${c.text}`}>
                     {TYPE_LABELS[a.question.type] || a.question.type}
                   </span>
                 </div>
@@ -427,7 +427,7 @@ function QuizSession({ level, section }: { level: string; section: string }) {
 
       {/* Type tag */}
       <div className="mb-4">
-        <span className={`text-[10px] font-bold px-2 py-1 rounded ${c.bg} ${c.text}`}>
+        <span className={`text-3xs font-bold px-2 py-1 rounded ${c.bg} ${c.text}`}>
           {TYPE_LABELS[q.type] || q.type}
         </span>
       </div>

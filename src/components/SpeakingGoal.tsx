@@ -38,18 +38,18 @@ export default function SpeakingGoal({ compact, bump = 0 }: { compact?: boolean;
         </div>
         <div className="text-right">
           <div className="text-2xl font-bold text-orange-500 tabular-nums">{streak}</div>
-          <div className="text-[11px] text-gray-400">連續天數</div>
+          <div className="text-2xs text-gray-400">連續天數</div>
         </div>
       </div>
       <div className="mt-3 flex items-end justify-between gap-1">
         {speakingWeek(daily).map((d) => (
           <div key={d.key} className="flex-1 flex flex-col items-center gap-0.5">
             <div
-              className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold ${d.count >= goal ? "bg-gradient-to-br from-orange-400 to-pink-500 text-white" : d.count > 0 ? "bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300" : "bg-gray-100 dark:bg-gray-700 text-gray-400"} ${d.today ? "ring-2 ring-blue-400" : ""}`}
+              className={`w-7 h-7 rounded-full flex items-center justify-center text-2xs font-bold ${d.count >= goal ? "bg-gradient-to-br from-orange-400 to-pink-500 text-white" : d.count > 0 ? "bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300" : "bg-gray-100 dark:bg-gray-700 text-gray-400"} ${d.today ? "ring-2 ring-blue-400" : ""}`}
             >
               {d.count || ""}
             </div>
-            <span className="text-[10px] text-gray-400">{d.label}</span>
+            <span className="text-3xs text-gray-400">{d.label}</span>
           </div>
         ))}
       </div>

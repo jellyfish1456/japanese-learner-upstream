@@ -55,7 +55,7 @@ function ItemRow({ it, lang, starred, onStar, onDelete }: { it: NoteItem; lang: 
     <div className={`px-4 py-3 ${starred ? "bg-amber-50/60 dark:bg-amber-900/10" : ""}`}>
       <div className="flex items-start gap-2">
         <div className="flex-1 min-w-0">
-          {it.tag && <span className="inline-block mb-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">{it.tag}</span>}
+          {it.tag && <span className="inline-block mb-1 text-3xs font-bold px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">{it.tag}</span>}
           <div className="text-lg font-bold text-gray-900 dark:text-gray-50 leading-loose">
             {lang === "ja" && !it.reading ? <Furigana text={it.text} /> : it.text}
           </div>

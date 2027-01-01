@@ -29,7 +29,7 @@ export default function StreakBar() {
           const hasActivity = record && record.actions > 0;
           return (
             <div key={date} className="flex-1 text-center">
-              <div className="text-[10px] text-gray-400 dark:text-gray-500 mb-1">{label}</div>
+              <div className="text-3xs text-gray-400 dark:text-gray-500 mb-1">{label}</div>
               <div
                 className={`w-6 h-6 mx-auto rounded-full flex items-center justify-center text-xs font-bold ${
                   hasActivity

@@ -54,7 +54,7 @@ export function SegLine({ segs, lang, furigana = true }: { segs: Seg[]; lang: Du
 
 export function RoleLegend() {
   return (
-    <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-gray-500 dark:text-gray-400">
+    <div className="flex flex-wrap gap-x-3 gap-y-1 text-2xs text-gray-500 dark:text-gray-400">
       {Object.values(ROLE_META).map((r) => (
         <span key={r.label}>
           {r.dot} {r.label}：{r.de}／{r.ja}

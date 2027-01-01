@@ -198,8 +198,8 @@ export default function ListeningSessionPage() {
                   }`}
                 >
                   <span>{v.name.replace(/^(Google |Microsoft |Apple )/, "")}</span>
-                  {!v.localService && <span className="ml-1 text-[10px] text-green-500">雲端</span>}
-                  {v.localService && <span className="ml-1 text-[10px] text-gray-400">本地</span>}
+                  {!v.localService && <span className="ml-1 text-3xs text-green-500">雲端</span>}
+                  {v.localService && <span className="ml-1 text-3xs text-gray-400">本地</span>}
                 </button>
               ))}
             </div>

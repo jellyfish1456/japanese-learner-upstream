@@ -26,7 +26,7 @@ function ClipList() {
           >
             <span className="relative w-28 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200 dark:bg-gray-700" style={{ aspectRatio: "16/9" }}>
               <img src={`https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`} alt="" loading="lazy" className="w-full h-full object-cover" />
-              <span className="absolute bottom-1 right-1 text-[10px] font-bold px-1 rounded bg-black/75 text-white tabular-nums">{mmss(c.seconds)}</span>
+              <span className="absolute bottom-1 right-1 text-3xs font-bold px-1 rounded bg-black/75 text-white tabular-nums">{mmss(c.seconds)}</span>
             </span>
             <span className="flex-1 min-w-0">
               <span className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">

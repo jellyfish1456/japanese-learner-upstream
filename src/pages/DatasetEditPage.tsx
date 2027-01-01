@@ -128,7 +128,7 @@ export default function DatasetEditPage() {
                   <div className="flex items-center gap-1.5">
                     <span className="font-semibold text-gray-900 dark:text-gray-50 truncate">{summary.primary}</span>
                     {isMix && (
-                      <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full shrink-0 ${
+                      <span className={`text-3xs font-medium px-1.5 py-0.5 rounded-full shrink-0 ${
                         summary.type === "vocab"
                           ? "bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-300"
                           : "bg-purple-100 text-purple-600 dark:bg-purple-900 dark:text-purple-300"

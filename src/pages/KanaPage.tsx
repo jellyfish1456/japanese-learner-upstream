@@ -26,7 +26,7 @@ function Cell({ k, script, level, wide }: { k: Kana | null; script: Script; leve
   return (
     <button onClick={() => speak(k.h, "ja", 0.8)} className={`rounded-xl border py-1.5 text-center tap-active ${tone}`}>
       <div className={`${wide ? "text-xl" : "text-2xl"} font-bold text-gray-900 dark:text-gray-50 leading-tight`}>{ch}</div>
-      <div className="text-[11px] text-gray-500 dark:text-gray-400">{k.r}</div>
+      <div className="text-2xs text-gray-500 dark:text-gray-400">{k.r}</div>
     </button>
   );
 }
@@ -166,8 +166,8 @@ export default function KanaPage() {
         {SETS.map((s) => (
           <button key={s.id} onClick={() => setQuiz(s.id)} className="rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white py-3 text-center tap-active shadow-sm">
             <div className="text-sm font-bold">✏️ 測驗</div>
-            <div className="text-[11px] opacity-90 mt-0.5">{s.label}</div>
-            <div className="text-[11px] opacity-90 tabular-nums">
+            <div className="text-2xs opacity-90 mt-0.5">{s.label}</div>
+            <div className="text-2xs opacity-90 tabular-nums">
               已記住 {learned(s.id)}/{kanaList(s.id).length}
             </div>
           </button>

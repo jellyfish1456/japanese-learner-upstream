@@ -33,8 +33,8 @@ test.describe("Settings Page", () => {
   test("should toggle swipe assist from settings page", async ({ page }) => {
     await page.getByRole("button", { name: "設定" }).click();
 
-    // The swipe assist toggle is the second switch
-    const swipeToggle = page.getByRole("switch").nth(1);
+    // The swipe assist toggle is a later switch
+    const swipeToggle = page.getByRole("switch").nth(2);
     await expect(swipeToggle).toBeVisible();
     await expect(swipeToggle).toHaveAttribute("aria-checked", "true");
 
@@ -46,7 +46,7 @@ test.describe("Settings Page", () => {
   test("should hide swipe hint when swipe assist is disabled", async ({ page }) => {
     // First disable swipe assist in settings
     await page.getByRole("button", { name: "設定" }).click();
-    await page.getByRole("switch").nth(1).click();
+    await page.getByRole("switch").nth(2).click();
 
     // Navigate to a study session
     await page.goBack();
@@ -72,14 +72,30 @@ test.describe("Settings Page", () => {
   test("should persist swipe assist setting across navigation", async ({ page }) => {
     // Disable swipe assist
     await page.getByRole("button", { name: "設定" }).click();
-    await page.getByRole("switch").nth(1).click();
-    await expect(page.getByRole("switch").nth(1)).toHaveAttribute("aria-checked", "false");
+    await page.getByRole("switch").nth(2).click();
+    await expect(page.getByRole("switch").nth(2)).toHaveAttribute("aria-checked", "false");
 
     // Go home and come back to settings
     await page.goto("/");
     await page.getByRole("button", { name: "設定" }).click();
 
     // Should still be disabled
-    await expect(page.getByRole("switch").nth(1)).toHaveAttribute("aria-checked", "false");
+    await expect(page.getByRole("switch").nth(2)).toHaveAttribute("aria-checked", "false");
+  });
+
+  test("font size scales all text, and off goes back to the default", async ({ page }) => {
+    await page.getByRole("button", { name: "設定" }).click();
+    const size = () => page.getByRole("heading", { name: "設定", exact: true }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const normal = await size();
+    const toggle = page.getByRole("switch", { name: "字體大小" });
+    await toggle.click();
+    await page.getByRole("button", { name: "大", exact: true }).click();
+    expect(await size()).toBeGreaterThan(normal);
+    await page.reload();
+    expect(await size()).toBeGreaterThan(normal);
+    await page.getByRole("button", { name: "小", exact: true }).click();
+    expect(await size()).toBeLessThan(normal);
+    await toggle.click();
+    expect(await size()).toBe(normal);
   });
 });

@@ -256,7 +256,7 @@ function DrillCard({
           </div>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">聽到：{heard.best}</p>
           {lang === "ja" && heard.score < 90 && (
-            <p className="text-[11px] text-gray-400 mt-1">日文辨識可能用不同漢字／假名表示，分數僅供參考</p>
+            <p className="text-2xs text-gray-400 mt-1">日文辨識可能用不同漢字／假名表示，分數僅供參考</p>
           )}
         </div>
       )}

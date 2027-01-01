@@ -1,4 +1,5 @@
 import type { ProgressStore, StudyPlan, CustomDataStore, Category } from "../types";
+import { applyFontSize, type FontSize } from "./fontSize";
 import type { SyncMetadata } from "./google/syncTypes";
 import { SYNC_META_KEY } from "./google/syncTypes";
 
@@ -40,6 +41,8 @@ export interface AppSettings {
   showTransButton: boolean;
   /** 學習集 (vocab / grammar card sets) on the Japanese home */
   showDatasets: boolean;
+  /** 字體大小 of the whole app */
+  fontSize: FontSize;
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -53,6 +56,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   showTransButton: true,
   // the e2e tests start from the card sets (playwright.config.ts sets this)
   showDatasets: import.meta.env.VITE_SHOW_DATASETS === "1",
+  fontSize: "default",
 };
 
 export function loadSettings(): AppSettings {
@@ -66,6 +70,7 @@ export function loadSettings(): AppSettings {
 
 export function saveSettings(settings: AppSettings): void {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  applyFontSize(settings.fontSize);
   notifySyncNeeded();
 }
 

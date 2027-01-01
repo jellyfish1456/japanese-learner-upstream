@@ -83,7 +83,7 @@ function FreeTopic({ lang }: { lang: Lang }) {
           >
             <div className="text-2xl">{t.emoji}</div>
             <div className="text-sm font-bold text-gray-900 dark:text-gray-50">{t.name}</div>
-            <div className="text-[10px] leading-tight text-gray-500 dark:text-gray-400">{t.zh}</div>
+            <div className="text-3xs leading-tight text-gray-500 dark:text-gray-400">{t.zh}</div>
           </button>
         ))}
       </div>
@@ -286,7 +286,7 @@ function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRec
                   <span className="font-bold text-gray-900 dark:text-gray-50">{s.title}</span>
                   <Stars n={s.stars} />
                   {s.level && (
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300">{s.level}</span>
+                    <span className="text-3xs font-bold px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300">{s.level}</span>
                   )}
                 </div>
                 <div className="text-sm text-gray-500 dark:text-gray-400 truncate">{s.titleJa}</div>
@@ -294,7 +294,7 @@ function ScenarioList({ progress, lang }: { progress: Record<string, SpeakingRec
               {rec ? (
                 <div className="text-right flex-shrink-0">
                   <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ ×{rec.count}</div>
-                  <div className="text-[11px] text-gray-400">{rec.last}</div>
+                  <div className="text-2xs text-gray-400">{rec.last}</div>
                 </div>
               ) : (
                 <svg className="w-5 h-5 text-gray-300 dark:text-gray-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
@@ -373,7 +373,7 @@ function ScenarioDetail({
           <div className="mt-1 flex items-center gap-2">
             <Stars n={s.stars} />
             {s.casual && (
-              <span className="text-[11px] px-2 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 font-medium">
+              <span className="text-2xs px-2 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 font-medium">
                 朋友口語
               </span>
             )}

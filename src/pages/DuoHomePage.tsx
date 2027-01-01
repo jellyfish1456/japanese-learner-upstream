@@ -22,7 +22,7 @@ export default function DuoHomePage() {
       <div className="text-2xl">{emoji}</div>
       <div className="mt-1 font-bold text-gray-900 dark:text-gray-50">{title}</div>
       <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{desc}</div>
-      <div className="text-[10px] text-indigo-500 dark:text-indigo-300 mt-1">{theory}</div>
+      <div className="text-3xs text-indigo-500 dark:text-indigo-300 mt-1">{theory}</div>
     </button>
   );
 
@@ -48,7 +48,7 @@ export default function DuoHomePage() {
         ].map(([n, label, cls]) => (
           <div key={label as string} className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 py-2.5">
             <div className={`text-2xl font-bold tabular-nums ${cls}`}>{n}</div>
-            <div className="text-[11px] text-gray-500 dark:text-gray-400">{label}</div>
+            <div className="text-2xs text-gray-500 dark:text-gray-400">{label}</div>
           </div>
         ))}
       </div>

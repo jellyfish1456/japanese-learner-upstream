@@ -3,12 +3,45 @@
 /* Class-based dark mode: toggle .dark on <html> */
 @variant dark (&:where(.dark, .dark *));
 
+/* 字體大小 in 設定: every text-* size is multiplied by --font-scale (spacing and buttons keep their size).
+   Never write text-[11px]: use text-2xs (11px) / text-3xs (10px) so it scales too. */
+@theme {
+  --text-3xs: calc(10px * var(--font-scale, 1));
+  --text-2xs: calc(11px * var(--font-scale, 1));
+  --text-xs: calc(0.75rem * var(--font-scale, 1));
+  --text-sm: calc(0.875rem * var(--font-scale, 1));
+  --text-base: calc(1rem * var(--font-scale, 1));
+  --text-lg: calc(1.125rem * var(--font-scale, 1));
+  --text-xl: calc(1.25rem * var(--font-scale, 1));
+  --text-2xl: calc(1.5rem * var(--font-scale, 1));
+  --text-3xl: calc(1.875rem * var(--font-scale, 1));
+  --text-4xl: calc(2.25rem * var(--font-scale, 1));
+  --text-5xl: calc(3rem * var(--font-scale, 1));
+  --text-6xl: calc(3.75rem * var(--font-scale, 1));
+  --text-7xl: calc(4.5rem * var(--font-scale, 1));
+  --text-8xl: calc(6rem * var(--font-scale, 1));
+}
+html[data-font-size="small"] {
+  --font-scale: 0.88;
+}
+html[data-font-size="medium"] {
+  --font-scale: 1.12;
+}
+html[data-font-size="large"] {
+  --font-scale: 1.28;
+}
+/* iOS zooms the page when a focused field is under 16px */
+html[data-font-size="small"] :is(input, textarea, select):not(.text-3xs, .text-2xs, .text-xs, .text-sm, .text-lg, .text-xl, .text-2xl) {
+  font-size: 1rem;
+}
+
 /* iOS standalone polish: remove tap highlight, disable pull-to-refresh bounce leak */
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
 }
 body {
+  font-size: var(--text-base);
   overscroll-behavior-y: none;
 }
 

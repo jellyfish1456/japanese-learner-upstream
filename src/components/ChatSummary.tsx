@@ -76,7 +76,7 @@ export default function ChatSummary({
   const stat = (n: number | string, label: string, color: string) => (
     <div className="flex-1 text-center">
       <div className={`text-2xl font-bold tabular-nums ${color}`}>{n}</div>
-      <div className="text-[11px] text-gray-500 dark:text-gray-400">{label}</div>
+      <div className="text-2xs text-gray-500 dark:text-gray-400">{label}</div>
     </div>
   );
 

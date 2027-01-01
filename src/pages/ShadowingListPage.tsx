@@ -59,7 +59,7 @@ export default function ShadowingListPage() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-semibold text-gray-900 dark:text-gray-50">{article.titleZH}</span>
                     {isNew && (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold leading-none">
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-red-500 text-white text-3xs font-bold leading-none">
                         NEW
                       </span>
                     )}

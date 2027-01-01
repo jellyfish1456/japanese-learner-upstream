@@ -114,14 +114,14 @@ export default function DrillHomePage() {
         ].map(([label, n, color]) => (
           <div key={label as string} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 py-2.5">
             <div className={`text-xl font-bold tabular-nums ${color}`}>{n}</div>
-            <div className="text-[11px] text-gray-500 dark:text-gray-400">{label}</div>
+            <div className="text-2xs text-gray-500 dark:text-gray-400">{label}</div>
           </div>
         ))}
       </div>
       <div className="mt-2 h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
         <div className="h-full bg-emerald-500" style={{ width: `${(mastered / Math.max(all.length, 1)) * 100}%` }} />
       </div>
-      <p className="mt-1 text-[11px] text-gray-400 text-right">{level.level} 共 {all.length} 句</p>
+      <p className="mt-1 text-2xs text-gray-400 text-right">{level.level} 共 {all.length} 句</p>
 
       {/* Mode */}
       <h3 className="mt-5 mb-2 text-sm font-semibold text-gray-500 dark:text-gray-400">練習方式</h3>
@@ -138,7 +138,7 @@ export default function DrillHomePage() {
           >
             <div className="text-2xl">{m.emoji}</div>
             <div className="text-sm font-bold mt-1">{m.label}</div>
-            <div className="text-[11px] opacity-75">{m.sub}</div>
+            <div className="text-2xs opacity-75">{m.sub}</div>
           </button>
         ))}
       </div>

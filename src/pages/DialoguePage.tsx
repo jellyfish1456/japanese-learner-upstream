@@ -50,7 +50,7 @@ function DialogueBubble({
 
   return (
     <div className={`flex items-start gap-2 ${isRight ? "flex-row-reverse" : ""}`}>
-      <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white ${isRight ? "bg-green-500 dark:bg-green-600" : "bg-blue-500 dark:bg-blue-600"}`}>
+      <div className={`flex-shrink-0 min-w-8 min-h-8 rounded-2xl flex items-center justify-center text-center break-all font-bold text-white ${line.speaker.length > 1 ? "max-w-[4.25em] px-1.5 py-1 text-xs leading-tight" : "text-sm"} ${isRight ? "bg-green-500 dark:bg-green-600" : "bg-blue-500 dark:bg-blue-600"}`}>
         {line.speaker}
       </div>
       <div

@@ -24,7 +24,7 @@ export default function ChatWarmup({ phrases, lang, onDone }: { phrases: { text:
           {phrases.map((p, i) => (
             <div key={p.text} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 px-3 py-2.5">
               <div className="flex items-start gap-2">
-                <span className={`mt-1 w-5 h-5 shrink-0 rounded-full text-[11px] font-bold flex items-center justify-center ${passed.has(i) ? "bg-emerald-500 text-white" : "bg-gray-200 dark:bg-gray-700 text-gray-500"}`}>
+                <span className={`mt-1 w-5 h-5 shrink-0 rounded-full text-2xs font-bold flex items-center justify-center ${passed.has(i) ? "bg-emerald-500 text-white" : "bg-gray-200 dark:bg-gray-700 text-gray-500"}`}>
                   {passed.has(i) ? "✓" : i + 1}
                 </span>
                 <div className="flex-1 min-w-0">

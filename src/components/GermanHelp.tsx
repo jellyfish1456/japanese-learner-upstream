@@ -74,7 +74,7 @@ export default function GermanHelp({ text, segs }: { text: string; segs?: Seg[] 
               </div>
             );
           })}
-          <div className="text-[11px] text-gray-400">名詞顏色：der 陽性・die 陰性・das 中性・複數</div>
+          <div className="text-2xs text-gray-400">名詞顏色：der 陽性・die 陰性・das 中性・複數</div>
         </div>
       )}
     </div>

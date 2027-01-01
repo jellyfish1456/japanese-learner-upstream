@@ -153,7 +153,7 @@ function CaseCard({ card, onDone }: { card: Extract<DuoCard, { kind: "case" }>; 
             </div>
           ) : (
             <div className="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700">
-              <div className="text-[11px] text-gray-400 font-sans">正確答案</div>
+              <div className="text-2xs text-gray-400 font-sans">正確答案</div>
               <div className="flex items-start gap-1">
                 <SegLine segs={segsOf(l)} lang={l} />
                 <SpeakButton text={l === "ja" ? jaText(it.ja) : deText(it.de)} lang={l} noStar noTrans keepShown />

@@ -163,7 +163,7 @@ function Quiz({ level, onlyMisses, onExit }: { level: string | null; onlyMisses:
           return (
             <button key={a} onClick={() => answer(a)} disabled={!!picked} className={`py-5 rounded-2xl text-2xl font-bold tap-active transition-all ${style}`}>
               {a}
-              <div className="text-[11px] font-normal opacity-80">{ARTICLE_STYLE[a].label}</div>
+              <div className="text-2xs font-normal opacity-80">{ARTICLE_STYLE[a].label}</div>
             </button>
           );
         })}

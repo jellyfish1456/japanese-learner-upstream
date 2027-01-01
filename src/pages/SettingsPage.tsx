@@ -1,9 +1,10 @@
+import { FONT_SIZES } from "../lib/fontSize";
 import { useDarkMode } from "../hooks/useDarkMode";
 import { useSettings } from "../hooks/useSettings";
 
 declare const __BUILD_TIME__: string;
 
-const APP_VERSION = "CH20261226-6";
+const APP_VERSION = "CH20270101-1";
 const HAS_CAPTION_PROXY = Boolean(import.meta.env.VITE_CAPTION_PROXY_URL);
 
 function formatBuildTime(iso: string): string {
@@ -20,10 +21,11 @@ function formatBuildTime(iso: string): string {
   }
 }
 
-function ToggleSwitch({ checked, onChange }: { checked: boolean; onChange: () => void }) {
+function ToggleSwitch({ checked, onChange, label }: { checked: boolean; onChange: () => void; label?: string }) {
   return (
     <button
       role="switch"
+      aria-label={label}
       aria-checked={checked}
       onClick={onChange}
       className={`relative ml-3 flex-shrink-0 inline-flex h-6 w-11 items-center rounded-full transition-colors ${
@@ -116,6 +118,34 @@ export default function SettingsPage() {
             <div className="text-sm text-gray-500 dark:text-gray-400">切換深色／淺色主題</div>
           </div>
           <ToggleSwitch checked={isDark} onChange={toggleDark} />
+        </div>
+
+        <div className="py-4 px-4 bg-white dark:bg-gray-800 border border-t-0 border-gray-200 dark:border-gray-700">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="font-medium text-gray-900 dark:text-gray-50">🔠 字體大小</div>
+              <div className="text-sm text-gray-500 dark:text-gray-400">打開後選大、中、小，整個 App 的字一起變。關掉就回到預設</div>
+            </div>
+            <ToggleSwitch
+              label="字體大小"
+              checked={settings.fontSize !== "default"}
+              onChange={() => updateSettings({ fontSize: settings.fontSize === "default" ? "medium" : "default" })}
+            />
+          </div>
+          {settings.fontSize !== "default" && (
+            <div className="mt-3 flex gap-2">
+              {FONT_SIZES.map((f) => (
+                <button
+                  key={f.value}
+                  aria-pressed={settings.fontSize === f.value}
+                  onClick={() => updateSettings({ fontSize: f.value })}
+                  className={`flex-1 py-2 rounded-lg font-bold tap-active ${settings.fontSize === f.value ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300"}`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="flex items-center justify-between py-4 px-4 bg-white dark:bg-gray-800 border border-t-0 border-gray-200 dark:border-gray-700">

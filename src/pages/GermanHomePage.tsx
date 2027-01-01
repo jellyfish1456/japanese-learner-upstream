@@ -11,7 +11,7 @@ import StarsEntry from "../components/StarsEntry";
 
 function SoonBadge() {
   return (
-    <span className="inline-block whitespace-nowrap text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white/25 align-middle">準備中</span>
+    <span className="inline-block whitespace-nowrap text-3xs font-bold px-1.5 py-0.5 rounded-full bg-white/25 align-middle">準備中</span>
   );
 }
 
@@ -84,7 +84,7 @@ function ExamBlock() {
               className="bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-2xl py-3 text-center tap-active shadow-sm"
             >
               <div className="text-xl font-bold">{e.level}</div>
-              <div className="text-[11px] opacity-90 mt-0.5 tabular-nums">
+              <div className="text-2xs opacity-90 mt-0.5 tabular-nums">
                 及格 {passed}/{e.teile.length} Teil
               </div>
             </button>

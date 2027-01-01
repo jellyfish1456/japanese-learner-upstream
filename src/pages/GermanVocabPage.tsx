@@ -317,7 +317,7 @@ export default function GermanVocabPage() {
         ].map(([label, n]) => (
           <div key={label} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 py-2">
             <div className="text-lg font-bold tabular-nums text-gray-900 dark:text-gray-50">{n}</div>
-            <div className="text-[11px] text-gray-500 dark:text-gray-400">{label}</div>
+            <div className="text-2xs text-gray-500 dark:text-gray-400">{label}</div>
           </div>
         ))}
       </div>

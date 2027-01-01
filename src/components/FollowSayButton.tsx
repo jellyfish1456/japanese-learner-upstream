@@ -122,7 +122,7 @@ export default function FollowSayButton({ text, lang }: { text: string; lang: Sp
                     <span className="block text-xs text-gray-400">紅色＝沒聽清楚・聽到：{res.best}</span>
                   </span>
                 )}
-                <span className="block text-[10px] text-gray-400 mt-0.5">點這裡關閉・再按 🎤 重唸</span>
+                <span className="block text-3xs text-gray-400 mt-0.5">點這裡關閉・再按 🎤 重唸</span>
               </>
             )
           )}

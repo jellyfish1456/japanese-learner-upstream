@@ -9,7 +9,7 @@ const DUO_KEY = "jp-learner:home-duo";
 
 function LanguageSwitcher({ lang, duo, setDuo }: { lang: Lang; duo: boolean; setDuo: (v: boolean) => void }) {
   const tab = (active: boolean) =>
-    `py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all tap-active ${
+    `py-2.5 rounded-xl whitespace-nowrap text-[length:min(var(--text-sm),4.1vw)] sm:text-base font-bold transition-all tap-active ${
       active ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm" : "text-gray-500 dark:text-gray-400"
     }`;
   return (
@@ -23,7 +23,7 @@ function LanguageSwitcher({ lang, duo, setDuo }: { lang: Lang; duo: boolean; set
             setLanguage(l);
             setDuo(false);
           }}
-          className={`py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all tap-active ${
+          className={`py-2.5 rounded-xl whitespace-nowrap text-[length:min(var(--text-sm),4.1vw)] sm:text-base font-bold transition-all tap-active ${
             !duo && lang === l
               ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm"
               : "text-gray-500 dark:text-gray-400"

@@ -218,7 +218,7 @@ function HistoryView({ onStart }: { onStart: () => void }) {
                     {s.wrongs.map((w, wi) => (
                       <div key={wi} className="bg-red-50 dark:bg-red-900/20 rounded-lg p-3">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-800/40 text-red-600 dark:text-red-400">
+                          <span className="text-3xs font-bold px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-800/40 text-red-600 dark:text-red-400">
                             {w.type === "vocab" ? "單字" : "文法"}
                           </span>
                         </div>
@@ -290,7 +290,7 @@ function ReviewScreen({
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-lg">{a.correct ? "✅" : "❌"}</span>
-              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+              <span className={`text-3xs font-bold px-1.5 py-0.5 rounded ${
                 a.type === "vocab"
                   ? "bg-blue-100 dark:bg-blue-800/40 text-blue-600 dark:text-blue-400"
                   : "bg-purple-100 dark:bg-purple-800/40 text-purple-600 dark:text-purple-400"

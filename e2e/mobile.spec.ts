@@ -561,6 +561,8 @@ test.describe("Mobile - Content Overflow", () => {
   test("flashcard text does not overflow card boundaries", async ({ page }) => {
     await goToStudySession(page);
     const card = page.locator(".perspective");
+    // measure after the slide-in animation (0.3s), not in the middle of it
+    await page.locator(".slide-in").first().evaluate((el) => Promise.all(el.getAnimations().map((x) => x.finished)));
     const cardBox = await card.boundingBox();
     const viewport = page.viewportSize()!;
     expect(cardBox).not.toBeNull();

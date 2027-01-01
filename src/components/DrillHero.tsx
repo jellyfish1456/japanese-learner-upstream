@@ -40,15 +40,15 @@ export default function DrillHero({ lang }: { lang: Lang }) {
       <div className="mt-4 grid grid-cols-3 gap-2 text-center">
         <div className="bg-white/20 rounded-xl py-2">
           <div className="text-lg font-bold tabular-nums">{stats.daily}</div>
-          <div className="text-[11px] opacity-90">今日已練</div>
+          <div className="text-2xs opacity-90">今日已練</div>
         </div>
         <div className="bg-white/20 rounded-xl py-2">
           <div className="text-lg font-bold tabular-nums">{stats.due}</div>
-          <div className="text-[11px] opacity-90">待複習</div>
+          <div className="text-2xs opacity-90">待複習</div>
         </div>
         <div className="bg-white/20 rounded-xl py-2">
           <div className="text-lg font-bold tabular-nums">{stats.total}</div>
-          <div className="text-[11px] opacity-90">句子庫</div>
+          <div className="text-2xs opacity-90">句子庫</div>
         </div>
       </div>
     </button>
